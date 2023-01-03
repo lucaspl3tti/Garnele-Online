@@ -1,0 +1,135 @@
+body {
+  margin: 0;
+  font-family: $font-body;
+  font-size: $font-size-normal-mobile;
+  background-color: $color-white;
+  color: $color-black;
+}
+
+main {
+  min-height: calc(100vh - 296px);
+  padding: 100px 0;
+}
+
+.container {
+  margin: 0;
+  padding: 0 spacing(4);
+  max-width: none !important;
+}
+
+a {
+  color: $color-secondary;
+  text-decoration: none;
+
+  .bi,
+  .icon {
+    position: relative;
+    top: -1px;
+    margin-left: spacing(1);
+    transition: transform $animation-speed;
+  }
+
+  &:is(.link--light) {
+    color: $color-white;
+  }
+
+  &:active {
+    color: $color-secondary-300;
+  }
+
+  &:focus {
+    color: $color-secondary-400;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.hover-underline,
+.hover-underline--focus {
+  display: inline-block;
+  position: relative;
+  margin-bottom: 0;
+
+  &::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: $color-secondary-700;
+    transform-origin: bottom right;
+    transition: transform 0.25s ease-out;
+  }
+}
+
+.error {
+  color: $color-error;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@include tablet-up {
+  body {
+    font-size: $font-size-normal;
+  }
+
+  main {
+    min-height: calc(100vh - 314px);
+  }
+
+  .container {
+    padding: 0 spacing(15);
+  }
+
+  .hover-underline {
+    &:hover::after,
+    &.show::after {
+      transform: scaleX(1);
+      transform-origin: bottom left;
+    }
+  }
+
+  a {
+    &:hover {
+      color: $color-secondary-700;
+      text-decoration: none;
+
+      .bi,
+      .icon {
+        transform: translateX(spacing(2));
+      }
+
+      .hover-underline::after {
+        transform: scaleX(1);
+        transform-origin: bottom left;
+      }
+    }
+  }
+}
+
+@include tablet-portrait-up {
+  main {
+    min-height: calc(100vh - 218px);
+  }
+}
+
+@include desktop-up {
+  main {
+    padding: 150px 0;
+  }
+
+  .container {
+    padding: 0 spacing(30)
+  }
+}

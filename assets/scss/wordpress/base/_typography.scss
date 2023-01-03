@@ -1,0 +1,77 @@
+// text alignment
+.has-text-align-left {
+  text-align: left;
+}
+
+.has-text-align-center {
+  text-align: center;
+}
+
+.has-text-align-right {
+  text-align: right;
+}
+
+// highlighting
+.has {
+  &-base-color,
+  &-white-color {
+    color: $color-white !important;
+  }
+
+  &-contrast-color,
+  &-black-color {
+    color: $color-black !important;
+  }
+
+  &-dark-gray-color {
+    color: $color-gray-800 !important;
+  }
+
+  &-gray-color {
+    color: $color-gray-500 !important;
+  }
+
+  &-primary-color {
+    color: $color-primary !important;
+  }
+
+  &-secondary-color {
+    color: $color-secondary !important;
+  }
+
+  &-tertiary-color {
+    color: $color-gray-050 !important;
+  }
+
+  &-green-color {
+    color: $color-wp-green !important;
+  }
+
+  &-blue-color {
+    color: $color-wp-blue !important;
+  }
+
+  &-purple-color {
+    color: $color-wp-purple !important;
+  }
+
+  &-red-color {
+    color: $color-wp-red !important;
+  }
+
+  &-orange-color {
+    color: $color-wp-orange !important;
+  }
+
+  &-yellow-color {
+    color: $color-wp-yellow !important;
+  }
+}
+
+// list styling
+.is-wp-page,
+.wp-container {
+  ul {
+    list-style: disc;
+  }
+}

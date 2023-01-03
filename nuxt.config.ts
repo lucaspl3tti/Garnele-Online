@@ -1,0 +1,116 @@
+import svgLoader from 'vite-svg-loader'
+
+// https://v3.nuxtjs.org/api/configuration/nuxt.config
+export default defineNuxtConfig({
+  ssr: false,
+
+  nitro: {
+    prerender: {
+      routes: [
+        '/sonstige-aquaristik',
+        '/legal',
+        '/fischarten',
+        '/garnelenarten',
+        '/krebsarten',
+        '/weitere-infos',
+        '/technik',
+        '/krebse',
+        '/garnelen',
+        '/fische',
+        '/magazin-download',
+        '/home',
+        '/privacy',
+        '/sample-page',
+        '/namenschaos',
+        '/articles/namenschaos',
+        '/youtube',
+        '/articles/youtube',
+        '/garnele-online-wieder-aktiv',
+        '/articles/garnele-online-wieder-aktiv',
+        '/cambarellus-puer',
+        '/articles/cambarellus-puer',
+        '/verbotene-tiere',
+        '/articles/verbotene-tiere',
+        '/procambarus',
+        '/articles/procambarus',
+        '/purple-zebra-shrimp',
+        '/articles/purple-zebra-shrimp',
+      ]
+    }
+  },
+
+  runtimeConfig: {
+    // Keys within public, will be also exposed to the client-side
+    public: {
+      apiBase: 'https://backend.garnele-online.de/wp-json',
+    },
+  },
+
+  app: {
+    head: {
+      htmlAttrs: { lang: 'de' },
+      charset: 'utf-8',
+      viewport: 'width=device-width, initial-scale=1',
+      title: 'Garnele-Online',
+      meta: [
+        {
+          name: 'description',
+          content:
+            'Das Online-Magazin für alle Bereiche der Süßwasser Aquaristik mit Fokus auf den Wirbellosen.',
+        },
+        {
+          name: 'msapplication-TileColor',
+          content: '#064635',
+        },
+        {
+          name: 'theme-color',
+          content: '#064635',
+        },
+      ],
+      link: [
+        {
+          rel: 'icon',
+          type: 'image/png',
+          sizes: '32x32',
+          href: '/favicon-32x32.png',
+        },
+        {
+          rel: 'icon',
+          type: 'image/png',
+          sizes: '16x16',
+          href: '/favicon-16x16.png',
+        },
+        {
+          rel: 'apple-touch-icon',
+          sizes: '180x180',
+          href: '/apple-touch-icon.png',
+        },
+        {
+          rel: 'manifest',
+          href: '/site.webmanifest',
+        },
+        {
+          rel: 'mask-icon',
+          href: '/safari-pinned-tab.svg',
+          color: '#064635',
+        },
+      ],
+    },
+  },
+
+  vite: {
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData: '@import "~/assets/scss/abstracts/variables.scss";',
+        },
+      },
+    },
+
+    plugins: [svgLoader()],
+  },
+
+  modules: ['bootstrap-vue-3/nuxt', 'nuxt-icon'],
+
+  css: ['~/assets/scss/main.scss'],
+})
