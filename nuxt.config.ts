@@ -7,6 +7,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       routes: [
+        '/licht',
         '/literatur',
         '/baerblinge',
         '/salmler',
@@ -24,12 +25,12 @@ export default defineNuxtConfig({
         '/magazin-download',
         '/home',
         '/privacy',
+        '/neocaridina',
+        '/articles/neocaridina',
         '/foren-infoseiten',
         '/articles/foren-infoseiten',
         '/microdevario-kubotai',
         '/articles/microdevario-kubotai',
-        '/apistogramma-macmasteri',
-        '/articles/apistogramma-macmasteri',
         '/procambarus-clarkii',
         '/articles/procambarus-clarkii',
         '/namenschaos',

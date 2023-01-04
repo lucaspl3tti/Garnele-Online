@@ -38,7 +38,10 @@ exports.getNuxtRoutes = async () => {
     ).then(response => {
       const pageUrls = []
 
-      response.data.forEach(page => pageUrls.push(`/${page.slug}`))
+      response.data.forEach(page => {
+        if (page.slug === 'sample-page') return
+        pageUrls.push(`/${page.slug}`)
+      })
 
       return pageUrls
     })
@@ -49,7 +52,10 @@ exports.getNuxtRoutes = async () => {
       ).then(response => {
         const pageUrls = []
 
-        response.data.forEach(page => pageUrls.push(`/${page.slug}`))
+        response.data.forEach(page => {
+          if (page.slug === 'sample-page') return
+          pageUrls.push(`/${page.slug}`)
+        })
 
         return pageUrls
       })
