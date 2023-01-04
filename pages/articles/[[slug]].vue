@@ -8,6 +8,10 @@
     <div v-if="!isLoading && !error" class="page-content">
       <h1>{{ title }}</h1>
 
+      <div class="create-date">
+        <p>{{ createDate }}</p>
+      </div>
+
       <div v-html="html" />
     </div>
 
@@ -27,6 +31,7 @@ export default {
     return {
       title: '',
       excerpt: '',
+      createDate: '',
       html: '',
       error: false,
       isLoading: false,
@@ -68,6 +73,7 @@ export default {
       this.error = false
       this.title = data.title.rendered
       this.excerpt = data.excerpt.rendered
+      this.createDate = formatDate(data.date)
       this.html = data.content.rendered
     },
   },

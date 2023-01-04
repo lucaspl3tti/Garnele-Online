@@ -7,6 +7,10 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       routes: [
+        '/literatur',
+        '/baerblinge',
+        '/salmler',
+        '/zwergbunt-barsche',
         '/sonstige-aquaristik',
         '/legal',
         '/fischarten',
@@ -20,7 +24,14 @@ export default defineNuxtConfig({
         '/magazin-download',
         '/home',
         '/privacy',
-        '/sample-page',
+        '/foren-infoseiten',
+        '/articles/foren-infoseiten',
+        '/microdevario-kubotai',
+        '/articles/microdevario-kubotai',
+        '/apistogramma-macmasteri',
+        '/articles/apistogramma-macmasteri',
+        '/procambarus-clarkii',
+        '/articles/procambarus-clarkii',
         '/namenschaos',
         '/articles/namenschaos',
         '/youtube',

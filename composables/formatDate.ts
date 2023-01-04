@@ -1,4 +1,4 @@
-export default function (date: Date): string {
+export default function (date: string): string {
   return new Date(date).toLocaleDateString('de-DE', {
     year: 'numeric',
     month: '2-digit',

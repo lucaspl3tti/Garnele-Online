@@ -17,7 +17,7 @@
           <nav class="footer-menu__nav">
             <ul class="footer-menu__nav-list">
               <li class="footer-menu__nav-item">
-                <NuxtLink class="footer-menu__nav-link" to="/legal">
+                <NuxtLink class="footer-menu__nav-link" to="/impressum">
                   <span class="hover-underline">
                     Legal Disclosure - Impressum
                   </span>
@@ -30,7 +30,7 @@
                 </NuxtLink>
               </li>
               <li class="footer-menu__nav-item">
-                <NuxtLink class="footer-menu__nav-link" to="/privacy">
+                <NuxtLink class="footer-menu__nav-link" to="/datenschutz">
                   <span class="hover-underline">
                     Privacy Policy - Datenschutzerklärung
                   </span>

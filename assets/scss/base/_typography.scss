@@ -45,6 +45,10 @@ h6 {
   font-size: $font-size-h6-mobile;
 }
 
+.subheading {
+  font-size: $font-size-h5-mobile;
+}
+
 @include tablet-up {
   h1 {
     font-size: $font-size-h1;
@@ -68,5 +72,9 @@ h6 {
 
   h6 {
     font-size: $font-size-h6;
+  }
+
+  .subheading {
+    font-size: $font-size-h5;
   }
 }
