@@ -55,15 +55,15 @@ export default {
 
   async created() {
     const self = this
-    const fetchUrl = this.category.length > 0 || this.category > 0
+    let fetchUrl = this.category.length > 0 || this.category > 0
       ? `${this.$config.public.apiBase}/wp/v2/posts?categories=${this.category}`
       : `${this.$config.public.apiBase}/wp/v2/posts`
 
     if (this.additionalRequestOptions.length > 0) {
       if (this.category.length > 0 || this.category > 0) {
-        fetchUrl = `${fetchUrl}&$additionalRequestOptions}`
+        fetchUrl = `${fetchUrl}&${this.additionalRequestOptions}`
       } else {
-        fetchUrl = `${fetchUrl}?$additionalRequestOptions}`
+        fetchUrl = `${fetchUrl}?${this.additionalRequestOptions}`
       }
     }
 

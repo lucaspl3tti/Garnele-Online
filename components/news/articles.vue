@@ -1,6 +1,18 @@
 <template>
   <div class="articles">
     <div
+      v-if="articles.length > 0 && !error && showArticleCount"
+      class="articles__count"
+    >
+      <p>
+        {{ articles.length }}
+        <span v-if="articles.length === 1">Beitrag</span>
+        <span v-else>Beiträge</span>
+        gefunden
+      </p>
+    </div>
+
+    <div
       v-if="articles.length > 0 && !error"
       :class="['articles__news news', additionalClass]"
     >
@@ -61,17 +73,29 @@ export default {
     errorWording: {
       type: String,
       default: 'Artikel',
+    },
+
+    showArticleCount: {
+      type: Boolean,
+      default: true,
     }
   },
 }
 </script>
 
 <style lang="scss">
+.articles {
+  margin-top: spacing(10);
+
+  &__count {
+    font-size: $font-size-small-mobile;
+  }
+}
+
 .news {
   display: flex;
   flex-flow: column;
   gap: spacing(4);
-  margin-top: spacing(10);
 
   .card {
     height: 320px;
@@ -108,6 +132,12 @@ export default {
 }
 
 @include tablet-up {
+  .articles {
+    &__count {
+      font-size: $font-size-small;
+    }
+  }
+
   .news {
     flex-flow: row wrap;
 

@@ -15,13 +15,30 @@
       <div class="newest-articles pt-5">
         <h2 class="text-center">Aktuellste Artikel</h2>
 
+        <p class="subheading text-center">
+          Eine Übersicht der sechs aktuellsten Beiträge des Magazins.
+        </p>
+
         <NewsArticles
           v-if="!isLoading"
           :articles="newestArticles"
           :error="errorArticles"
           additionalClass="newest-articles__news"
           errorHomepageWording="Beiträge"
+          :showArticleCount="false"
         />
+
+        <div class="see-all-articles pt-5">
+          <BButton to="/alle-beitraege" variant="primary" style="width: 200px">
+            Alle Artikel
+            <Icon
+              name="bi:arrow-right"
+              size="24"
+              color="currentColor"
+              class="bi-arrow-right"
+            />
+          </BButton>
+        </div>
       </div>
     </div>
 

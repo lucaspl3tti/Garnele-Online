@@ -11,7 +11,7 @@
       </div>
 
       <div class="footer-main__menu footer-menu">
-        <div class="footer-menu__copyright">© Garnele-Online.de 2006-2022</div>
+        <div class="footer-menu__copyright">© Garnele-Online.de 2006-2023</div>
 
         <div class="footer-menu__menu">
           <nav class="footer-menu__nav">

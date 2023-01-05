@@ -7,7 +7,7 @@
 
     <PageContentOverview
       heading="Garnele-Online - News"
-      subheading="Hier finden Sie all unsere aktuellen News-Artikel."
+      subheading="Hier finden Sie alle aktuellen News-Artikel."
       category="3"
     />
   </main>

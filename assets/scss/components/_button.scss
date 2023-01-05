@@ -51,7 +51,8 @@
     background-color: $color-secondary-400 !important;
   }
 
-  &:focus {
+  &:focus,
+  &:focus-visible {
     border-color: $color-secondary-500;
     background-color: $color-secondary-500;
     color: $color-white;
