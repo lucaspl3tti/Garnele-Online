@@ -26,6 +26,9 @@ export default function (responseData: Array<Article>): any {
       excerpt: description,
       link: slug,
       createDate: createDate,
+      meta: {
+        ...article
+      }
     }
 
     foundArticles.push(articleObject)

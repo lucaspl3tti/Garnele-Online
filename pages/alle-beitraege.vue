@@ -10,8 +10,9 @@
 
     <PageContentOverview
       heading="Garnele-Online - Alle Beiträge"
-      subheading="Hier finden Sie alle Beiträge des Magazins.."
-      additionalRequestOptions="per_page=100"
+      subheading="Hier finden Sie alle Beiträge des Magazins."
+      additionalRequestOptions="per_page=60"
+      :isAllArticlesPage="true"
     />
   </main>
 </template>
