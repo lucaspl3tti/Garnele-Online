@@ -59,12 +59,19 @@
   min-width: 0;
   word-break: break-word;
   overflow-wrap: break-word;
+
+  &.is-vertically-aligned-center {
+    align-self: center;
+  }
+
+  &.is-vertically-aligned-bottom {
+    align-self: flex-end;
+  }
 }
 
 // alignments
 .aligncenter {
-  margin-left: auto !important;
-  margin-right: auto !important;
+  @include marginX(auto, $isImportant: true);
 }
 
 .alignright {

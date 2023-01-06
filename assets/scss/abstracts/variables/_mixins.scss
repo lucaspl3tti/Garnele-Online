@@ -1,7 +1,6 @@
 /**
 * ##### Layout Mixins #####
 */
-
 // spacing
 $space-base: 4px;
 
@@ -76,6 +75,9 @@ $space-base: 4px;
   left: $left;
 }
 
+/**
+* ##### Media Query Mixins #####
+*/
 // resposive behavior
 @mixin phone-only {
   @media (max-width: 576px) {
