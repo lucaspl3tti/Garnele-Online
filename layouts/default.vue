@@ -1,7 +1,7 @@
 <template>
   <AppMegaMenu />
 
-  <BContainer>
+  <BContainer class="main-container">
     <slot />
   </BContainer>
 

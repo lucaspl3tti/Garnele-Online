@@ -1,7 +1,7 @@
 <template>
   <main class="garnele-online garnele-online--page">
     <Head>
-      <Title>Garnele-Online - Impressum</Title>
+      <Title>Impressum</Title>
       <Meta
         name="description"
         content="Garnele-Online - Impressum - Legal Disclosure"

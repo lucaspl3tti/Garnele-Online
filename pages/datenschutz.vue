@@ -1,7 +1,7 @@
 <template>
   <main class="garnele-online garnele-online--page">
     <Head>
-      <Title>Garnele-Online - Datenschutzerklärung</Title>
+      <Title>Datenschutzerklärung</Title>
       <Meta
         name="description"
         content="Garnele-Online - Datenschutzerklärung - Privacy Policy"

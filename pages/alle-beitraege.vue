@@ -1,7 +1,7 @@
 <template>
   <main class="garnele-online garnele-online--news">
     <Head>
-      <Title>Garnele-Online.de - Alle Beiträge</Title>
+      <Title>Alle Beiträge</Title>
       <Meta
         name="description"
         content="Beitrags Übersichtsseite von Garnele-Online.de"

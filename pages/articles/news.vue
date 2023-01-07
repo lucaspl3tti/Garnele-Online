@@ -1,7 +1,7 @@
 <template>
   <main class="garnele-online garnele-online--news">
     <Head>
-      <Title>Garnele-Online.de - News-Artikel</Title>
+      <Title>News-Artikel</Title>
       <Meta name="description" content="News Artikel von Garnele-Online.de" />
     </Head>
 

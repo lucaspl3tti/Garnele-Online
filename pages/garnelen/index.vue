@@ -1,7 +1,7 @@
 <template>
   <main class="garnele-online garnele-online--news">
     <Head>
-      <Title>Garnele-Online.de - Garnelen</Title>
+      <Title>Garnelen</Title>
       <Meta name="description" content="Alles Infos und Beiträge rund um Garnelen." />
     </Head>
 

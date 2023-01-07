@@ -52,6 +52,11 @@ export default defineNuxtConfig({
     // Keys within public, will be also exposed to the client-side
     public: {
       apiBase: 'https://backend.garnele-online.de/wp-json',
+      siteUrl: 'https://garnele-online.de/',
+      siteName: 'Garnele-Online.de',
+      siteDescription: 'Das Online-Magazin für alle Bereiche der Süßwasser Aquaristik mit Fokus auf den Wirbellosen.',
+      language: 'de-DE',
+      titleSeparator: '-',
     },
   },
 
@@ -122,4 +127,6 @@ export default defineNuxtConfig({
   modules: ['bootstrap-vue-3/nuxt', 'nuxt-icon'],
 
   css: ['~/assets/scss/main.scss'],
+
+  extends: ['nuxt-seo-kit']
 })

@@ -6,15 +6,16 @@ body {
   color: $color-black;
 }
 
-main {
-  min-height: calc(100vh - 296px);
-  padding: 100px 0;
-}
 
 .container {
   margin: 0;
   padding: 0 spacing(4);
   max-width: none !important;
+}
+
+.main-container {
+  min-height: calc(100vh - 296px);
+  @include paddingY(100px, $isImportant: true);
 }
 
 a {
@@ -82,12 +83,12 @@ img {
     font-size: $font-size-normal;
   }
 
-  main {
-    min-height: calc(100vh - 314px);
-  }
-
   .container {
     padding: 0 spacing(15);
+  }
+
+  .main-container {
+    min-height: calc(100vh - 314px);
   }
 
   .hover-underline {
@@ -117,17 +118,17 @@ img {
 }
 
 @include tablet-portrait-up {
-  main {
+  .main-container {
     min-height: calc(100vh - 218px);
   }
 }
 
 @include desktop-up {
-  main {
-    padding: 150px 0;
-  }
-
   .container {
     padding: 0 spacing(30)
+  }
+
+  .main-container {
+    @include paddingY(150px, $isImportant: true);
   }
 }

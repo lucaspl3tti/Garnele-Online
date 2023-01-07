@@ -1,7 +1,7 @@
 <template>
   <main class="garnele-online garnele-online--article">
     <Head>
-      <Title>Garnele-Online.de - Artikel - {{ title }}</Title>
+      <Title>{{ title }} - Artikel</Title>
       <Meta name="description" :content="excerpt" />
     </Head>
 
