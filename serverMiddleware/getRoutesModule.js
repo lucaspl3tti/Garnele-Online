@@ -70,7 +70,7 @@ exports.getNuxtRoutes = async () => {
   const nuxtRoutes = [...await getRoutes()]
 
   let fileTxtContent = ''
-  nuxtRoutes.forEach(route => fileTxtContent = fileTxtContent + `'${route}',` + '\n')
+  nuxtRoutes.forEach(route => fileTxtContent = fileTxtContent + `'${route}',\n`)
 
   fs.unlink('serverMiddleware/nuxtRoutes.txt', (error) => {
     if (error) throw error
