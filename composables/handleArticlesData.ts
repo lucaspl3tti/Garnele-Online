@@ -3,6 +3,7 @@ interface Article {
   excerpt: { rendered: string };
   link: string,
   date: string,
+  categories: Array<number>,
 }
 
 export default function (responseData: Array<Article>): any {
@@ -10,6 +11,9 @@ export default function (responseData: Array<Article>): any {
 
   responseData.forEach(article => {
     const { title, excerpt, link, date } = article
+
+    if (article.categories.includes(22)) return
+
     const titleFormatted = decodeEntities(title.rendered)
     let description = excerpt.rendered
     let slug = link.replace(

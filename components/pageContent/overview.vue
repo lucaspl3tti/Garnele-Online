@@ -22,7 +22,7 @@
     <NewsArticles v-if="!isLoading" :articles="newsArticles" :error="error" />
 
     <div
-      v-if="isAllArticlesPage && newsArticles.length === maxArticles"
+      v-if="isAllArticlesPage && responseLength === maxArticles"
       class="load-more-articles mt-5"
     >
       <div v-if="isLoadingMore && !isLoading" class="loading">
@@ -30,8 +30,8 @@
       </div>
 
       <BButton
-        v-if="!isLoadingMore && newsArticles.length === maxArticles"
-        variant="primary"
+        v-if="!isLoadingMore && responseLength === maxArticles"
+        variant="secondary"
         @click="onClickLoadMoreArticles"
       >
         Mehr Beiträge laden
@@ -99,7 +99,7 @@ export default {
       activeFilter: {},
       currentPage: 1,
       maxArticles: 60,
-      maxArticlesDefault: 60,
+      responseLength: 0,
       isLoadingMore: false,
     }
   },
@@ -155,6 +155,7 @@ export default {
 
       this.error = false
       const data = response._data
+      this.responseLength = data.length
 
       const foundArticles = handleArticlesData(data)
       foundArticles.forEach(article => this.newsArticles.push(article))
@@ -212,8 +213,6 @@ export default {
           self.error = true
         },
       })
-
-      this.maxArticles = this.maxArticles + this.maxArticlesDefault
     }
   },
 }

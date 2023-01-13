@@ -7,10 +7,10 @@
         <div v-if="!errorHomepage" v-html="html" />
 
         <div class="error" v-else>
-          Der Inhalt der Startseite konnte leider nicht erfolgreich geladen werden.
+          Der Inhalt der Startseite konnte leider nicht erfolgreich geladen
+          werden.
         </div>
       </div>
-
 
       <div class="newest-articles pt-5">
         <h2 class="text-center">Aktuellste Artikel</h2>
@@ -29,7 +29,7 @@
         />
 
         <div class="see-all-articles pt-5">
-          <BButton to="/alle-beitraege" variant="primary" style="width: 200px">
+          <BButton to="/alle-beitraege" variant="secondary" style="width: 200px">
             Alle Artikel
             <Icon
               name="bi:arrow-right"
@@ -83,7 +83,7 @@ export default {
     addLinkStyling(this.$el)
 
     // fetch the six latest articles
-    await useFetch(`${this.$config.public.apiBase}/wp/v2/posts?per_page=6`, {
+    await useFetch(`${this.$config.public.apiBase}/wp/v2/posts?per_page=50`, {
       onRequestError({ request, options, errorHomepage }) {
         self.errorArticles = true
         self.isLoading = false
@@ -120,10 +120,11 @@ export default {
       const data = response._data
 
       const foundArticles = handleArticlesData(data)
-      foundArticles.forEach(article => this.newestArticles.push(article))
+      const latestArticles = foundArticles.slice(0, 6);
+      latestArticles.forEach(article => this.newestArticles.push(article))
 
       this.isLoading = false
-    }
+    },
   },
 }
 </script>
