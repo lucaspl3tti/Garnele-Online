@@ -1,9 +1,9 @@
 <template>
-  <header id="headerMain" class="header-main">
+  <header ref="headerMain" id="headerMain" class="header-main">
     <div class="header-main__bar">
       <BContainer>
         <div class="header-main__logo">
-          <NuxtLink to="/">
+          <NuxtLink to="/" @click="onMenuItemClicked">
             <IconLogo />
           </NuxtLink>
         </div>
@@ -35,17 +35,34 @@ export default {
     }
   },
 
+  mounted () {
+    document.addEventListener('click', this.handleClickOutside);
+  },
+
+  beforeUnmount() {
+    document.removeEventListener('click', this.handleClickOutside);
+  },
+
   methods: {
     onToggledMenu() {
       this.toggled = !this.toggled
     },
 
-    onMenuItemClicked() {
+    closeMenu() {
       this.toggled = false
 
       const toggleElement = this.$el.querySelector('.mega-menu-toggle')
       toggleElement.classList.remove('toggled')
       toggleElement.removeAttribute('aria-expanded')
+    },
+
+    handleClickOutside(event) {
+      if (!this.$refs.headerMain.contains(event.target) && this.toggled)
+        this.closeMenu()
+    },
+
+    onMenuItemClicked() {
+      this.closeMenu()
     },
   },
 }
