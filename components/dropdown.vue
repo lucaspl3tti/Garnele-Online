@@ -1,5 +1,5 @@
 <template>
-  <b-dropdown :id="`dropdown-${id}`" variant="primary">
+  <b-dropdown :id="`dropdown-${id}`" variant="secondary">
     <template #button-content>
       Sortieren nach: {{ this.activeItem?.value }}
 
@@ -67,8 +67,8 @@ export default {
   }
 
   &.show {
-    border-color: $color-secondary-400;
-    background-color: $color-secondary-400;
+    border-color: $color-primary-700;
+    background-color: $color-primary-700;
 
     .icon {
       transform: rotate(180deg);
@@ -76,10 +76,10 @@ export default {
 
     &:focus,
     &:focus-visible {
-      border-color: $color-secondary-500;
-      background-color: $color-secondary-500;
+      border-color: $color-primary-500;
+      background-color: $color-primary-500;
       color: $color-white;
-      box-shadow: 0px 0px 6px 3px rgba($color: $color-secondary-700, $alpha: 0.8);
+      box-shadow: 0px 0px 6px 3px rgba($color: $color-primary, $alpha: 0.8);
     }
   }
 

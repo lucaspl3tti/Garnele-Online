@@ -4,6 +4,7 @@ export default function (element: HTMLElement): void {
   wpBtns.forEach((wpBtn: Element): void => {
     // check if btn is block btn
     let isBlockBtn = false
+    let isBtnSecondary = false
     const parentContainer = wpBtn.parentElement
     if (parentContainer !== null) {
       const isButtonContainer =
@@ -16,6 +17,9 @@ export default function (element: HTMLElement): void {
 
       if (isButtonContainer && hasBlockBtnClass && !isWidth25Percent)
         isBlockBtn = true
+
+      if (parentContainer.classList.contains('is-style-outline'))
+        isBtnSecondary = true
     }
 
     const downloadable = wpBtn.hasAttribute('download')
@@ -32,7 +36,9 @@ export default function (element: HTMLElement): void {
       btn = document.createElement('button')
     }
 
-    btn.classList.add('btn', 'btn-primary')
+    const btnClass = !isBtnSecondary ? 'btn-primary' : 'btn-secondary'
+
+    btn.classList.add('btn', btnClass)
     if (isBlockBtn) btn.classList.add('btn-block')
 
     // btn.classList.add('btn')

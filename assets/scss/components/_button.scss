@@ -1,7 +1,7 @@
 .btn {
   min-width: 150px;
   height: 50px;
-  padding: spacing(3);
+  padding: spacing(3) spacing(5);
   border: 1px solid $color-black;
   border-radius: 40px;
   background-color: $color-black;
@@ -57,6 +57,34 @@
     background-color: $color-secondary-500;
     color: $color-white;
     box-shadow: 0px 0px 6px 3px rgba($color: $color-secondary-700, $alpha: 0.8);
+  }
+}
+
+.btn-secondary {
+  border-color: $color-primary;
+  background-color: $color-primary;
+  color: $color-white;
+  transition: color $animation-speed,
+    background-color $animation-speed,
+    border-color $animation-speed;
+
+  &:hover {
+    border-color: $color-primary-400;
+    background-color: $color-primary-400;
+    color: $color-white;
+  }
+
+  &:active {
+    border-color: $color-primary-700 !important;
+    background-color: $color-primary-700 !important;
+  }
+
+  &:focus,
+  &:focus-visible {
+    border-color: $color-primary-500;
+    background-color: $color-primary-500;
+    color: $color-white;
+    box-shadow: 0px 0px 6px 3px rgba($color: $color-primary, $alpha: 0.8);
   }
 }
 
