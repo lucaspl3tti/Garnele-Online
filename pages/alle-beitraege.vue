@@ -11,7 +11,7 @@
     <PageContentOverview
       heading="Garnele-Online - Alle Beiträge"
       subheading="Hier finden Sie alle Beiträge des Magazins."
-      additionalRequestOptions="per_page=60"
+      additionalRequestOptions="per_page=30"
       :isAllArticlesPage="true"
     />
   </main>

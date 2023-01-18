@@ -98,7 +98,7 @@ export default {
       ],
       activeFilter: {},
       currentPage: 1,
-      maxArticles: 60,
+      maxArticles: 30,
       responseLength: 0,
       isLoadingMore: false,
     }
