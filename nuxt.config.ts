@@ -7,6 +7,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       routes: [
+        '/magazin-download-2',
         '/procambarus',
         '/cambarellus',
         '/wasser',
@@ -25,6 +26,28 @@ export default defineNuxtConfig({
         '/magazin-download',
         '/home',
         '/privacy',
+        '/macrobrachium-brasiliense',
+        '/articles/macrobrachium-brasiliense',
+        '/tierarzneimittelgesetz',
+        '/articles/tierarzneimittelgesetz',
+        '/red-fancy-tiger',
+        '/articles/red-fancy-tiger',
+        '/euryrhynchus-amazoniensis',
+        '/articles/euryrhynchus-amazoniensis',
+        '/macrobrachium-rosenbergii',
+        '/articles/macrobrachium-rosenbergii',
+        '/golden-dragon',
+        '/articles/golden-dragon',
+        '/procambarus-virginalis',
+        '/articles/procambarus-virginalis',
+        '/licht-begriffe',
+        '/articles/licht-begriffe',
+        '/caridina',
+        '/articles/caridina',
+        '/ph-wert',
+        '/articles/ph-wert',
+        '/crystal-red',
+        '/articles/crystal-red',
         '/kosten-aquarien',
         '/articles/kosten-aquarien',
         '/kosten-300l-aquarium',
@@ -69,8 +92,8 @@ export default defineNuxtConfig({
         '/articles/procambarus',
         '/purple-zebra-shrimp',
         '/articles/purple-zebra-shrimp',
-      ]
-    }
+      ],
+    },
   },
 
   runtimeConfig: {
@@ -79,7 +102,8 @@ export default defineNuxtConfig({
       apiBase: 'https://backend.garnele-online.de/wp-json',
       siteUrl: 'https://garnele-online.de/',
       siteName: 'Garnele-Online.de',
-      siteDescription: 'Das Online-Magazin für alle Bereiche der Süßwasser Aquaristik mit Fokus auf den Wirbellosen.',
+      siteDescription:
+        'Das Online-Magazin für alle Bereiche der Süßwasser Aquaristik mit Fokus auf den Wirbellosen.',
       language: 'de-DE',
       titleSeparator: '-',
     },
@@ -153,5 +177,5 @@ export default defineNuxtConfig({
 
   css: ['~/assets/scss/main.scss'],
 
-  extends: ['nuxt-seo-kit']
+  extends: ['nuxt-seo-kit'],
 })
