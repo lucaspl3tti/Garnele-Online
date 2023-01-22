@@ -120,10 +120,6 @@ export default {
     })
   },
 
-  // mounted () {
-  //   document.addEventListener('click', event => this.onClickOutside(event))
-  // },
-
   methods: {
     handleResponse(response) {
       if (!response.ok || response.status == 404) return (this.error = true)
@@ -205,6 +201,8 @@ export default {
 
       if (childList.classList.contains('toggled')) {
         this.closeChildChildLists(childList)
+      } else {
+        this.closeOtherChildToggles()
       }
 
       childList.classList.toggle('hidden')
@@ -224,6 +222,21 @@ export default {
         this.closeChildToggleLinks(childChildToggleLinks)
 
       if (childChildLists.length > 0) this.closeChildLists(childChildLists)
+    },
+
+    closeOtherChildToggles() {
+      const toggledChildLists =
+        this.$el.querySelectorAll('[id^="menuChildList"].toggled')
+
+      if (toggledChildLists.length > 0) {
+        toggledChildLists.forEach(toggledList => {
+          const listToggle = toggledList.previousSibling
+          listToggle.classList.remove('toggled')
+
+          toggledList.classList.add('hidden')
+          toggledList.classList.remove('toggled')
+        })
+      }
     },
 
     onClickNavLink() {
@@ -250,15 +263,6 @@ export default {
         childList.classList.remove('toggled')
       })
     },
-
-    // onClickOutside(event) {
-    //   // console.log(event.target.classList)
-    //   let classList = [...event.target.classList]
-    //   let targetIsNavMenu = classList.filter(cls => cls.includes('nav-menu') || cls.includes('toggle-text') || cls.includes('icon') || cls.includes('mega-menu-toggle'))
-    //   targetIsNavMenu = targetIsNavMenu.length > 0 ? true : false
-
-    //   if (!targetIsNavMenu) this.onClickNavLink()
-    // }
   },
 }
 </script>

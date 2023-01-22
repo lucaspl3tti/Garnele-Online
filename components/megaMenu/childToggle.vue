@@ -1,5 +1,5 @@
 <template>
-  <a
+  <div
     class="nav-menu__link nav-menu__link--toggle"
     @click="event => onClickChildToggle(event)"
   >
@@ -12,7 +12,7 @@
       color="currentColor"
       class="bi-chevron-down"
     />
-  </a>
+  </div>
 </template>
 
 <script>
