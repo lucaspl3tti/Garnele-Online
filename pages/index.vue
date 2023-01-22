@@ -105,7 +105,7 @@ export default {
       this.errorHomepage = false
       const data = response._data
 
-      this.title = data.title.rendered
+      this.title = decodeEntities(data.title.rendered)
       this.html = data.content.rendered
     },
 

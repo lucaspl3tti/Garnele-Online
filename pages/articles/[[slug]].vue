@@ -71,7 +71,7 @@ export default {
       if (!response.ok || response.status == 404) return (this.error = true)
 
       this.error = false
-      this.title = data.title.rendered
+      this.title = decodeEntities(data.title.rendered)
       this.excerpt = data.excerpt.rendered
       this.createDate = formatDate(data.date)
       this.html = data.content.rendered

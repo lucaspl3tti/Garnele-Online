@@ -71,7 +71,7 @@ export default {
         this.isLegalPage = true
 
       this.error = false
-      this.title = data.title.rendered
+      this.title = decodeEntities(data.title.rendered)
       this.excerpt = data.excerpt.rendered
       this.html = data.content.rendered
     },
