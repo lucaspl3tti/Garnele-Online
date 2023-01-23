@@ -7,15 +7,13 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       routes: [
+        '/schneckenarten',
         '/magazin-download-2',
         '/procambarus',
         '/cambarellus',
         '/wasser',
         '/licht',
         '/literatur',
-        '/baerblinge',
-        '/salmler',
-        '/zwergbunt-barsche',
         '/sonstige-aquaristik',
         '/legal',
         '/fischarten',
@@ -32,8 +30,8 @@ export default defineNuxtConfig({
         '/articles/boraras-naevus',
         '/pomacea-diffusa',
         '/articles/pomacea-diffusa',
-        '/enneacampus-anorgii',
-        '/articles/enneacampus-anorgii',
+        '/enneacampus-ansorgii',
+        '/articles/enneacampus-ansorgii',
         '/white-pearl',
         '/articles/white-pearl',
         '/caridina-logemanni',
