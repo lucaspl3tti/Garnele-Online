@@ -125,6 +125,10 @@ export default {
       font-size: $font-size-small-mobile;
     }
 
+    .article-excerpt p {
+      margin-bottom: 0;
+    }
+
     .btn {
       margin-top: auto;
     }

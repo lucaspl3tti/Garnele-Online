@@ -33,6 +33,8 @@ exports.getNuxtRoutes = async () => {
       wpPosts = [...wpPosts, ...wpPosts2]
     }
 
+    console.log(`found ${wpPosts.length} number of article routes`)
+
     let wpPages = await axios.get(
       'https://backend.garnele-online.de/wp-json/wp/v2/pages?per_page=100'
     ).then(response => {
@@ -62,6 +64,8 @@ exports.getNuxtRoutes = async () => {
 
       wpPages = [...wpPages, ...wpPages2]
     }
+
+    console.log(`found ${wpPages.length} number of article routes`)
 
     const wpRoutes = [...wpPages, ...wpPosts]
     return wpRoutes
