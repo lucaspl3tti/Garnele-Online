@@ -7,6 +7,9 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       routes: [
+        '/krebsthemen',
+        '/garnelenthemen',
+        '/schneckenthemen',
         '/schneckenarten',
         '/magazin-download-2',
         '/procambarus',
@@ -24,6 +27,16 @@ export default defineNuxtConfig({
         '/magazin-download',
         '/home',
         '/privacy',
+        '/pseudosesarma-moeshi',
+        '/articles/pseudosesarma-moeshi',
+        '/artemia',
+        '/articles/artemia',
+        '/caridina-multidentata',
+        '/articles/caridina-multidentata',
+        '/ausgelaufenes-aquarium',
+        '/articles/ausgelaufenes-aquarium',
+        '/aulonocara-nyassae',
+        '/articles/aulonocara-nyassae',
         '/kuriose-rennschnecke',
         '/articles/kuriose-rennschnecke',
         '/boraras-naevus',
