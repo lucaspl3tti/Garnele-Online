@@ -7,6 +7,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       routes: [
+        '/produkttests',
         '/krebsthemen',
         '/garnelenthemen',
         '/schneckenthemen',
@@ -27,6 +28,18 @@ export default defineNuxtConfig({
         '/magazin-download',
         '/home',
         '/privacy',
+        '/caridina-sp-var-blaue-tuepfel',
+        '/articles/caridina-sp-var-blaue-tuepfel',
+        '/breeding-box-hang-on',
+        '/articles/breeding-box-hang-on',
+        '/teststreifen',
+        '/articles/teststreifen',
+        '/silikat',
+        '/articles/silikat',
+        '/phosphat',
+        '/articles/phosphat',
+        '/kalium',
+        '/articles/kalium',
         '/ancistrus-sp-brauner-antennenwels',
         '/articles/ancistrus-sp-brauner-antennenwels',
         '/acantopsis-dialuzona',
