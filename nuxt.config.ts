@@ -7,6 +7,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       routes: [
+        '/steckbriefe',
         '/pflanzenarten',
         '/produkttests',
         '/krebsthemen',
@@ -29,6 +30,12 @@ export default defineNuxtConfig({
         '/magazin-download',
         '/home',
         '/privacy',
+        '/caridina-sp-red-devil',
+        '/articles/caridina-sp-red-devil',
+        '/kleinanzeigen-abzocke',
+        '/articles/kleinanzeigen-abzocke',
+        '/ammonium',
+        '/articles/ammonium',
         '/eriocaulon-cinercum',
         '/articles/eriocaulon-cinercum',
         '/alternanthera-reineckii',
