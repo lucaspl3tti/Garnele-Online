@@ -7,6 +7,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       routes: [
+        '/krabbenarten',
         '/steckbriefe',
         '/pflanzenarten',
         '/produkttests',
@@ -30,6 +31,12 @@ export default defineNuxtConfig({
         '/magazin-download',
         '/home',
         '/privacy',
+        '/keilbecken-in-ecke',
+        '/articles/keilbecken-in-ecke',
+        '/neues-maerz-2023',
+        '/articles/neues-maerz-2023',
+        '/hydra',
+        '/articles/hydra',
         '/ph-wert-beeinflussen',
         '/articles/ph-wert-beeinflussen',
         '/meldepflicht-in-der-aquaristik',
