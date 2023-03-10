@@ -81,7 +81,9 @@ exports.getNuxtRoutes = async () => {
     console.log('File deleted!')
   })
 
-  fs.appendFile('serverMiddleware/nuxtRoutes.txt', fileTxtContent, (error) => {
+  const filename = `serverMiddleware/nuxtRoutes.txt`
+
+  fs.appendFile(filename, fileTxtContent, (error) => {
     if (error) throw error
     console.log('Saved!')
   })
