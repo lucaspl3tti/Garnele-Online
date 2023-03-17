@@ -93,12 +93,10 @@ export default {
 }
 
 .news {
-  display: flex;
-  flex-flow: column;
+  display: grid;
   gap: spacing(4);
 
   .card {
-    height: 320px;
     background-color: $color-white;
     border: 0 solid $color-gray-400;
     border-radius: 8px;
@@ -119,6 +117,10 @@ export default {
     &-body {
       display: flex;
       flex-flow: column;
+    }
+
+    &-text {
+      margin-bottom: 2rem;
     }
 
     .create-date {
@@ -143,13 +145,9 @@ export default {
   }
 
   .news {
-    flex-flow: row wrap;
+    grid-template-columns: repeat(2, 1fr);
 
     .card {
-      height: 400px;
-      flex: 0 0 calc(50% - spacing(4));
-      max-width: calc(50% - spacing(4));
-
       .create-date {
         font-size: $font-size-smaller;
       }
@@ -157,38 +155,15 @@ export default {
   }
 }
 
-@include tablet-portrait-up {
-  .news {
-    .card {
-      height: 320px;
-    }
-  }
-}
-
 @include desktop-up {
   .news {
+    grid-template-columns: repeat(3, 1fr);
     gap: spacing(12);
 
     .card {
-      height: 420px;
-      flex: 0 0 calc(33.333% - (spacing(24) / 3));
-      max-width: calc(33.333% - (spacing(24) / 3));
-    }
-  }
-}
-
-@media (min-width: 1400px) {
-  .news {
-    .card {
-      height: 380px;
-    }
-  }
-}
-
-@include desktop-large-up {
-  .news {
-    .card {
-      height: 320px;
+      &-text {
+        margin-bottom: 3rem;
+      }
     }
   }
 }
