@@ -312,9 +312,9 @@ export default defineNuxtConfig({
     plugins: [svgLoader()],
   },
 
-  modules: ['bootstrap-vue-3/nuxt', 'nuxt-icon'],
+  modules: ['bootstrap-vue-next/nuxt', 'nuxt-icon', '@nuxt/image-edge'],
 
-  css: ['~/assets/scss/main.scss'],
+  css: ['bootstrap/dist/css/bootstrap.css', '~/assets/scss/main.scss'],
 
   extends: ['nuxt-seo-kit'],
 })
