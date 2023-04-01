@@ -1,0 +1,13 @@
+.card {
+    &-title {
+        font-size: $font-size-h4-mobile;
+    }
+}
+
+@include tablet-up {
+    .card {
+        &-title {
+            font-size: $font-size-h4;
+        }
+    }
+}

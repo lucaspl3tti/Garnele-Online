@@ -21,8 +21,8 @@
         :key="index"
         class="news-article"
       >
-        <BCardTitle>
-          <NuxtLink :to="article.link" class="news-article__link">
+        <BCardTitle :tag="titleTag">
+          <NuxtLink :to="article.link" class="news-article__link hover-underline">
             {{ article.title }}
           </NuxtLink>
         </BCardTitle>
@@ -32,7 +32,7 @@
           <span class="article-excerpt" v-html="article.excerpt" />
         </BCardText>
 
-        <BButton :to="article.link" variant="primary" class="btn-block">
+        <BButton :to="article.link" variant="secondary" class="btn-block">
           Zum Artikel
           <Icon
             name="bi:arrow-right"
@@ -68,6 +68,11 @@ export default {
     additionalClass: {
       type: String,
       default: '',
+    },
+
+    titleTag: {
+      type: String,
+      default: 'h3',
     },
 
     errorWording: {

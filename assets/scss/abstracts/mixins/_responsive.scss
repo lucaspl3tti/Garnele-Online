@@ -1,0 +1,69 @@
+/**
+* ##### Media Query Mixins #####
+*/
+// resposive behavior
+@mixin phone-only {
+    @media (max-width: 576px) {
+      @content;
+    }
+  }
+
+  @mixin phone-portrait-up {
+    @media (min-width: 576px) {
+      @content;
+    }
+  }
+
+  @mixin phone-portrait-down {
+    @media (max-width: 576px) {
+      @content;
+    }
+  }
+
+  @mixin tablet-up {
+    @media (min-width: 768px) {
+      @content;
+    }
+  }
+
+  @mixin tablet-down {
+    @media (max-width: 768px) {
+      @content;
+    }
+  }
+
+  @mixin tablet-portrait-up {
+    @media (min-width: 992px) {
+      @content;
+    }
+  }
+
+  @mixin tablet-portrait-down {
+    @media (max-width: 992px) {
+      @content;
+    }
+  }
+
+  @mixin desktop-up {
+    @media (min-width: 1200px) {
+      @content;
+    }
+  }
+
+  @mixin desktop-down {
+    @media (max-width: 1200px) {
+      @content;
+    }
+  }
+
+  @mixin desktop-large-up {
+    @media (min-width: 1600px) {
+      @content;
+    }
+  }
+
+  @mixin desktop-4k-up {
+    @media (min-width: 2400px) {
+      @content;
+    }
+  }
