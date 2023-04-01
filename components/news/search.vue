@@ -9,7 +9,7 @@
       <BFormInput id="news-search-input" v-model="searchText" trim />
     </BFormGroup>
 
-    <BButton type="submit" variant="primary" class="btn-icon">Submit</BButton>
+    <BButton type="submit" variant="secondary" class="btn-icon">Submit</BButton>
   </BForm>
 </template>
 

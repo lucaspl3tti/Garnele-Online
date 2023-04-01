@@ -1,5 +1,5 @@
 <template>
-  <b-dropdown :id="`dropdown-${id}`" variant="secondary">
+  <b-dropdown :id="`dropdown-${id}`" variant="primary">
     <template #button-content>
       Sortieren nach: {{ this.activeItem?.value }}
 

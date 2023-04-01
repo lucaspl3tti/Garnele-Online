@@ -7,9 +7,9 @@
         @searched="onSearch"
     /> -->
 
-    <p v-if="subheading.length > 0" class="subheading">
+    <h2 v-if="subheading.length > 0" class="subheading">
       {{ subheading }}
-    </p>
+    </h2>
 
     <div class="sort-articles">
       <Dropdown
@@ -31,7 +31,7 @@
 
       <BButton
         v-if="!isLoadingMore && responseLength === maxArticles"
-        variant="secondary"
+        variant="primary"
         @click="onClickLoadMoreArticles"
       >
         Mehr Beiträge laden
@@ -217,3 +217,15 @@ export default {
   },
 }
 </script>
+
+<style lang="scss" scoped>
+.sort-articles {
+  margin: 30px 0;
+}
+
+@include desktop-up {
+  .sort-articles {
+    margin: 50px 0 30px;
+  }
+}
+</style>

@@ -29,7 +29,7 @@
         />
 
         <div class="see-all-articles pt-5">
-          <BButton to="/alle-beitraege" variant="secondary" style="width: 200px">
+          <BButton to="/alle-beitraege" variant="primary" style="width: 200px">
             Alle Artikel
             <Icon
               name="bi:arrow-right"

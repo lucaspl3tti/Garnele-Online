@@ -10,16 +10,20 @@
     "lintfix": "eslint --fix --ext \".ts,.js,.vue\" --ignore-path .gitignore ."
   },
   "devDependencies": {
+    "@nuxt/image-edge": "^1.0.0-27968280.9739e4d",
+    "@popperjs/core": "^2.11.6",
     "@types/aos": "^3.0.4",
     "@typescript-eslint/eslint-plugin": "^5.43.0",
     "@typescript-eslint/parser": "^5.43.0",
     "@vue/eslint-config-standard": "^8.0.1",
+    "bootstrap": "^5.2.3",
+    "bootstrap-vue-next": "^0.7.3",
     "eslint": "^8.27.0",
     "eslint-config-prettier": "^8.5.0",
     "eslint-plugin-nuxt": "^4.0.0",
     "eslint-plugin-prettier": "^4.2.1",
     "eslint-plugin-vue": "^9.7.0",
-    "nuxt": "3.0.0",
+    "nuxt": "3.3.0",
     "nuxt-icon": "^0.1.7",
     "nuxt-seo-kit": "^0.4.8",
     "prettier": "^2.7.1",
@@ -27,13 +31,9 @@
     "vue-i18n": "^9.2.2"
   },
   "dependencies": {
-    "@nuxt/image": "^0.7.1",
-    "@popperjs/core": "^2.11.6",
     "aos": "^2.3.4",
     "axios": "^1.2.2",
-    "bootstrap": "^5.2.2",
     "bootstrap-icons": "^1.9.1",
-    "bootstrap-vue-3": "^0.3.12",
     "fs": "^0.0.1-security",
     "sass": "^1.56.0",
     "vite-svg-loader": "^3.6.0"
