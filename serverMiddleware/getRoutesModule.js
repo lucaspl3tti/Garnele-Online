@@ -16,7 +16,10 @@ exports.getNuxtRoutes = async () => {
       return postUrls
     })
 
-    if (wpPosts.length > 200) {
+    console.log(`found ${wpPosts.length} number of article routes`)
+
+    if (wpPosts.length >= 200) {
+      console.log('searching for more articles')
       const wpPosts2 = await axios.get(
         'https://backend.garnele-online.de/wp-json/wp/v2/posts?per_page=100&page=2'
       ).then(response => {
@@ -31,9 +34,8 @@ exports.getNuxtRoutes = async () => {
       })
 
       wpPosts = [...wpPosts, ...wpPosts2]
+      console.log(`found ${wpPosts.length} number of article routes`)
     }
-
-    console.log(`found ${wpPosts.length} number of article routes`)
 
     let wpPages = await axios.get(
       'https://backend.garnele-online.de/wp-json/wp/v2/pages?per_page=100'
@@ -65,7 +67,7 @@ exports.getNuxtRoutes = async () => {
       wpPages = [...wpPages, ...wpPages2]
     }
 
-    console.log(`found ${wpPages.length} number of article routes`)
+    console.log(`found ${wpPages.length} number of page routes`)
 
     const wpRoutes = [...wpPages, ...wpPosts]
     return wpRoutes
