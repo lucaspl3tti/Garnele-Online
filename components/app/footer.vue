@@ -4,7 +4,6 @@
       <div class="footer-main__logo">
         <NuxtLink to="/">
           <nuxt-img
-            format="webp"
             src="/img/GO1Kopie.jpg"
             alt="Garnele-Online Original Logo"
             width="400px"
