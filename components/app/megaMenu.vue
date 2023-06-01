@@ -3,7 +3,11 @@
     <div class="header-main__bar">
       <BContainer>
         <div class="header-main__logo">
-          <NuxtLink to="/" @click="onMenuItemClicked" aria-label="Back to Homepage">
+          <NuxtLink
+            to="/"
+            @click="onMenuItemClicked"
+            aria-label="Back to Homepage"
+          >
             <IconLogo />
           </NuxtLink>
         </div>
