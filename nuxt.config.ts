@@ -23,6 +23,13 @@ if (routesFileExists) {
 }
 
 /**
+ * .env data
+ */
+const { env } = process
+const apiBase = env.API_URL
+const siteUrl = env.APP_URL
+
+/**
  * Define garnele-online project nuxt config and settings
  *
  * https://nuxt.com/docs/getting-started/configuration
@@ -40,8 +47,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     // Keys within public, will be also exposed to the client-side
     public: {
-      apiBase: 'https://backend.garnele-online.de/wp-json',
-      siteUrl: 'https://garnele-online.de/',
+      apiBase,
+      siteUrl,
       siteName: 'Garnele-Online.de',
       siteDescription:
         'Das Online-Magazin für alle Bereiche der Süßwasser Aquaristik mit Fokus auf den Wirbellosen.',
@@ -55,7 +62,7 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'de' },
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1',
-      title: 'Garnele-Online',
+      title: 'Garnele-Online.de',
       meta: [
         {
           name: 'description',
