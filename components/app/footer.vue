@@ -3,12 +3,9 @@
     <BContainer>
       <div class="footer-main__logo">
         <NuxtLink to="/">
-          <nuxt-img
-            format="webp"
+          <img
             src="/img/GO1Kopie.jpg"
             alt="Garnele-Online Original Logo"
-            width="400px"
-            height="80px"
           />
         </NuxtLink>
       </div>

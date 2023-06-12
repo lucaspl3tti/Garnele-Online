@@ -40,8 +40,6 @@ module.exports = async () => {
       console.log('')
     }
 
-    console.log(`found ${wpPosts.length} number of article routes`)
-
     let wpPages = await axios.get(
       'https://backend.garnele-online.de/wp-json/wp/v2/pages?per_page=100'
     ).then(response => {
@@ -79,7 +77,6 @@ module.exports = async () => {
       console.log(`found ${wpPages.length} number of page routes in total`)
       console.log('')
     }
-
 
     const wpRoutes = [...wpPages, ...wpPosts]
     return wpRoutes
