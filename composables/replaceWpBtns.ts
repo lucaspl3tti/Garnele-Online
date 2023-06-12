@@ -1,4 +1,5 @@
 export default function (element: HTMLElement): void {
+  if (!element) return
   const wpBtns = element.querySelectorAll('.wp-element-button')
 
   wpBtns.forEach((wpBtn: Element): void => {

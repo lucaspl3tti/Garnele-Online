@@ -1,4 +1,5 @@
 export default function (element: HTMLElement, isLegalPage = false): void {
+  if (!element) return
   const links = element.querySelectorAll('a')
 
   links.forEach((link: HTMLAnchorElement): void => {
