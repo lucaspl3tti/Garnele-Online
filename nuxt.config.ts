@@ -28,6 +28,7 @@ if (routesFileExists) {
 const { env } = process
 const apiBase = env.API_URL
 const siteUrl = env.APP_URL
+const enableDevTools = env.ENABLE_DEV_TOOLS
 
 /**
  * Define garnele-online project nuxt config and settings
@@ -107,6 +108,8 @@ export default defineNuxtConfig({
         },
       ],
     },
+
+    rootId: 'nuxt-app',
   },
 
   vite: {
@@ -124,6 +127,8 @@ export default defineNuxtConfig({
   modules: ['bootstrap-vue-next/nuxt', 'nuxt-icon', '@nuxt/image-edge'],
 
   css: ['bootstrap/dist/css/bootstrap.css', '~/assets/scss/main.scss'],
+
+  devtools: enableDevTools,
 
   extends: ['nuxt-seo-kit'],
 })
