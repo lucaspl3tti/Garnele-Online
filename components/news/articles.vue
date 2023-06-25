@@ -22,7 +22,10 @@
         class="news-article"
       >
         <BCardTitle :tag="titleTag">
-          <NuxtLink :to="article.link" class="news-article__link hover-underline">
+          <NuxtLink
+            :to="article.link"
+            class="news-article__link hover-underline"
+          >
             {{ article.title }}
           </NuxtLink>
         </BCardTitle>
@@ -125,7 +128,7 @@ export default {
     }
 
     &-text {
-      margin-bottom: 2rem;
+      margin-bottom: spacing(8);
     }
 
     .create-date {

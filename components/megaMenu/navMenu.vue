@@ -143,9 +143,7 @@ export default {
           title,
           slug,
           childs: [],
-          meta: {
-            ...menuItem,
-          },
+          meta: { ...menuItem },
         }
 
         if (item.parent != '0') {
@@ -157,7 +155,7 @@ export default {
     },
 
     addItemToList(item) {
-      this.menuItems = [...this.menuItems, item]
+      this.menuItems = [ ...this.menuItems, item ]
     },
 
     addItemToParent(item) {
