@@ -36,8 +36,30 @@ module.exports = async () => {
       })
 
       wpPosts = [...wpPosts, ...wpPosts2]
-      console.log(`found ${wpPosts.length} number of article routes in total`)
+      console.log(`found ${wpPosts.length} number of article routes${wpPosts.length >= 400 ? '' : ' in total'}`)
       console.log('')
+
+      if (wpPosts.length >= 400) {
+        console.log('searching for more articles...')
+
+        const wpPosts3 = await axios.get(
+          'https://backend.garnele-online.de/wp-json/wp/v2/posts?per_page=100&page=3'
+        ).then(response => {
+          const postUrls = []
+
+          response.data.forEach(post => {
+            const urls = [`/${post.slug}`, `/articles/${post.slug}`]
+            urls.forEach(url => postUrls.push(url))
+          })
+
+          return postUrls
+        })
+
+        wpPosts = [...wpPosts, ...wpPosts3]
+
+        console.log(`found ${wpPosts.length} number of article routes${wpPosts.length >= 600 ? '' : ' in total'}`)
+        console.log('')
+      }
     }
 
     let wpPages = await axios.get(
@@ -53,7 +75,7 @@ module.exports = async () => {
       return pageUrls
     })
 
-    console.log(`found ${wpPages.length} number of article routes${wpPages.length >= 100 ? '' : ' in total'}`)
+    console.log(`found ${wpPages.length} number of page routes${wpPages.length >= 100 ? '' : ' in total'}`)
     console.log('')
 
     if (wpPages.length >= 100) {

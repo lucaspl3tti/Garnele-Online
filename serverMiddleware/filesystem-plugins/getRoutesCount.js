@@ -5,5 +5,5 @@ const directory2 = argv[3]
 
 countRoutes(directory1, directory2, (error, routesCount) => {
   if (error) return console.error(error)
-  console.log(routesCount)
+  console.log(`${routesCount} routes were copied into dist directory.`)
 })
