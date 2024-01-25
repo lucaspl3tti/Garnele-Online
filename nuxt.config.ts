@@ -4,9 +4,8 @@
 import svgLoader from 'vite-svg-loader'
 
 /**
- * require modules
+ * import modules
  */
-// const filesystem = require('fs')
 import fs from 'fs'
 const filesystem = fs
 
@@ -32,8 +31,14 @@ if (routesFileExists) {
  */
 const { env } = process
 const apiBase = env.API_URL
+const graphqlUrl = env.GRAPHQL_URL
 const siteUrl = env.APP_URL
 const environment = env.APP_ENV
+
+/**
+ * Config data
+ */
+const isDev = environment === 'dev' ? true : false
 
 /**
  * Define garnele-online project nuxt config and settings
@@ -44,7 +49,7 @@ const environment = env.APP_ENV
 export default defineNuxtConfig({
   // ssr: true,
   linkChecker: { failOn404: false, trailingSlashes: true },
-  devtools: environment === 'dev' ? true : false,
+  devtools: isDev,
 
   nitro: {
     prerender: {
@@ -56,6 +61,7 @@ export default defineNuxtConfig({
     // Keys within public, will be also exposed to the client-side
     public: {
       apiBase,
+      graphqlUrl,
       siteUrl,
       siteName: 'Garnele-Online.de',
       siteDescription:

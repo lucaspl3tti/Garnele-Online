@@ -23,6 +23,7 @@ const runtimeConfig = useRuntimeConfig()
 const self = getCurrentInstance()
 const mainElement = ref('')
 
+const { apiBase } = runtimeConfig.public
 const title = ref('')
 const excerpt = ref('')
 const html = ref('')
@@ -35,10 +36,7 @@ if (slug === 'legal' || slug === 'privacy') {
   isLegalPage.value = true
 }
 
-const fetchData = await $fetch(
-  `${runtimeConfig.public.apiBase}/wuxt/v1/slug/${slug}`,
-  {}
-)
+const fetchData = await $fetch(`${apiBase}/wuxt/v1/slug/${slug}`, {})
 await getSeoData(fetchData)
 
 onMounted(async () => {

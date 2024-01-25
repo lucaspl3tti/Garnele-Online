@@ -88,6 +88,8 @@ const runtimeConfig = useRuntimeConfig()
 // const self = getCurrentInstance();
 const pageContent = ref('')
 
+const { apiBase } = runtimeConfig.public
+const fetchUrl = ref('')
 const isLoading = ref(true)
 const isLoadingMore = ref(false)
 const error = ref(false)
@@ -109,18 +111,18 @@ const maxArticles = ref(30)
 const responseLength = ref(0)
 
 onMounted(async () => {
-  const defaultFetchUrl = `${runtimeConfig.public.apiBase}/wp/v2/posts?per_page=${maxArticles.value}`
+  const defaultFetchUrl = `${apiBase}/wp/v2/posts?per_page=${maxArticles.value}`
 
-  let fetchUrl =
+  fetchUrl.value =
     properties.category.length > 0 || properties.category > 0
       ? `${defaultFetchUrl}&categories=${properties.category}`
       : defaultFetchUrl
 
   if (properties.additionalRequestOptions.length > 0) {
-    fetchUrl = `${fetchUrl}&${properties.additionalRequestOptions}`
+    fetchUrl.value = `${fetchUrl.value}&${properties.additionalRequestOptions}`
   }
 
-  const fetchData = await $fetch(fetchUrl)
+  const fetchData = await $fetch(fetchUrl.value)
   responseLength.value = fetchData.length
 
   await handleResponseData(fetchData)
@@ -149,10 +151,13 @@ function handleResponseData(data, isLoadMore = false) {
   const foundArticles = handleArticlesData(data)
   foundArticles.forEach((article) => news.push(article))
 
-  newsArticles.value = [...news]
-
-  if (!isLoadMore) isLoading.value = false
-  if (isLoadMore) isLoadingMore.value = false
+  if (!isLoadMore) {
+    newsArticles.value = [...news]
+    isLoading.value = false
+  } else {
+    newsArticles.value = [...newsArticles.value, ...news]
+    isLoadingMore.value = false
+  }
 }
 
 // function onSearch(results) {
@@ -198,10 +203,11 @@ async function onClickLoadMoreArticles() {
   isLoadingMore.value = true
   ++currentPage.value
 
-  const fetchData = await $fetch(fetchUrl)
+  const fetchMoreUrl = `${fetchUrl.value}&page=${currentPage.value}`
+  const fetchData = await $fetch(fetchMoreUrl)
   responseLength.value = fetchData.length
 
-  await handleResponseData(fetchData)
+  await handleResponseData(fetchData, isLoadingMore.value)
 }
 </script>
 

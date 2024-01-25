@@ -104,13 +104,13 @@ const self = getCurrentInstance()
 const menu = ref('')
 
 const emit = defineEmits(['menu-item-clicked'])
+
+const { apiBase } = runtimeConfig.public
 let items = []
 const menuItems = ref([])
 const error = ref(false)
 
-const fetchData = await $fetch(
-  `${runtimeConfig.public.apiBase}/custom/wp-menu/5`
-)
+const fetchData = await $fetch(`${apiBase}/custom/wp-menu/5`)
 await handleResponseData(fetchData)
 
 function handleResponseData(data) {

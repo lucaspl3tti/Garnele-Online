@@ -17,31 +17,23 @@
   </client-only>
 </template>
 
-<script>
-export default {
-  props: {
-    articlesToSearchThrough: {
-      type: Array,
-      default: () => [],
-    },
+<script setup>
+const properties = defineProps({
+  articlesToSearchThrough: {
+    type: Array,
+    default: () => [],
   },
+})
 
-  emits: ['searched'],
+const emit = defineEmits(['searched'])
 
-  data() {
-    return {
-      searchText: '',
-    }
-  },
+const searchText = ref('')
 
-  methods: {
-    onSubmit() {
-      const results = this.articlesToSearchThrough.filter((article) =>
-        article.title.includes(this.searchText)
-      )
+function onSubmit() {
+  const results = [...properties.articlesToSearchThrough].filter((article) => {
+    article.title.includes(searchText.value)
+  })
 
-      this.$emit('searched', results)
-    },
-  },
+  emit('searched', results)
 }
 </script>

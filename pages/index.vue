@@ -54,6 +54,7 @@ const runtimeConfig = useRuntimeConfig()
 const self = getCurrentInstance()
 const homepage = ref('')
 
+const { apiBase, graphqlUrl } = runtimeConfig.public
 const lastModified = ref('')
 const title = ref('')
 const html = ref('')
@@ -62,7 +63,7 @@ const errorHomepage = ref(false)
 const errorArticles = ref(false)
 const isLoading = ref(true)
 
-const homepageData = await $fetch('https://backend.garnele-online.de/graphql', {
+const homepageData = await $fetch(graphqlUrl, {
   method: 'get',
   query: {
     query: `
@@ -82,9 +83,7 @@ const homepageData = await $fetch('https://backend.garnele-online.de/graphql', {
   },
 })
 
-const articlesData = await $fetch(
-  `${runtimeConfig.public.apiBase}/wp/v2/posts?per_page=50`
-)
+const articlesData = await $fetch(`${apiBase}/wp/v2/posts?per_page=50`)
 
 onMounted(async () => {
   handleHomepageResponse(homepageData)
@@ -118,12 +117,7 @@ function handleHomepageResponse(response) {
 }
 
 function handleArticlesResponse(posts) {
-  if (posts.length === 0) {
-    errorArticles.value = true
-    return
-  }
-
-  if (!posts) {
+  if (!posts || posts.length === 0) {
     errorArticles.value = true
     return
   }

@@ -23,6 +23,7 @@ const runtimeConfig = useRuntimeConfig()
 const self = getCurrentInstance()
 const mainElement = ref('')
 
+const { apiBase } = runtimeConfig.public
 const title = ref('')
 const excerpt = ref('')
 const html = ref('')
@@ -31,10 +32,7 @@ const error = ref(false)
 const isLoading = ref(true)
 const isLegalPage = ref(false)
 
-const fetchData = await $fetch(
-  `${runtimeConfig.public.apiBase}/wuxt/v1/slug/privacy`,
-  {}
-)
+const fetchData = await $fetch(`${apiBase}/wuxt/v1/slug/privacy`, {})
 
 onMounted(async () => {
   await handleResponseData(fetchData)

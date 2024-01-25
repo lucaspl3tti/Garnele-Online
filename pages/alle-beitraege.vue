@@ -3,7 +3,6 @@
     <page-content-overview
       heading="Garnele-Online - Alle Beiträge"
       subheading="Hier finden Sie alle Beiträge des Magazins."
-      additional-request-options="per_page=30"
       :is-all-articles-page="true"
     />
   </main>
