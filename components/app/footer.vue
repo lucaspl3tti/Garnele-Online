@@ -1,52 +1,51 @@
 <template>
   <footer class="footer-main">
-    <BContainer>
+    <b-container>
       <div class="footer-main__logo">
-        <NuxtLink to="/">
-          <img
-            src="/img/GO1Kopie.jpg"
-            alt="Garnele-Online Original Logo"
-          />
-        </NuxtLink>
+        <nuxt-link to="/">
+          <img src="/img/GO1Kopie.jpg" alt="Garnele-Online Original Logo" />
+        </nuxt-link>
       </div>
 
       <div class="footer-main__menu footer-menu">
-        <div class="footer-menu__copyright">© Garnele-Online.de 2006 - {{ new Date().getFullYear() }}</div>
+        <div class="footer-menu__copyright">
+          © Garnele-Online.de 2006 - {{ new Date().getFullYear() }}
+        </div>
 
         <div class="footer-menu__menu">
           <nav class="footer-menu__nav">
             <ul class="footer-menu__nav-list">
               <li class="footer-menu__nav-item">
-                <NuxtLink class="footer-menu__nav-link" to="/impressum">
+                <nuxt-link class="footer-menu__nav-link" to="/impressum">
                   <span class="hover-underline">
                     Legal Disclosure - Impressum
                   </span>
-                  <Icon
+                  <icon
                     name="bi:arrow-right"
                     size="24"
                     color="currentColor"
                     class="bi-arrow-right"
                   />
-                </NuxtLink>
+                </nuxt-link>
               </li>
               <li class="footer-menu__nav-item">
-                <NuxtLink class="footer-menu__nav-link" to="/datenschutz">
+                <nuxt-link class="footer-menu__nav-link" to="/datenschutz">
                   <span class="hover-underline">
                     Privacy Policy - Datenschutzerklärung
                   </span>
-                  <Icon
+                  <icon
                     name="bi:arrow-right"
                     size="24"
                     color="currentColor"
                     class="bi-arrow-right"
                   />
-                </NuxtLink>
+                </nuxt-link>
               </li>
             </ul>
           </nav>
         </div>
       </div>
-    </BContainer>
+    </b-container>
   </footer>
 </template>
 

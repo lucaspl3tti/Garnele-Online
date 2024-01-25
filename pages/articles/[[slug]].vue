@@ -1,10 +1,5 @@
 <template>
-  <main class="garnele-online garnele-online--article">
-    <Head>
-      <Title>{{ title }} - Artikel</Title>
-      <Meta name="description" :content="excerpt" />
-    </Head>
-
+  <main ref="mainElement" class="garnele-online garnele-online--article">
     <div v-if="!isLoading && !error" class="page-content">
       <h1>{{ title }}</h1>
 
@@ -20,62 +15,77 @@
     </div>
 
     <div v-if="isLoading" class="loading">
-      <BSpinner label="Spinning"></BSpinner>
+      <b-spinner label="Spinning"></b-spinner>
     </div>
   </main>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-      title: '',
-      excerpt: '',
-      createDate: '',
-      html: '',
-      error: false,
-      isLoading: false,
-    }
-  },
+<script setup>
+const route = useRoute()
+const slug = route.params.slug
+const runtimeConfig = useRuntimeConfig()
+const self = getCurrentInstance()
+const mainElement = ref('')
 
-  async created() {
-    const self = this
-    const slug = this.$route.params.slug
-    this.isLoading = true
+const { apiBase } = runtimeConfig.public
+const title = ref('')
+const excerpt = ref('')
+const html = ref('')
+const createDate = ref('')
+const lastModified = ref('')
+const error = ref(false)
+const isLoading = ref(true)
 
-    await useFetch(`${this.$config.public.apiBase}/wuxt/v1/slug/${slug}`, {
-      onRequestError({ request, options, error }) {
-        self.isLoading = false
-        self.error = true
-      },
-      onResponse({ request, response, options }) {
-        const data = response._data
+const fetchData = await $fetch(`${apiBase}/wuxt/v1/slug/${slug}`, {})
+if (fetchData.type === 'page') {
+  throw new Error(
+    'Trying to fetch data from normal page as article. Please check your configuration.'
+  )
+}
 
-        if (data.type === 'page') return self.$router.push(`/${slug}`)
+await getSeoData(fetchData)
 
-        self.handleResponse(response, data)
-      },
-      onResponseError({ request, response, options }) {
-        self.isLoading = false
-        self.error = true
-      },
-    })
+onMounted(async () => {
+  if (fetchData.type === 'page') {
+    return navigateTo(`/${slug}`)
+  }
 
-    replaceWpBtns(this.$el)
-    addLinkStyling(this.$el)
-  },
+  await handleResponseData(fetchData)
 
-  methods: {
-    handleResponse(response, data) {
-      this.isLoading = false
-      if (!response.ok || response.status == 404) return (this.error = true)
+  // replace button elements and style links correctly
+  replaceWpBtns(mainElement.value)
+  addLinkStyling(mainElement.value)
 
-      this.error = false
-      this.title = decodeEntities(data.title.rendered)
-      this.excerpt = data.excerpt.rendered
-      this.createDate = formatDate(data.date)
-      this.html = data.content.rendered
+  isLoading.value = false
+})
+
+useHead({
+  title: `${title.value} - Artikel`,
+  meta: [
+    {
+      name: 'description',
+      content: excerpt.value,
     },
-  },
+  ],
+})
+
+function getSeoData(data) {
+  title.value = removeHtmlTags(data.title.rendered)
+  excerpt.value = removeHtmlTags(data.excerpt.rendered)
+}
+
+function handleResponseData(data) {
+  if (!data) {
+    error.value = true
+    return
+  }
+
+  error.value = false
+
+  title.value = decodeEntities(data.title.rendered)
+  excerpt.value = decodeEntities(data.excerpt.rendered)
+  html.value = data.content.rendered
+  createDate.value = formatDate(data.date)
+  lastModified.value = data.lastModified
 }
 </script>

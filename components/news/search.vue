@@ -1,42 +1,39 @@
 <template>
-  <BForm @submit.prevent="onSubmit" class="news__search">
-    <BFormGroup
-      id="form-group-news-search"
-      description="Suche nach Artikel-Namen."
-      label="Suchtext eingeben..."
-      label-for="news-search-input"
-    >
-      <BFormInput id="news-search-input" v-model="searchText" trim />
-    </BFormGroup>
+  <client-only>
+    <b-form class="news__search" @submit.prevent="onSubmit">
+      <b-form-group
+        id="form-group-news-search"
+        description="Suche nach Artikel-Namen."
+        label="Suchtext eingeben..."
+        label-for="news-search-input"
+      >
+        <b-form-input id="news-search-input" v-model="searchText" trim />
+      </b-form-group>
 
-    <BButton type="submit" variant="secondary" class="btn-icon">Submit</BButton>
-  </BForm>
+      <b-button type="submit" variant="secondary" class="btn-icon">
+        Submit
+      </b-button>
+    </b-form>
+  </client-only>
 </template>
 
-<script>
-export default {
-  emits: ['searched'],
-
-  props: {
-    articlesToSearchThrough: {
-      type: Array,
-      default: () => []
-    },
+<script setup>
+const properties = defineProps({
+  articlesToSearchThrough: {
+    type: Array,
+    default: () => [],
   },
+})
 
-  data() {
-    return {
-      searchText: ''
-    }
-  },
+const emit = defineEmits(['searched'])
 
-  methods: {
-    onSubmit() {
-      const results =
-        this.articlesToSearchThrough.filter(article => article.title.includes(this.searchText))
+const searchText = ref('')
 
-      this.$emit('searched', results)
-    },
-  },
+function onSubmit() {
+  const results = [...properties.articlesToSearchThrough].filter((article) => {
+    article.title.includes(searchText.value)
+  })
+
+  emit('searched', results)
 }
 </script>

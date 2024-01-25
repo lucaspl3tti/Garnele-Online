@@ -1,21 +1,21 @@
 <template>
-  <header ref="headerMain" id="headerMain" class="header-main">
+  <header id="headerMain" ref="headerMain" class="header-main">
     <div class="header-main__bar">
-      <BContainer>
+      <b-container>
         <div class="header-main__logo">
-          <NuxtLink
+          <nuxt-link
             to="/"
-            @click="onMenuItemClicked"
             aria-label="Back to Homepage"
+            @click="onMenuItemClicked"
           >
-            <IconLogo />
-          </NuxtLink>
+            <icon-logo />
+          </nuxt-link>
         </div>
 
         <div class="header-main__toggle">
-          <MegaMenuToggle @toggled="onToggledMenu" />
+          <mega-menu-toggle @toggled="onToggledMenu" />
         </div>
-      </BContainer>
+      </b-container>
     </div>
 
     <div
@@ -26,49 +26,45 @@
         toggled ? 'toggled' : 'hidden',
       ]"
     >
-      <MegaMenuNavMenu @menu-item-clicked="onMenuItemClicked" />
+      <mega-menu-nav-menu @menu-item-clicked="onMenuItemClicked" />
     </div>
   </header>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-      toggled: false,
-    }
-  },
+<script setup>
+const self = getCurrentInstance()
+const headerMain = ref('')
 
-  mounted () {
-    document.addEventListener('click', this.handleClickOutside);
-  },
+const toggled = ref(false)
 
-  beforeUnmount() {
-    document.removeEventListener('click', this.handleClickOutside);
-  },
+onMounted(() => {
+  document.addEventListener('click', handleClickOutside)
+})
 
-  methods: {
-    onToggledMenu() {
-      this.toggled = !this.toggled
-    },
+onBeforeUnmount(() => {
+  document.removeEventListener('click', handleClickOutside)
+})
 
-    closeMenu() {
-      this.toggled = false
+function onToggledMenu() {
+  toggled.value = !toggled.value
+}
 
-      const toggleElement = this.$el.querySelector('.mega-menu-toggle')
-      toggleElement.classList.remove('toggled')
-      toggleElement.removeAttribute('aria-expanded')
-    },
+function closeMenu() {
+  toggled.value = false
 
-    handleClickOutside(event) {
-      if (!this.$refs.headerMain.contains(event.target) && this.toggled)
-        this.closeMenu()
-    },
+  const toggleElement = headerMain.value.querySelector('.mega-menu-toggle')
+  toggleElement.classList.remove('toggled')
+  toggleElement.removeAttribute('aria-expanded')
+}
 
-    onMenuItemClicked() {
-      this.closeMenu()
-    },
-  },
+function handleClickOutside(event) {
+  if (!headerMain.value.contains(event.target) && toggled.value) {
+    closeMenu()
+  }
+}
+
+function onMenuItemClicked() {
+  closeMenu()
 }
 </script>
 

@@ -1,12 +1,12 @@
 <template>
   <div
     class="nav-menu__link nav-menu__link--toggle"
-    @click="event => onClickChildToggle(event)"
+    @click="(event) => onClickChildToggle(event)"
   >
     <span class="toggle-text hover-underline">
       {{ title }}
     </span>
-    <Icon
+    <icon
       name="bi:chevron-down"
       size="24"
       color="currentColor"
@@ -15,22 +15,19 @@
   </div>
 </template>
 
-<script>
-export default {
-  props: {
-    title: {
-      type: String,
-      default: '',
-    },
+<script setup>
+const properties = defineProps({
+  title: {
+    type: String,
+    default: '',
+    required: true,
   },
+})
 
-  emits: ['child-toggled'],
+const emit = defineEmits(['child-toggled'])
 
-  methods: {
-    onClickChildToggle(event) {
-      this.$emit('child-toggled', event)
-    },
-  },
+function onClickChildToggle(event) {
+  emit('child-toggled', event)
 }
 </script>
 

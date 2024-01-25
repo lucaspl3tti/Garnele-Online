@@ -1,9 +1,9 @@
 <template>
-  <AppMegaMenu />
+  <app-mega-menu />
 
-  <BContainer class="main-container">
+  <b-container class="main-container">
     <slot />
-  </BContainer>
+  </b-container>
 
-  <AppFooter />
+  <app-footer />
 </template>

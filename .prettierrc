@@ -1,6 +1,5 @@
 {
   "semi": false,
   "singleQuote": true,
-  "bracketSpacing": true,
-  "arrowParens": "avoid"
+  "bracketSpacing": true
 }

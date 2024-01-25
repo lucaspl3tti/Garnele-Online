@@ -1,267 +1,260 @@
 <template>
-  <div class="mega-menu__menu nav-menu">
-    <div v-if="!error" class="nav-menu__list-wrapper">
-      <ul class="nav-menu__list">
-        <li
-          v-for="(menuItem, itemIndex) in menuItems"
-          :id="`menuItem-${menuItem?.id}`"
-          :key="itemIndex"
-          class="nav-menu__item"
-        >
-          <MegaMenuLink
-            v-if="menuItem?.childs.length === 0"
-            :target="menuItem?.slug"
-            :title="menuItem?.title"
-            @link-click="onClickNavLink"
-          />
-
-          <MegaMenuChildToggle
-            v-else
-            :title="menuItem?.title"
-            @child-toggled="event => onClickChildToggle(event, menuItem.id)"
-          />
-
-          <ul
-            v-if="menuItem?.childs.length > 0"
-            :id="`menuChildList-${menuItem.id}`"
-            class="nav-menu__child-list hidden"
+  <client-only>
+    <div ref="menu" class="mega-menu__menu nav-menu">
+      <div v-if="!error" class="nav-menu__list-wrapper">
+        <ul class="nav-menu__list">
+          <li
+            v-for="(menuItem, itemIndex) in menuItems"
+            :id="`menuItem-${menuItem?.id}`"
+            :key="itemIndex"
+            class="nav-menu__item"
           >
-            <li
-              :id="`menuChildItem-${menuItem?.id}`"
-              class="nav-menu__item nav-menu__item--child"
-              @click="onClickNavLink"
+            <mega-menu-link
+              v-if="menuItem?.childs.length === 0"
+              :target="menuItem?.slug"
+              :title="menuItem?.title"
+              @link-click="onClickNavLink"
+            />
+
+            <mega-menu-child-toggle
+              v-else
+              :title="menuItem?.title"
+              @child-toggled="(event) => onClickChildToggle(event, menuItem.id)"
+            />
+
+            <ul
+              v-if="menuItem?.childs.length > 0"
+              :id="`menuChildList-${menuItem.id}`"
+              class="nav-menu__child-list hidden"
             >
-              <MegaMenuLink :target="menuItem?.slug" title="Übersicht" />
-            </li>
-
-            <li
-              v-for="(childItem, childIndex) in menuItem.childs"
-              :id="`menuChildItem-${childItem?.id}`"
-              :key="childIndex"
-              class="nav-menu__item nav-menu__item--child"
-            >
-              <MegaMenuLink
-                v-if="childItem?.childs.length === 0"
-                :target="childItem?.slug"
-                :title="childItem?.title"
-                @link-click="onClickNavLink"
-              />
-
-              <MegaMenuChildToggle
-                v-else
-                :title="childItem?.title"
-                @child-toggled="
-                  event => onClickChildToggle(event, childItem.id)
-                "
-              />
-
-              <ul
-                v-if="childItem?.childs.length > 0"
-                :id="`menuChildList-${childItem.id}`"
-                class="nav-menu__child-list nav-menu__child-list--childs hidden"
+              <li
+                :id="`menuChildItem-${menuItem?.id}`"
+                class="nav-menu__item nav-menu__item--child"
+                @click="onClickNavLink"
               >
-                <li
-                  :id="`menuChildItem-${childItem?.id}`"
-                  class="nav-menu__item nav-menu__item--child"
-                  @click="onClickNavLink"
-                >
-                  <MegaMenuLink :target="childItem?.slug" title="Übersicht" />
-                </li>
+                <mega-menu-link :target="menuItem?.slug" title="Übersicht" />
+              </li>
 
-                <li
-                  v-for="(childChildItem, childChildIndex) in childItem.childs"
-                  :id="`menuChildItem-${childChildItem?.id}`"
-                  :key="childChildIndex"
-                  class="nav-menu__item nav-menu__item--child"
-                  @click="onClickNavLink"
+              <li
+                v-for="(childItem, childIndex) in menuItem.childs"
+                :id="`menuChildItem-${childItem?.id}`"
+                :key="childIndex"
+                class="nav-menu__item nav-menu__item--child"
+              >
+                <mega-menu-link
+                  v-if="childItem?.childs.length === 0"
+                  :target="childItem?.slug"
+                  :title="childItem?.title"
+                  @link-click="onClickNavLink"
+                />
+
+                <mega-menu-child-toggle
+                  v-else
+                  :title="childItem?.title"
+                  @child-toggled="
+                    (event) => onClickChildToggle(event, childItem.id)
+                  "
+                />
+
+                <ul
+                  v-if="childItem?.childs.length > 0"
+                  :id="`menuChildList-${childItem.id}`"
+                  class="nav-menu__child-list nav-menu__child-list--childs hidden"
                 >
-                  <MegaMenuLink
-                    :target="childChildItem?.slug"
-                    :title="childChildItem?.title"
-                  />
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </li>
-      </ul>
+                  <li
+                    :id="`menuChildItem-${childItem?.id}`"
+                    class="nav-menu__item nav-menu__item--child"
+                    @click="onClickNavLink"
+                  >
+                    <mega-menu-link
+                      :target="childItem?.slug"
+                      title="Übersicht"
+                    />
+                  </li>
+
+                  <li
+                    v-for="(
+                      childChildItem, childChildIndex
+                    ) in childItem.childs"
+                    :id="`menuChildItem-${childChildItem?.id}`"
+                    :key="childChildIndex"
+                    class="nav-menu__item nav-menu__item--child"
+                    @click="onClickNavLink"
+                  >
+                    <mega-menu-link
+                      :target="childChildItem?.slug"
+                      :title="childChildItem?.title"
+                    />
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div v-else class="nav-menu__error">Menu not found</div>
     </div>
-
-    <div v-else class="nav-menu__error">Menu not found</div>
-  </div>
+  </client-only>
 </template>
 
-<script>
-export default {
-  emits: ['menu-item-clicked'],
+<script setup>
+const runtimeConfig = useRuntimeConfig()
+const self = getCurrentInstance()
+const menu = ref('')
 
-  data() {
-    return {
-      menuItems: [],
-      error: false,
+const emit = defineEmits(['menu-item-clicked'])
+
+const { apiBase } = runtimeConfig.public
+let items = []
+const menuItems = ref([])
+const error = ref(false)
+
+const fetchData = await $fetch(`${apiBase}/custom/wp-menu/5`)
+await handleResponseData(fetchData)
+
+function handleResponseData(data) {
+  if (!data) {
+    error.value = true
+    return
+  }
+
+  error.value = false
+
+  data.forEach((menuItem) => {
+    const { ID, menu_item_parent, menu_order, title, url } = menuItem
+    let slug = url.replace('https://backend.garnele-online.de', '')
+
+    if (slug === '/home/') slug = '/'
+
+    const containsCategorySlug = slug.match(/\/category\//)
+    if (containsCategorySlug) return
+
+    const item = {
+      id: ID,
+      parent: menu_item_parent,
+      order: menu_order,
+      title,
+      slug,
+      childs: [],
+      meta: { ...menuItem },
     }
-  },
 
-  async created() {
-    const self = this
+    if (item.parent != '0') {
+      addItemToParent(item)
+      return
+    }
 
-    await useFetch(`${this.$config.public.apiBase}/custom/wp-menu/5`, {
-      onRequestError({ request, options, error }) {
-        self.isLoading = false
-        self.error = true
-      },
-      onResponse({ request, response, options }) {
-        self.handleResponse(response)
-      },
-      onResponseError({ request, response, options }) {
-        self.isLoading = false
-        self.error = true
-      },
+    addItemToList(item)
+  })
+
+  menuItems.value = [...items]
+}
+
+function addItemToList(item) {
+  items = [...items, item]
+}
+
+function addItemToParent(item) {
+  let parentId = null
+
+  items.forEach((menuItem, index) => {
+    if (menuItem.id != item.parent) return
+    parentId = index
+  })
+
+  if (!parentId) {
+    items.forEach((menuItem) => {
+      menuItem.childs.forEach((child) => {
+        if (child.id != item.parent) return
+
+        child.childs = [...child.childs, item]
+      })
     })
-  },
 
-  methods: {
-    handleResponse(response) {
-      if (!response.ok || response.status == 404) return (this.error = true)
+    return
+  }
 
-      const data = response._data
-      this.error = false
+  items[parentId].childs = [...items[parentId].childs, item]
+}
 
-      data.forEach(menuItem => {
-        const { ID, menu_item_parent, menu_order, title, url } = menuItem
-        let slug = url.replace('https://backend.garnele-online.de', '')
+function onClickChildToggle(event, listId) {
+  let path = event.composedPath()
 
-        if (slug === '/home/') slug = '/'
+  // get clicked menu element from event
+  let clickedItem = path.filter(
+    (element) =>
+      element.classList?.value == 'nav-menu__link nav-menu__link--toggle' ||
+      element.classList?.value ==
+        'nav-menu__link nav-menu__link--toggle toggled'
+  )
+  clickedItem = clickedItem[0]
 
-        const containsCategorySlug = slug.match(/\/category\//)
-        if (containsCategorySlug) return
+  const childList = menu.value.querySelector(`#menuChildList-${listId}`)
 
-        const item = {
-          id: ID,
-          parent: menu_item_parent,
-          order: menu_order,
-          title,
-          slug,
-          childs: [],
-          meta: { ...menuItem },
-        }
+  if (childList.classList.contains('toggled')) {
+    closeChildChildLists(childList)
+  } else {
+    closeOtherChildToggles()
+  }
 
-        if (item.parent != '0') {
-          this.addItemToParent(item)
-          return
-        }
-        this.addItemToList(item)
-      })
-    },
+  childList.classList.toggle('hidden')
+  childList.classList.toggle('toggled')
+  clickedItem.classList.toggle('toggled')
+}
 
-    addItemToList(item) {
-      this.menuItems = [ ...this.menuItems, item ]
-    },
+function closeChildChildLists(childList) {
+  const childChildToggleLinks = childList.querySelectorAll(
+    '.nav-menu__link--toggle'
+  )
+  const childChildLists = childList.querySelectorAll('[id^="menuChildList"]')
 
-    addItemToParent(item) {
-      let parentId = null
-      this.menuItems.forEach((menuItem, index) => {
-        if (menuItem.id != item.parent) return
-        parentId = index
-      })
+  if (childChildToggleLinks.length > 0) {
+    closeChildToggleLinks(childChildToggleLinks)
+  }
 
-      if (parentId === null) {
-        this.menuItems.forEach(menuItem => {
-          menuItem.childs.forEach(child => {
-            if (child.id != item.parent) return
+  if (childChildLists.length > 0) {
+    closeChildLists(childChildLists)
+  }
+}
 
-            child.childs = [...child.childs, item]
-          })
-        })
+function closeOtherChildToggles() {
+  const toggledChildLists = menu.value.querySelectorAll(
+    '[id^="menuChildList"].toggled'
+  )
 
-        return
-      }
+  if (toggledChildLists.length > 0) {
+    toggledChildLists.forEach((toggledList) => {
+      const listToggle = toggledList.previousSibling
+      listToggle.classList.remove('toggled')
 
-      this.menuItems[parentId].childs = [
-        ...this.menuItems[parentId].childs,
-        item,
-      ]
-    },
+      toggledList.classList.add('hidden')
+      toggledList.classList.remove('toggled')
+    })
+  }
+}
 
-    onClickChildToggle(event, listId) {
-      let path = event.composedPath()
+function onClickNavLink() {
+  const navToggleLinks = menu.value.querySelectorAll('.nav-menu__link--toggle')
+  const childLists = menu.value.querySelectorAll('[id^="menuChildList"]')
 
-      // get clicked menu element from event
-      let clickedItem = path.filter(
-        element =>
-          element.classList?.value == 'nav-menu__link nav-menu__link--toggle' ||
-          element.classList?.value ==
-            'nav-menu__link nav-menu__link--toggle toggled'
-      )
-      clickedItem = clickedItem[0]
+  closeChildToggleLinks(navToggleLinks)
+  closeChildLists(childLists)
 
-      const childList = this.$el.querySelector(`#menuChildList-${listId}`)
+  emit('menu-item-clicked')
+}
 
-      if (childList.classList.contains('toggled')) {
-        this.closeChildChildLists(childList)
-      } else {
-        this.closeOtherChildToggles()
-      }
+function closeChildToggleLinks(toggleLinks) {
+  toggleLinks.forEach((toggleLink) => {
+    toggleLink.classList.remove('toggled')
+  })
+}
 
-      childList.classList.toggle('hidden')
-      childList.classList.toggle('toggled')
-      clickedItem.classList.toggle('toggled')
-    },
-
-    closeChildChildLists(childList) {
-      const childChildToggleLinks = childList.querySelectorAll(
-        '.nav-menu__link--toggle'
-      )
-      const childChildLists = childList.querySelectorAll(
-        '[id^="menuChildList"]'
-      )
-
-      if (childChildToggleLinks.length > 0)
-        this.closeChildToggleLinks(childChildToggleLinks)
-
-      if (childChildLists.length > 0) this.closeChildLists(childChildLists)
-    },
-
-    closeOtherChildToggles() {
-      const toggledChildLists =
-        this.$el.querySelectorAll('[id^="menuChildList"].toggled')
-
-      if (toggledChildLists.length > 0) {
-        toggledChildLists.forEach(toggledList => {
-          const listToggle = toggledList.previousSibling
-          listToggle.classList.remove('toggled')
-
-          toggledList.classList.add('hidden')
-          toggledList.classList.remove('toggled')
-        })
-      }
-    },
-
-    onClickNavLink() {
-      const navToggleLinks = this.$el.querySelectorAll(
-        '.nav-menu__link--toggle'
-      )
-      const childLists = this.$el.querySelectorAll('[id^="menuChildList"]')
-
-      this.closeChildToggleLinks(navToggleLinks)
-      this.closeChildLists(childLists)
-
-      this.$emit('menu-item-clicked')
-    },
-
-    closeChildToggleLinks(toggleLinks) {
-      toggleLinks.forEach(toggleLink => {
-        toggleLink.classList.remove('toggled')
-      })
-    },
-
-    closeChildLists(childLists) {
-      childLists.forEach(childList => {
-        childList.classList.add('hidden')
-        childList.classList.remove('toggled')
-      })
-    },
-  },
+function closeChildLists(childLists) {
+  childLists.forEach((childList) => {
+    childList.classList.add('hidden')
+    childList.classList.remove('toggled')
+  })
 }
 </script>
 
@@ -320,6 +313,11 @@ export default {
       opacity: 1;
       transition: opacity $animation-speed ease-out;
     }
+  }
+
+  &__error {
+    padding: spacing(4);
+    color: $color-error;
   }
 }
 

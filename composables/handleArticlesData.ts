@@ -1,38 +1,48 @@
 interface Article {
-  title: { rendered: string };
-  excerpt: { rendered: string };
-  link: string,
-  date: string,
-  categories: Array<number>,
+  title: { rendered: string }
+  excerpt: { rendered: string }
+  link: string
+  uri: string
+  date: string
+  categories: Array<number>
 }
 
-export default function (responseData: Array<Article>): any {
-  const foundArticles: object[] = []
+interface FormattedArticle {
+  title: string
+  excerpt: string
+  link: string
+  createDate: string
+  meta: Article
+}
 
-  responseData.forEach(article => {
-    const { title, excerpt, link, date } = article
+export default function (
+  responseData: Array<Article>,
+  isServerFetching = false
+): Array<FormattedArticle> {
+  const foundArticles: Array<FormattedArticle> = []
 
-    if (article.categories.includes(22)) return
+  responseData.forEach((article: Article) => {
+    const { title, excerpt, link, date, categories } = article
 
-    const titleFormatted = decodeEntities(title.rendered)
+    if (categories.includes(22)) return
+
+    const titleFormatted = isServerFetching
+      ? removeHtmlTags(title.rendered)
+      : decodeEntities(title.rendered)
     let description = excerpt.rendered
-    let slug = link.replace(
-      'https://backend.garnele-online.de',
-      '/articles'
-    )
+    const slug = link.replace('https://backend.garnele-online.de', '/articles')
     const createDate = formatDate(date)
 
-    if (description.length > 150)
-      description = truncateString(description, 150)
+    if (description.length > 150) description = truncateString(description, 150)
 
-    const articleObject = {
+    const articleObject: FormattedArticle = {
       title: titleFormatted,
       excerpt: description,
       link: slug,
       createDate: createDate,
       meta: {
-        ...article
-      }
+        ...article,
+      },
     }
 
     foundArticles.push(articleObject)

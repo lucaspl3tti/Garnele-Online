@@ -1,38 +1,36 @@
 <template>
-  <NuxtLink class="nav-menu__link" :to="target" @click="onClickNavLink">
+  <nuxt-link class="nav-menu__link" :to="target" @click="onClickNavLink">
     <span class="hover-underline">
       {{ title }}
     </span>
-    <Icon
+    <icon
       name="bi:arrow-right"
       size="24"
       color="currentColor"
       class="bi-arrow-right"
     />
-  </NuxtLink>
+  </nuxt-link>
 </template>
 
-<script>
-export default {
-  props: {
-    target: {
-      type: String,
-      default: '',
-    },
-
-    title: {
-      type: String,
-      default: '',
-    },
+<script setup>
+const properties = defineProps({
+  target: {
+    type: String,
+    default: '',
+    required: true,
   },
 
-  emits: ['link-click'],
-
-  methods: {
-    onClickNavLink() {
-      this.$emit('link-click')
-    },
+  title: {
+    type: String,
+    default: '',
+    required: true,
   },
+})
+
+const emit = defineEmits(['link-click'])
+
+function onClickNavLink() {
+  emit('link-click')
 }
 </script>
 

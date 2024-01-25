@@ -7,7 +7,7 @@ module.exports = {
   },
 
   parserOptions: {
-    ecmaVersion: 2020,
+    ecmaVersion: 2024,
     sourceType: 'module',
     parser: '@typescript-eslint/parser',
   },
@@ -17,6 +17,7 @@ module.exports = {
     'plugin:nuxt/recommended',
     'plugin:vue/vue3-recommended',
     'plugin:prettier/recommended',
+    'prettier',
   ],
 
   plugins: ['@typescript-eslint'],
@@ -24,6 +25,7 @@ module.exports = {
   rules: {
     '@typescript-eslint/no-this-alias': 'off',
     '@typescript-eslint/no-unused-vars': 'off',
+    '@typescript-eslint/no-var-requires': 'off',
     'vue/multi-word-component-names': 'off',
     'vue/no-v-html': 'off',
     'vue/require-explicit-emits': 'off',

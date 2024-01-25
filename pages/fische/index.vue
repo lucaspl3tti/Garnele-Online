@@ -1,11 +1,6 @@
 <template>
   <main class="garnele-online garnele-online--news">
-    <Head>
-      <Title>Fische</Title>
-      <Meta name="description" content="Alles Infos und Beiträge rund um Fische." />
-    </Head>
-
-    <PageContentOverview
+    <page-content-overview
       heading="Fische"
       subheading="Hier finden Sie alle Infos und Beiträge rund um Fische."
       category="10"
@@ -13,6 +8,14 @@
   </main>
 </template>
 
-<script>
-export default {}
+<script setup>
+useHead({
+  title: 'Fische',
+  meta: [
+    {
+      name: 'description',
+      content: 'Alle Infos und Beiträge rund um Fische.',
+    },
+  ],
+})
 </script>
