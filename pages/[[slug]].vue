@@ -1,10 +1,5 @@
 <template>
-  <main class="garnele-online garnele-online--page">
-    <Head>
-      <Title>{{ title }}</Title>
-      <Meta name="description" :content="excerpt" />
-    </Head>
-
+  <main ref="mainElement" class="garnele-online garnele-online--page">
     <div v-if="!isLoading && !error" class="page-content">
       <h1>{{ title }}</h1>
 
@@ -16,65 +11,79 @@
     </div>
 
     <div v-if="isLoading" class="loading">
-      <BSpinner label="Spinning"></BSpinner>
+      <b-spinner label="Spinning"></b-spinner>
     </div>
   </main>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-      title: '',
-      excerpt: '',
-      html: '',
-      error: false,
-      isLoading: false,
-      isLegalPage: false,
-    }
-  },
+<script setup>
+const route = useRoute()
+const slug = route.params.slug
+const runtimeConfig = useRuntimeConfig()
+const self = getCurrentInstance()
+const mainElement = ref('')
 
-  async created() {
-    const self = this
-    const slug = this.$route.params.slug
-    this.isLoading = true
+const title = ref('')
+const excerpt = ref('')
+const html = ref('')
+const lastModified = ref('')
+const error = ref(false)
+const isLoading = ref(true)
+const isLegalPage = ref(false)
 
-    await useFetch(`${this.$config.public.apiBase}/wuxt/v1/slug/${slug}`, {
-      onRequestError({ request, options, error }) {
-        self.isLoading = false
-        self.error = true
-      },
-      onResponse({ request, response, options }) {
-        const data = response._data
+if (slug === 'legal' || slug === 'privacy') {
+  isLegalPage.value = true
+}
 
-        if (data.slug === 'home') return self.$router.push('/')
-        if (data.type === 'post') return self.$router.push(`/articles/${slug}/`)
+const fetchData = await $fetch(
+  `${runtimeConfig.public.apiBase}/wuxt/v1/slug/${slug}`,
+  {}
+)
+await getSeoData(fetchData)
 
-        self.handleResponseData(response, data)
-      },
-      onResponseError({ request, response, options }) {
-        self.isLoading = false
-        self.error = true
-      },
-    })
+onMounted(async () => {
+  if (isLegalPage.value) {
+    const legalRoute = slug === 'legal' ? 'impressum' : 'datenschutz'
+    navigateTo(legalRoute)
+  }
 
-    replaceWpBtns(this.$el)
-    addLinkStyling(this.$el, this.isLegalPage)
-  },
+  await handleResponseData(fetchData)
 
-  methods: {
-    handleResponseData(response, data) {
-      this.isLoading = false
-      if (!response.ok || response.status == 404) return (this.error = true)
+  // replace button elements and style links correctly
+  replaceWpBtns(mainElement.value)
+  addLinkStyling(mainElement.value, isLegalPage.value)
 
-      if (data.slug === 'legal' || data.slug === 'privacy')
-        this.isLegalPage = true
+  isLoading.value = false
+})
 
-      this.error = false
-      this.title = decodeEntities(data.title.rendered)
-      this.excerpt = data.excerpt.rendered
-      this.html = data.content.rendered
-    },
-  },
+useHead({
+  title: title.value,
+  meta: [{ name: 'description', content: excerpt.value }],
+})
+
+function getSeoData(data) {
+  title.value = removeHtmlTags(data.title.rendered)
+
+  if (isLegalPage.value) {
+    return (excerpt.value =
+      slug === 'legal'
+        ? 'Impressum - Legal Disclosure'
+        : 'Datenschutzerklärung - Privacy Policy')
+  }
+
+  excerpt.value = removeHtmlTags(data.excerpt.rendered)
+}
+
+function handleResponseData(data) {
+  if (!data) {
+    error.value = true
+    return
+  }
+
+  error.value = false
+  title.value = decodeEntities(data.title.rendered)
+  excerpt.value = decodeEntities(data.excerpt.rendered)
+  html.value = data.content.rendered
+  lastModified.value = data.lastModified
 }
 </script>

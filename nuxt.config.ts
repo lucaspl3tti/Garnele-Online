@@ -6,7 +6,9 @@ import svgLoader from 'vite-svg-loader'
 /**
  * require modules
  */
-const filesystem = require('fs')
+// const filesystem = require('fs')
+import fs from 'fs'
+const filesystem = fs
 
 /**
  * get nuxt routes
@@ -18,8 +20,11 @@ let nuxtRoutes: Array<string> = []
 const routesFileExists = filesystem.existsSync(routesFilepath) ? true : false
 
 if (routesFileExists) {
-  const foundRoutes = filesystem.readFileSync(routesFilepath).toString().split('\n')
-  nuxtRoutes = foundRoutes.filter((route: String) => route != '')
+  const foundRoutes = filesystem
+    .readFileSync(routesFilepath)
+    .toString()
+    .split('\n')
+  nuxtRoutes = foundRoutes.filter((route: string) => route != '')
 }
 
 /**
@@ -28,7 +33,7 @@ if (routesFileExists) {
 const { env } = process
 const apiBase = env.API_URL
 const siteUrl = env.APP_URL
-const enableDevTools = env.ENABLE_DEV_TOOLS
+const environment = env.APP_ENV
 
 /**
  * Define garnele-online project nuxt config and settings
@@ -37,11 +42,13 @@ const enableDevTools = env.ENABLE_DEV_TOOLS
  * https://nuxt.com/docs/api/configuration/nuxt-config
  */
 export default defineNuxtConfig({
-  ssr: false,
+  // ssr: true,
+  linkChecker: { failOn404: false, trailingSlashes: true },
+  devtools: environment === 'dev' ? true : false,
 
   nitro: {
     prerender: {
-      routes: [ ...nuxtRoutes ],
+      routes: [...nuxtRoutes],
     },
   },
 
@@ -124,11 +131,9 @@ export default defineNuxtConfig({
     plugins: [svgLoader()],
   },
 
-  modules: ['bootstrap-vue-next/nuxt', 'nuxt-icon', '@nuxt/image-edge'],
+  modules: ['bootstrap-vue-next/nuxt', 'nuxt-icon'],
 
   css: ['bootstrap/dist/css/bootstrap.css', '~/assets/scss/main.scss'],
-
-  devtools: enableDevTools,
 
   extends: ['nuxt-seo-kit'],
 })

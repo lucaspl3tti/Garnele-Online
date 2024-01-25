@@ -8,7 +8,8 @@ export default function (element: HTMLElement, isLegalPage = false): void {
     const parentElement = link.parentElement
 
     if (parentElement) {
-      const parentIsImage = parentElement.tagName === 'IMG' ||
+      const parentIsImage =
+        parentElement.tagName === 'IMG' ||
         parentElement.classList.contains('wp-block-image')
       const parentIsFigure = parentElement.tagName === 'FIGURE'
       const href = link.href

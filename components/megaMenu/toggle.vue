@@ -1,5 +1,6 @@
 <template>
   <button
+    ref="toggleButton"
     class="mega-menu-toggle"
     aria-label="Mega Menu Toggle"
     @click="onClickToggle"
@@ -21,21 +22,19 @@
   </button>
 </template>
 
-<script>
-export default {
-  emits: ['toggled'],
+<script setup>
+const toggleButton = ref('')
 
-  methods: {
-    onClickToggle() {
-      this.$el.classList.toggle('toggled')
-      this.$el.setAttribute(
-        'aria-expanded',
-        this.$el.classList.contains('toggled')
-      )
+const emit = defineEmits(['toggled'])
 
-      this.$emit('toggled')
-    },
-  },
+function onClickToggle() {
+  toggleButton.value.classList.toggle('toggled')
+  toggleButton.value.setAttribute(
+    'aria-expanded',
+    toggleButton.value.classList.contains('toggled')
+  )
+
+  emit('toggled')
 }
 </script>
 

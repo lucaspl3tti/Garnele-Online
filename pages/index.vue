@@ -1,12 +1,12 @@
 <template>
-  <main class="garnele-online garnele-online--home">
+  <main ref="homepage" class="garnele-online garnele-online--home">
     <div v-if="!isLoading" class="page-content">
       <h1>{{ title }}</h1>
 
       <div class="page-content">
         <div v-if="!errorHomepage" v-html="html" />
 
-        <div class="error" v-else>
+        <div v-else class="error">
           Der Inhalt der Startseite konnte leider nicht erfolgreich geladen
           werden.
         </div>
@@ -19,112 +19,121 @@
           Eine Übersicht der sechs aktuellsten Beiträge des Magazins.
         </p>
 
-        <NewsArticles
+        <news-articles
           v-if="!isLoading"
           :articles="newestArticles"
           :error="errorArticles"
-          additionalClass="newest-articles__news"
-          errorHomepageWording="Beiträge"
-          :showArticleCount="false"
+          additional-class="newest-articles__news"
+          error-homepage-wording="Beiträge"
+          :show-article-count="false"
         />
 
         <div class="see-all-articles pt-5">
-          <BButton to="/alle-beitraege" variant="primary" style="width: 200px">
+          <b-button to="/alle-beitraege" variant="primary" style="width: 200px">
             Alle Artikel
-            <Icon
+            <icon
               name="bi:arrow-right"
               size="24"
               color="currentColor"
               class="bi-arrow-right"
             />
-          </BButton>
+          </b-button>
         </div>
       </div>
     </div>
 
     <div v-else class="loading">
-      <BSpinner label="Spinning"></BSpinner>
+      <b-spinner label="Spinning"></b-spinner>
     </div>
   </main>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-      title: '',
-      html: '',
-      newestArticles: [],
-      errorHomepage: false,
-      errorArticles: false,
-      isLoading: false,
-    }
-  },
+<script setup>
+const route = useRoute()
+const runtimeConfig = useRuntimeConfig()
+const self = getCurrentInstance()
+const homepage = ref('')
 
-  async created() {
-    const self = this
-    this.isLoading = true
+const lastModified = ref('')
+const title = ref('')
+const html = ref('')
+const newestArticles = ref([])
+const errorHomepage = ref(false)
+const errorArticles = ref(false)
+const isLoading = ref(true)
 
-    // fetch homepage content
-    await useFetch(`${this.$config.public.apiBase}/wuxt/v1/slug/home`, {
-      onRequestError({ request, options, errorHomepage }) {
-        self.errorHomepage = true
-      },
-      onResponse({ request, response, options }) {
-        self.handleHomepageResponse(response)
-      },
-      onResponseError({ request, response, options }) {
-        self.errorHomepage = true
-      },
-    })
-
-    // replace button elements and style links correctly
-    replaceWpBtns(this.$el)
-    addLinkStyling(this.$el)
-
-    // fetch the six latest articles
-    await useFetch(`${this.$config.public.apiBase}/wp/v2/posts?per_page=50`, {
-      onRequestError({ request, options, errorHomepage }) {
-        self.errorArticles = true
-        self.isLoading = false
-      },
-      onResponse({ request, response, options }) {
-        self.handleArticlesResponse(response)
-      },
-      onResponseError({ request, response, options }) {
-        self.errorArticles = true
-        self.isLoading = false
-      },
-    })
-  },
-
-  methods: {
-    handleHomepageResponse(response) {
-      if (!response.ok || response.status == 404) return (this.errorHomepage = true)
-
-      this.errorHomepage = false
-      const data = response._data
-
-      this.title = decodeEntities(data.title.rendered)
-      this.html = data.content.rendered
-    },
-
-    handleArticlesResponse(response) {
-      if (!response.ok || response.status == 404) {
-        this.isLoading = false
-        this.error = true
-        return
+const homepageData = await $fetch('https://backend.garnele-online.de/graphql', {
+  method: 'get',
+  query: {
+    query: `
+      query HomePage {
+        pageBy(uri: "home") {
+          id
+          title
+          uri
+          content
+          modified
+        }
       }
-
-      this.errorArticles = false
-      const data = response._data
-
-      const foundArticles = handleArticlesData(data)
-      const latestArticles = foundArticles.slice(0, 6);
-      latestArticles.forEach(article => this.newestArticles.push(article))
-
-      this.isLoading = false
-    },
+    `,
   },
+  transform(data) {
+    return data.data.pageBy
+  },
+})
+
+const articlesData = await $fetch(
+  `${runtimeConfig.public.apiBase}/wp/v2/posts?per_page=50`
+)
+
+onMounted(async () => {
+  handleHomepageResponse(homepageData)
+
+  // Access the element after the component is mounted
+  // replace button elements and style links correctly
+  replaceWpBtns(homepage.value)
+  addLinkStyling(homepage.value)
+
+  handleArticlesResponse(articlesData)
+
+  isLoading.value = false
+})
+
+useHead({
+  title: 'Startseite',
+})
+
+function handleHomepageResponse(response) {
+  const data = response.data.pageBy
+
+  if (!data) {
+    errorHomepage.value = true
+    return
+  }
+
+  errorHomepage.value = false
+
+  title.value = decodeEntities(data.title)
+  html.value = data.content
+}
+
+function handleArticlesResponse(posts) {
+  if (posts.length === 0) {
+    errorArticles.value = true
+    return
+  }
+
+  if (!posts) {
+    errorArticles.value = true
+    return
+  }
+
+  errorArticles.value = false
+
+  const shownArticles = []
+  const articles = handleArticlesData(posts)
+  const latestArticles = articles.slice(0, 6)
+  latestArticles.forEach((article) => shownArticles.push(article))
+  newestArticles.value = [...shownArticles]
 }
 </script>

@@ -1,8 +1,8 @@
 <template>
-  <div class="page-content">
+  <div ref="pageContent" class="page-content">
     <h1>{{ heading }}</h1>
 
-    <!-- <NewsSearch
+    <!-- <news-search
         :articlesToSearchThrough="allArticles"
         @searched="onSearch"
     /> -->
@@ -12,209 +12,196 @@
     </h2>
 
     <div class="sort-articles">
-      <Dropdown
+      <filtering
         id="article-filter"
-        :dropdownItems="filterOptions"
-        @dropdown-change="onChangeFilter"
+        :filter-options="filterOptions"
+        @filter-change="onChangeFilter"
       />
     </div>
 
-    <NewsArticles v-if="!isLoading" :articles="newsArticles" :error="error" />
+    <NewsArticles
+      v-if="!isLoading"
+      :articles="newsArticles"
+      :error="error"
+      :show-article-count="false"
+    />
 
     <div
       v-if="isAllArticlesPage && responseLength === maxArticles"
       class="load-more-articles mt-5"
     >
       <div v-if="isLoadingMore && !isLoading" class="loading">
-        <BSpinner label="Spinning"></BSpinner>
+        <b-spinner label="Spinning"></b-spinner>
       </div>
 
-      <BButton
+      <b-button
         v-if="!isLoadingMore && responseLength === maxArticles"
         variant="primary"
         @click="onClickLoadMoreArticles"
       >
         Mehr Beiträge laden
-        <Icon
+        <icon
           name="bi:arrow-right"
           size="24"
           color="currentColor"
           class="bi-arrow-right"
         />
-      </BButton>
+      </b-button>
     </div>
 
     <div v-if="isLoading" class="loading">
-      <BSpinner label="Spinning"></BSpinner>
+      <b-spinner label="Spinning"></b-spinner>
     </div>
   </div>
 </template>
 
-<script>
-export default {
-  props: {
-    heading: {
-      type: String,
-      default: '',
-      required: true,
-    },
-
-    subheading: {
-      type: String,
-      default: '',
-    },
-
-    category: {
-      type: String || Number,
-      default: '',
-    },
-
-    additionalRequestOptions: {
-      type: String,
-      default: '',
-    },
-
-    isAllArticlesPage: {
-      type: Boolean,
-      default: false,
-    }
+<script setup>
+const properties = defineProps({
+  heading: {
+    type: String,
+    default: '',
+    required: true,
   },
 
-  data() {
-    return {
-      isLoading: false,
-      error: false,
-      newsArticles: [],
-      // allArticles: [],
-      filterOptions: [
-        {
-          key: 'newest',
-          value: 'Neueste',
-        },
-        {
-          key: 'title',
-          value: 'Titel',
-        },
-      ],
-      activeFilter: {},
-      currentPage: 1,
-      maxArticles: 30,
-      responseLength: 0,
-      isLoadingMore: false,
-    }
+  subheading: {
+    type: String,
+    default: '',
   },
 
-  watch: {
-    activeFilter(newValue) {
-      if (newValue.key === 'newest') this.filterArticlesByNewest()
-      if (newValue.key === 'title') this.filterArticlesByTitle()
-    }
+  category: {
+    type: String || Number,
+    default: '',
   },
 
-  async created() {
-    const self = this
-    let fetchUrl = this.category.length > 0 || this.category > 0
-      ? `${this.$config.public.apiBase}/wp/v2/posts?categories=${this.category}`
-      : `${this.$config.public.apiBase}/wp/v2/posts`
-
-    if (this.additionalRequestOptions.length > 0) {
-      if (this.category.length > 0 || this.category > 0) {
-        fetchUrl = `${fetchUrl}&${this.additionalRequestOptions}`
-      } else {
-        fetchUrl = `${fetchUrl}?${this.additionalRequestOptions}`
-      }
-    }
-
-    this.isLoading = true
-
-    await useFetch(fetchUrl, {
-      onRequestError({ request, options, error }) {
-        self.isLoading = false
-        self.error = true
-      },
-      onResponse({ request, response, options }) {
-        self.handleResponse(response)
-      },
-      onResponseError({ request, response, options }) {
-        self.isLoading = false
-        self.error = true
-      },
-    })
-
-    this.activeFilter = this.filterOptions[0]
+  additionalRequestOptions: {
+    type: String,
+    default: '',
   },
 
-  methods: {
-    handleResponse(response, isLoadMore = false) {
-      if (!response.ok || response.status == 404) {
-        if (!isLoadMore) this.isLoading = false
-        if (isLoadMore) this.isLoadingMore = false
-        this.error = true
-        return
-      }
-
-      this.error = false
-      const data = response._data
-      this.responseLength = data.length
-
-      const foundArticles = handleArticlesData(data)
-      foundArticles.forEach(article => this.newsArticles.push(article))
-
-      // this.allArticles = [...this.newsArticles]
-      if (!isLoadMore) this.isLoading = false
-      if (isLoadMore) this.isLoadingMore = false
-    },
-
-    // onSearch(results) {
-    //   this.newsArticles = results
-    // },
-
-    onChangeFilter(index) {
-      this.activeFilter = this.filterOptions[index]
-    },
-
-    filterArticlesByNewest() {
-      this.newsArticles.sort((article1, article2) => {
-        const createDate1 = new Date(article1.meta.date)
-        const createDate2 = new Date(article2.meta.date)
-
-        return createDate2 - createDate1
-      })
-    },
-
-    filterArticlesByTitle() {
-      this.newsArticles.sort((article1, article2) => {
-        const nameA = article1.title.toUpperCase()
-        const nameB = article2.title.toUpperCase()
-
-        if (nameA < nameB) return -1
-        if (nameA > nameB) return 1
-
-        return 0
-      })
-    },
-
-    async onClickLoadMoreArticles() {
-      if (!this.isAllArticlesPage) return
-      const self = this
-      this.isLoadingMore = true
-      ++this.currentPage
-
-      await useFetch(`${this.$config.public.apiBase}/wp/v2/posts?${this.additionalRequestOptions}&page=${this.currentPage}`, {
-        onRequestError({ request, options, error }) {
-          self.isLoadingMore = false
-          self.error = true
-        },
-        onResponse({ request, response, options }) {
-          self.handleResponse(response, true)
-        },
-        onResponseError({ request, response, options }) {
-          self.isLoadingMore = false
-          self.error = true
-        },
-      })
-    }
+  isAllArticlesPage: {
+    type: Boolean,
+    default: false,
   },
+})
+
+const runtimeConfig = useRuntimeConfig()
+// const self = getCurrentInstance();
+const pageContent = ref('')
+
+const isLoading = ref(true)
+const isLoadingMore = ref(false)
+const error = ref(false)
+const newsArticles = shallowRef([])
+// const allArticles = ref([])
+const filterOptions = [
+  {
+    key: 'newest',
+    value: 'Neueste',
+  },
+  {
+    key: 'title',
+    value: 'Titel',
+  },
+]
+const activeFilter = ref({})
+const currentPage = ref(1)
+const maxArticles = ref(30)
+const responseLength = ref(0)
+
+onMounted(async () => {
+  const defaultFetchUrl = `${runtimeConfig.public.apiBase}/wp/v2/posts?per_page=${maxArticles.value}`
+
+  let fetchUrl =
+    properties.category.length > 0 || properties.category > 0
+      ? `${defaultFetchUrl}&categories=${properties.category}`
+      : defaultFetchUrl
+
+  if (properties.additionalRequestOptions.length > 0) {
+    fetchUrl = `${fetchUrl}&${properties.additionalRequestOptions}`
+  }
+
+  const fetchData = await $fetch(fetchUrl)
+  responseLength.value = fetchData.length
+
+  await handleResponseData(fetchData)
+})
+
+watch(activeFilter, async (newValue) => {
+  switch (newValue.key) {
+    case 'newest':
+      filterArticlesByNewest()
+      break
+    case 'title':
+      filterArticlesByTitle()
+      break
+    default:
+      break
+  }
+})
+
+function handleResponseData(data, isLoadMore = false) {
+  if (!data) {
+    error.value = true
+    return
+  }
+
+  const news = []
+  const foundArticles = handleArticlesData(data)
+  foundArticles.forEach((article) => news.push(article))
+
+  newsArticles.value = [...news]
+
+  if (!isLoadMore) isLoading.value = false
+  if (isLoadMore) isLoadingMore.value = false
+}
+
+// function onSearch(results) {
+//   newsArticles.value = [...results]
+// }
+
+function onChangeFilter(index) {
+  activeFilter.value = filterOptions[index]
+}
+
+function filterArticlesByNewest() {
+  const articlesToSort = newsArticles.value
+
+  articlesToSort.sort((article1, article2) => {
+    const createDate1 = new Date(article1.meta.date)
+    const createDate2 = new Date(article2.meta.date)
+
+    return createDate2 - createDate1
+  })
+
+  newsArticles.value = [...articlesToSort]
+}
+
+function filterArticlesByTitle() {
+  const articlesToSort = newsArticles.value
+
+  articlesToSort.sort((article1, article2) => {
+    const nameA = article1.title.toUpperCase()
+    const nameB = article2.title.toUpperCase()
+
+    if (nameA < nameB) return -1
+    if (nameA > nameB) return 1
+
+    return 0
+  })
+
+  newsArticles.value = [...articlesToSort]
+}
+
+async function onClickLoadMoreArticles() {
+  if (!properties.isAllArticlesPage) return
+
+  isLoadingMore.value = true
+  ++currentPage.value
+
+  const fetchData = await $fetch(fetchUrl)
+  responseLength.value = fetchData.length
+
+  await handleResponseData(fetchData)
 }
 </script>
 

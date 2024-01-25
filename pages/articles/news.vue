@@ -1,18 +1,22 @@
 <template>
   <main class="garnele-online garnele-online--news">
-    <Head>
-      <Title>News-Artikel</Title>
-      <Meta name="description" content="News Artikel von Garnele-Online.de" />
-    </Head>
-
-    <PageContentOverview
+    <page-content-overview
       heading="Garnele-Online - News"
-      subheading="Hier finden Sie alle aktuellen News-Artikel."
+      subheading="Hier finden Sie alle aktuellen Artikel bzgl. Neuigkeiten und Pressemitteilungen."
       category="3"
     />
   </main>
 </template>
 
-<script>
-export default {}
+<script setup>
+useHead({
+  title: 'News',
+  meta: [
+    {
+      name: 'description',
+      content:
+        'Aktuelle Neuigkeiten und Pressemitteilungen aus der Welt der Süßwasseraquaristik.',
+    },
+  ],
+})
 </script>

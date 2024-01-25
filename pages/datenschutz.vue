@@ -1,13 +1,5 @@
 <template>
   <main class="garnele-online garnele-online--page">
-    <Head>
-      <Title>Datenschutzerklärung</Title>
-      <Meta
-        name="description"
-        content="Garnele-Online - Datenschutzerklärung - Privacy Policy"
-      />
-    </Head>
-
     <div v-if="!isLoading && !error" class="page-content">
       <h1>{{ title }}</h1>
 
@@ -15,64 +7,64 @@
     </div>
 
     <div v-if="!isLoading && error" class="error">
-      Der Content der Datenschutzerklärung konnte leider nicht erfolgreich geladen werden.
-      Versuchen Sie es später erneut.
+      Der Content der Datenschutzerklärung konnte leider nicht erfolgreich
+      geladen werden. Versuchen Sie es später erneut.
     </div>
 
     <div v-if="isLoading" class="loading">
-      <BSpinner label="Spinning"></BSpinner>
+      <b-spinner label="Spinning"></b-spinner>
     </div>
   </main>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-      title: '',
-      excerpt: '',
-      html: '',
-      error: false,
-      isLoading: false,
-      isLegalPage: false,
-    }
-  },
+<script setup>
+const route = useRoute()
+const runtimeConfig = useRuntimeConfig()
+const self = getCurrentInstance()
+const mainElement = ref('')
 
-  async created() {
-    const self = this
-    this.isLoading = true
+const title = ref('')
+const excerpt = ref('')
+const html = ref('')
+const lastModified = ref('')
+const error = ref(false)
+const isLoading = ref(true)
+const isLegalPage = ref(false)
 
-    await useFetch(`${this.$config.public.apiBase}/wuxt/v1/slug/privacy`, {
-      onRequestError({ request, options, error }) {
-        self.isLoading = false
-        self.error = true
-      },
-      onResponse({ request, response, options }) {
-        self.handleResponseData(response)
-      },
-      onResponseError({ request, response, options }) {
-        self.isLoading = false
-        self.error = true
-      },
-    })
+const fetchData = await $fetch(
+  `${runtimeConfig.public.apiBase}/wuxt/v1/slug/privacy`,
+  {}
+)
 
-    replaceWpBtns(this.$el)
-    addLinkStyling(this.$el, this.isLegalPage)
-  },
+onMounted(async () => {
+  await handleResponseData(fetchData)
 
-  methods: {
-    handleResponseData(response) {
-      this.isLoading = false
-      if (!response.ok || response.status == 404) return (this.error = true)
+  // replace button elements and style links correctly
+  replaceWpBtns(mainElement.value)
+  addLinkStyling(mainElement.value, isLegalPage.value)
 
-      const data = response._data
-      this.isLegalPage = true
+  isLoading.value = false
+})
 
-      this.error = false
-      this.title = data.title.rendered
-      this.excerpt = data.excerpt.rendered
-      this.html = data.content.rendered
-    },
-  },
+useHead({
+  title: 'Datenschutzerklärung',
+  meta: [
+    { name: 'description', content: 'Datenschutzerklärung - Privacy Policy' },
+  ],
+})
+
+function handleResponseData(data) {
+  if (!data) {
+    error.value = true
+    return
+  }
+
+  isLegalPage.value = true
+  error.value = false
+
+  title.value = decodeEntities(data.title.rendered)
+  excerpt.value = decodeEntities(data.excerpt.rendered)
+  html.value = data.content.rendered
+  lastModified.value = data.lastModified
 }
 </script>
