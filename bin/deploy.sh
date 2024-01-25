@@ -19,7 +19,7 @@ echo ''
 cd nuxt
 
 # copy all files from output directory into dist directory
-rsync -av .output/public/ ../dist
+rsync -av .output/public/* ../dist
 echo "copied all files succesfully from output directory into dist directory"
 echo ''
 echo ''
