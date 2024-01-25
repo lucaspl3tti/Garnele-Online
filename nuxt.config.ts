@@ -47,9 +47,10 @@ const isDev = environment === 'dev' ? true : false
  * https://nuxt.com/docs/api/configuration/nuxt-config
  */
 export default defineNuxtConfig({
-  // ssr: true,
   linkChecker: { failOn404: false, trailingSlashes: true },
-  devtools: isDev,
+  devtools: {
+    enabled: isDev,
+  },
 
   nitro: {
     prerender: {
@@ -137,7 +138,7 @@ export default defineNuxtConfig({
     plugins: [svgLoader()],
   },
 
-  modules: ['bootstrap-vue-next/nuxt', 'nuxt-icon'],
+  modules: ['bootstrap-vue-next/nuxt', 'nuxt-icon', , '@nuxt/devtools'],
 
   css: ['bootstrap/dist/css/bootstrap.css', '~/assets/scss/main.scss'],
 
