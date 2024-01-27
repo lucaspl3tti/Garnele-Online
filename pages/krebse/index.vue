@@ -16,6 +16,10 @@ useHead({
       name: 'description',
       content: 'Alle Infos und Beiträge rund um Krebse.',
     },
+    {
+      property: 'og:title',
+      content: 'Krebse - Garnele-Online.de',
+    },
   ],
 })
 </script>

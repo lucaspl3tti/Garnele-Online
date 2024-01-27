@@ -51,6 +51,10 @@ useHead({
       name: 'description',
       content: 'Impressum - Legal Disclosure',
     },
+    {
+      property: 'og:title',
+      content: 'Impressum - Garnele-Online.de',
+    },
   ],
 })
 

@@ -11,12 +11,7 @@
         {{ toggleText }}
       </slot>
 
-      <icon
-        name="bi:chevron-down"
-        size="20"
-        color="currentColor"
-        class="bi-arrow-right"
-      />
+      <go-icon name="chevron-down" pack="bi" size="20" />
     </b-button>
     <ul
       ref="dropdownMenu"

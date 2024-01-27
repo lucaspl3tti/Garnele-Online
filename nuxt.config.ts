@@ -92,6 +92,10 @@ export default defineNuxtConfig({
           name: 'theme-color',
           content: '#064635',
         },
+        {
+          property: 'og:image',
+          content: '/garnele-online-banner.webp',
+        },
       ],
       link: [
         {
@@ -126,6 +130,12 @@ export default defineNuxtConfig({
     rootId: 'nuxt-app',
   },
 
+  site: {
+    indexable: !isDev,
+    url: siteUrl,
+    name: 'Garnele-Online.de',
+  },
+
   vite: {
     css: {
       preprocessorOptions: {
@@ -138,7 +148,12 @@ export default defineNuxtConfig({
     plugins: [svgLoader()],
   },
 
-  modules: ['bootstrap-vue-next/nuxt', 'nuxt-icon', , '@nuxt/devtools'],
+  modules: [
+    'bootstrap-vue-next/nuxt',
+    'nuxt-icon',
+    'nuxt-icons',
+    '@nuxt/devtools',
+  ],
 
   css: ['bootstrap/dist/css/bootstrap.css', '~/assets/scss/main.scss'],
 

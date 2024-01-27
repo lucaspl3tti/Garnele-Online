@@ -16,6 +16,10 @@ useHead({
       name: 'description',
       content: 'Beitrags Übersichtsseite von Garnele-Online.de',
     },
+    {
+      property: 'og:title',
+      content: 'Alle Beiträge - Garnele-Online.de',
+    },
   ],
 })
 </script>

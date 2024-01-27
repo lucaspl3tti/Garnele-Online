@@ -30,6 +30,7 @@ const mainElement = ref('')
 const { apiBase } = runtimeConfig.public
 const title = ref('')
 const excerpt = ref('')
+const featuredImage = ref('')
 const html = ref('')
 const createDate = ref('')
 const lastModified = ref('')
@@ -43,7 +44,7 @@ if (fetchData.type === 'page') {
   )
 }
 
-await getSeoData(fetchData)
+const siteMeta = await getSeoData(fetchData)
 
 onMounted(async () => {
   if (fetchData.type === 'page') {
@@ -61,17 +62,33 @@ onMounted(async () => {
 
 useHead({
   title: `${title.value} - Artikel`,
-  meta: [
-    {
-      name: 'description',
-      content: excerpt.value,
-    },
-  ],
+  meta: [...siteMeta],
 })
 
 function getSeoData(data) {
   title.value = removeHtmlTags(data.title.rendered)
   excerpt.value = removeHtmlTags(data.excerpt.rendered)
+  featuredImage.value = data.featured_img
+
+  const metaData = [
+    {
+      name: 'description',
+      content: excerpt.value,
+    },
+    {
+      property: 'og:title',
+      content: `${title.value} - Artikel - Garnele-Online.de`,
+    },
+  ]
+
+  if (featuredImage.value && featuredImage.value !== '') {
+    metaData.push({
+      property: 'og:image',
+      content: featuredImage.value,
+    })
+  }
+
+  return metaData
 }
 
 function handleResponseData(data) {

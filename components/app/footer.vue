@@ -20,11 +20,11 @@
                   <span class="hover-underline">
                     Legal Disclosure - Impressum
                   </span>
-                  <icon
-                    name="bi:arrow-right"
+                  <go-icon
+                    name="arrow-right"
+                    pack="bi"
                     size="24"
                     color="currentColor"
-                    class="bi-arrow-right"
                   />
                 </nuxt-link>
               </li>
@@ -33,11 +33,11 @@
                   <span class="hover-underline">
                     Privacy Policy - Datenschutzerklärung
                   </span>
-                  <icon
-                    name="bi:arrow-right"
+                  <go-icon
+                    name="arrow-right"
+                    pack="bi"
                     size="24"
                     color="currentColor"
-                    class="bi-arrow-right"
                   />
                 </nuxt-link>
               </li>

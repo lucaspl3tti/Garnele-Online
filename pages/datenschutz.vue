@@ -47,7 +47,14 @@ onMounted(async () => {
 useHead({
   title: 'Datenschutzerklärung',
   meta: [
-    { name: 'description', content: 'Datenschutzerklärung - Privacy Policy' },
+    {
+      name: 'description',
+      content: 'Datenschutzerklärung - Privacy Policy',
+    },
+    {
+      property: 'og:title',
+      content: 'Datenschutzerklärung - Garnele-Online.de',
+    },
   ],
 })
 
