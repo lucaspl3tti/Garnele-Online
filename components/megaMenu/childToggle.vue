@@ -6,12 +6,7 @@
     <span class="toggle-text hover-underline">
       {{ title }}
     </span>
-    <icon
-      name="bi:chevron-down"
-      size="24"
-      color="currentColor"
-      class="bi-chevron-down"
-    />
+    <go-icon name="chevron-down" pack="bi" size="24" />
   </div>
 </template>
 

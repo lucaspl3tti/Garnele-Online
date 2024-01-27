@@ -56,7 +56,13 @@ onMounted(async () => {
 
 useHead({
   title: title.value,
-  meta: [{ name: 'description', content: excerpt.value }],
+  meta: [
+    { name: 'description', content: excerpt.value },
+    {
+      property: 'og:title',
+      content: `${title.value} - Garnele-Online.de`,
+    },
+  ],
 })
 
 function getSeoData(data) {

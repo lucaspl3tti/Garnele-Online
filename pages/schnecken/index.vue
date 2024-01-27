@@ -16,6 +16,10 @@ useHead({
       name: 'description',
       content: 'Alle Infos und Beiträge rund um Schnecken.',
     },
+    {
+      property: 'og:title',
+      content: 'Schnecken - Garnele-Online.de',
+    },
   ],
 })
 </script>

@@ -17,6 +17,10 @@ useHead({
       content:
         'Aktuelle Neuigkeiten und Pressemitteilungen aus der Welt der Süßwasseraquaristik.',
     },
+    {
+      property: 'og:title',
+      content: 'News - Garnele-Online.de',
+    },
   ],
 })
 </script>

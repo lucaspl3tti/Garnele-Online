@@ -40,12 +40,7 @@
         @click="onClickLoadMoreArticles"
       >
         Mehr Beiträge laden
-        <icon
-          name="bi:arrow-right"
-          size="24"
-          color="currentColor"
-          class="bi-arrow-right"
-        />
+        <go-icon name="arrow-right" pack="bi" size="20" />
       </b-button>
     </div>
 

@@ -8,7 +8,7 @@
             aria-label="Back to Homepage"
             @click="onMenuItemClicked"
           >
-            <icon-logo />
+            <go-icon name="logo" pack="go" size="60" />
           </nuxt-link>
         </div>
 

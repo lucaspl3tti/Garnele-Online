@@ -26,6 +26,7 @@
     "count-generated-routes": "node serverMiddleware/filesystem-plugins/getRoutesCount ./../dist ./../dist/articles"
   },
   "devDependencies": {
+    "@nuxt/devtools": "0.3.2",
     "@popperjs/core": "^2.11.6",
     "@types/aos": "^3.0.4",
     "@typescript-eslint/eslint-plugin": "^5.43.0",
@@ -53,6 +54,7 @@
     "fs-extra": "^11.1.1",
     "html-entities": "^2.4.0",
     "ipx": "^1.0.1",
+    "nuxt-icons": "^3.2.1",
     "sass": "^1.56.0",
     "vite-svg-loader": "^3.6.0"
   },

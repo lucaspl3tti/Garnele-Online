@@ -31,12 +31,7 @@
         <div class="see-all-articles pt-5">
           <b-button to="/alle-beitraege" variant="primary" style="width: 200px">
             Alle Artikel
-            <icon
-              name="bi:arrow-right"
-              size="24"
-              color="currentColor"
-              class="bi-arrow-right"
-            />
+            <go-icon name="arrow-right" pack="bi" size="20" />
           </b-button>
         </div>
       </div>
@@ -99,7 +94,13 @@ onMounted(async () => {
 })
 
 useHead({
-  title: 'Startseite',
+  title: 'Garnele-Online - Startseite',
+  meta: [
+    {
+      property: 'og:title',
+      content: 'Startseite - Garnele-Online.de',
+    },
+  ],
 })
 
 function handleHomepageResponse(response) {
