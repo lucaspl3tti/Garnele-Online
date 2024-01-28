@@ -36,19 +36,6 @@ function onClickChildToggle(event) {
 
   &--toggle {
     cursor: pointer;
-
-    .icon,
-    .bi {
-      transform: rotate(0);
-      transition: transform 0.4s;
-    }
-
-    &.toggled {
-      .icon,
-      .bi {
-        transform: rotate(180deg);
-      }
-    }
   }
 
   .hover-underline {

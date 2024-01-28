@@ -2,3 +2,18 @@
   width: inherit !important;
   height: inherit !important;
 }
+
+.nav-menu__link {
+  &--toggle {
+    .go-icon-wrapper svg {
+      transform: rotate(0);
+      transition: transform 0.4s;
+    }
+
+    &.toggled {
+      .go-icon-wrapper svg {
+        transform: rotate(180deg);
+      }
+    }
+  }
+}
