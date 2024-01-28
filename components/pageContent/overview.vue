@@ -24,6 +24,7 @@
       :articles="newsArticles"
       :error="error"
       :show-article-count="false"
+      :is-home-page="isHomePage"
     />
 
     <div
@@ -74,6 +75,11 @@ const properties = defineProps({
   },
 
   isAllArticlesPage: {
+    type: Boolean,
+    default: false,
+  },
+
+  isHomePage: {
     type: Boolean,
     default: false,
   },

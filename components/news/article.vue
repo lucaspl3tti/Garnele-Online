@@ -1,28 +1,28 @@
 <template>
-  <client-only>
-    <div class="news-article">
-      <b-card class="news-article__card">
-        <b-card-title :tag="titleTag">
-          <nuxt-link
-            :to="article.link"
-            class="news-article__link hover-underline"
-          >
-            {{ article.title }}
-          </nuxt-link>
-        </b-card-title>
+  <div class="news-article">
+    <b-card class="news-article__card">
+      <b-card-title :tag="titleTag">
+        <nuxt-link
+          :to="article.link"
+          class="news-article__link hover-underline"
+        >
+          {{ article.title }}
+        </nuxt-link>
+      </b-card-title>
 
-        <b-card-text>
-          <span class="create-date">{{ article.createDate }}</span>
-          <span class="article-excerpt" v-html="article.excerpt" />
-        </b-card-text>
+      <b-card-text>
+        <span class="create-date">{{ article.createDate }}</span><br/>
+        <span class="article-excerpt" v-html="article.excerpt" />
+      </b-card-text>
 
-        <b-button :to="article.link" variant="secondary" class="btn-block">
-          Zum Artikel
+      <b-button :to="article.link" variant="secondary" class="btn-block">
+        Zum Artikel
+        <client-only>
           <go-icon name="arrow-right" pack="bi" size="24" />
-        </b-button>
-      </b-card>
-    </div>
-  </client-only>
+        </client-only>
+      </b-button>
+    </b-card>
+  </div>
 </template>
 
 <script setup>

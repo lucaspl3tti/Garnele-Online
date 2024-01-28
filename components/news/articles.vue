@@ -24,7 +24,7 @@
       />
     </div>
 
-    <div v-if="error || articles.length === 0" class="error">
+    <div v-if="error || (!isHomePage && articles.length === 0)" class="error">
       Es konnten keine {{ errorWording }} gefunden werden.
     </div>
   </div>
@@ -62,6 +62,11 @@ const properties = defineProps({
   showArticleCount: {
     type: Boolean,
     default: true,
+  },
+
+  isHomePage: {
+    type: Boolean,
+    default: false,
   },
 })
 </script>

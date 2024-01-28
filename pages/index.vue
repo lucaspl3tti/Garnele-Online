@@ -26,6 +26,7 @@
           additional-class="newest-articles__news"
           error-homepage-wording="Beiträge"
           :show-article-count="false"
+          :is-home-page="true"
         />
 
         <div class="see-all-articles pt-5">
@@ -79,16 +80,18 @@ const homepageData = await $fetch(graphqlUrl, {
 })
 
 const articlesData = await $fetch(`${apiBase}/wp/v2/posts?per_page=50`)
+await handleHomepageResponse(homepageData, true)
+await handleArticlesResponse(articlesData, true)
 
 onMounted(async () => {
-  handleHomepageResponse(homepageData)
+  await handleHomepageResponse(homepageData)
 
   // Access the element after the component is mounted
   // replace button elements and style links correctly
   replaceWpBtns(homepage.value)
   addLinkStyling(homepage.value)
 
-  handleArticlesResponse(articlesData)
+  await handleArticlesResponse(articlesData)
 })
 
 useHead({
@@ -101,7 +104,7 @@ useHead({
   ],
 })
 
-function handleHomepageResponse(response) {
+function handleHomepageResponse(response, isServerResponse = false) {
   const data = response.data.pageBy
 
   if (!data) {
@@ -111,11 +114,13 @@ function handleHomepageResponse(response) {
 
   errorHomepage.value = false
 
-  title.value = decodeEntities(data.title)
+  title.value = isServerResponse
+    ? removeHtmlTags(data.title)
+    : decodeEntities(data.title)
   html.value = data.content
 }
 
-function handleArticlesResponse(posts) {
+function handleArticlesResponse(posts, isServerResponse = false) {
   if (!posts || posts.length === 0) {
     errorArticles.value = true
     return
@@ -124,7 +129,7 @@ function handleArticlesResponse(posts) {
   errorArticles.value = false
 
   const shownArticles = []
-  const articles = handleArticlesData(posts)
+  const articles = handleArticlesData(posts, isServerResponse)
   const latestArticles = articles.slice(0, 6)
   latestArticles.forEach((article) => shownArticles.push(article))
   newestArticles.value = [...shownArticles]
