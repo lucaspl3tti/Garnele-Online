@@ -56,7 +56,7 @@ const html = ref('')
 const newestArticles = ref([])
 const errorHomepage = ref(false)
 const errorArticles = ref(false)
-const isLoading = ref(true)
+const isLoading = ref(false)
 
 const homepageData = await $fetch(graphqlUrl, {
   method: 'get',
@@ -89,8 +89,6 @@ onMounted(async () => {
   addLinkStyling(homepage.value)
 
   handleArticlesResponse(articlesData)
-
-  isLoading.value = false
 })
 
 useHead({
