@@ -29,10 +29,11 @@ const excerpt = ref('')
 const html = ref('')
 const lastModified = ref('')
 const error = ref(false)
-const isLoading = ref(true)
+const isLoading = ref(false)
 const isLegalPage = ref(false)
 
 const fetchData = await $fetch(`${apiBase}/wuxt/v1/slug/legal`, {})
+await handleResponseData(fetchData, true)
 
 onMounted(async () => {
   await handleResponseData(fetchData)
@@ -40,8 +41,6 @@ onMounted(async () => {
   // replace button elements and style links correctly
   replaceWpBtns(mainElement.value)
   addLinkStyling(mainElement.value, isLegalPage.value)
-
-  isLoading.value = false
 })
 
 useHead({
@@ -58,7 +57,7 @@ useHead({
   ],
 })
 
-function handleResponseData(data) {
+function handleResponseData(data, isServerResponse = false) {
   if (!data) {
     error.value = true
     return
@@ -67,8 +66,12 @@ function handleResponseData(data) {
   isLegalPage.value = true
   error.value = false
 
-  title.value = decodeEntities(data.title.rendered)
-  excerpt.value = decodeEntities(data.excerpt.rendered)
+  title.value = isServerResponse
+    ? removeHtmlTags(data.title.rendered)
+    : decodeEntities(data.title.rendered)
+  excerpt.value = isServerResponse
+    ? removeHtmlTags(data.excerpt.rendered)
+    : decodeEntities(data.excerpt.rendered)
   html.value = data.content.rendered
   lastModified.value = data.lastModified
 }

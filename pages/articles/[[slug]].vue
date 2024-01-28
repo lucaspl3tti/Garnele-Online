@@ -3,8 +3,22 @@
     <div v-if="!isLoading && !error" class="page-content">
       <h1>{{ title }}</h1>
 
-      <div class="create-date">
-        <p>{{ createDate }}</p>
+      <div class="article-header">
+        <div class="article-header__top">
+          <div class="create-date">
+            <p>{{ createDate }}</p>
+          </div>
+
+          <!-- <div class="social-sharing">
+            <SocialShare
+              v-for="network in ['facebook', 'twitter', 'whatsapp']"
+              :key="network"
+              :network="network"
+              :styled="true"
+              :label="true"
+            />
+          </div> -->
+        </div>
       </div>
 
       <div v-html="html" />
@@ -35,7 +49,7 @@ const html = ref('')
 const createDate = ref('')
 const lastModified = ref('')
 const error = ref(false)
-const isLoading = ref(true)
+const isLoading = ref(false)
 
 const fetchData = await $fetch(`${apiBase}/wuxt/v1/slug/${slug}`, {})
 if (fetchData.type === 'page') {
@@ -45,6 +59,7 @@ if (fetchData.type === 'page') {
 }
 
 const siteMeta = await getSeoData(fetchData)
+await handleResponseData(fetchData, true)
 
 onMounted(async () => {
   if (fetchData.type === 'page') {
@@ -56,8 +71,6 @@ onMounted(async () => {
   // replace button elements and style links correctly
   replaceWpBtns(mainElement.value)
   addLinkStyling(mainElement.value)
-
-  isLoading.value = false
 })
 
 useHead({
@@ -91,7 +104,7 @@ function getSeoData(data) {
   return metaData
 }
 
-function handleResponseData(data) {
+function handleResponseData(data, isServerResponse = false) {
   if (!data) {
     error.value = true
     return
@@ -99,8 +112,12 @@ function handleResponseData(data) {
 
   error.value = false
 
-  title.value = decodeEntities(data.title.rendered)
-  excerpt.value = decodeEntities(data.excerpt.rendered)
+  title.value = isServerResponse
+    ? removeHtmlTags(data.title.rendered)
+    : decodeEntities(data.title.rendered)
+  excerpt.value = isServerResponse
+    ? removeHtmlTags(data.excerpt.rendered)
+    : decodeEntities(data.excerpt.rendered)
   html.value = data.content.rendered
   createDate.value = formatDate(data.date)
   lastModified.value = data.lastModified
