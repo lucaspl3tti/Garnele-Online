@@ -136,6 +136,11 @@ export default defineNuxtConfig({
     name: 'Garnele-Online.de',
   },
 
+  socialShare: {
+    styled: true,
+    label: true,
+  },
+
   vite: {
     css: {
       preprocessorOptions: {
@@ -153,6 +158,7 @@ export default defineNuxtConfig({
     'nuxt-icon',
     'nuxt-icons',
     '@nuxt/devtools',
+    '@stefanobartoletti/nuxt-social-share',
   ],
 
   css: ['bootstrap/dist/css/bootstrap.css', '~/assets/scss/main.scss'],

@@ -29,7 +29,7 @@ const excerpt = ref('')
 const html = ref('')
 const lastModified = ref('')
 const error = ref(false)
-const isLoading = ref(true)
+const isLoading = ref(false)
 const isLegalPage = ref(false)
 
 if (slug === 'legal' || slug === 'privacy') {
@@ -37,7 +37,8 @@ if (slug === 'legal' || slug === 'privacy') {
 }
 
 const fetchData = await $fetch(`${apiBase}/wuxt/v1/slug/${slug}`, {})
-await getSeoData(fetchData)
+const siteMeta = await getSeoData(fetchData)
+await handleResponseData(fetchData, true)
 
 onMounted(async () => {
   if (isLegalPage.value) {
@@ -50,19 +51,11 @@ onMounted(async () => {
   // replace button elements and style links correctly
   replaceWpBtns(mainElement.value)
   addLinkStyling(mainElement.value, isLegalPage.value)
-
-  isLoading.value = false
 })
 
 useHead({
   title: title.value,
-  meta: [
-    { name: 'description', content: excerpt.value },
-    {
-      property: 'og:title',
-      content: `${title.value} - Garnele-Online.de`,
-    },
-  ],
+  meta: [...siteMeta],
 })
 
 function getSeoData(data) {
@@ -76,17 +69,33 @@ function getSeoData(data) {
   }
 
   excerpt.value = removeHtmlTags(data.excerpt.rendered)
+
+  return [
+    {
+      name: 'description',
+      content: excerpt.value
+    },
+    {
+      property: 'og:title',
+      content: `${title.value} - Garnele-Online.de`,
+    },
+  ]
 }
 
-function handleResponseData(data) {
+function handleResponseData(data, isServerResponse = false) {
   if (!data) {
     error.value = true
     return
   }
 
   error.value = false
-  title.value = decodeEntities(data.title.rendered)
-  excerpt.value = decodeEntities(data.excerpt.rendered)
+
+  title.value = isServerResponse
+    ? removeHtmlTags(data.title.rendered)
+    : decodeEntities(data.title.rendered)
+  excerpt.value = isServerResponse
+    ? removeHtmlTags(data.excerpt.rendered)
+    : decodeEntities(data.excerpt.rendered)
   html.value = data.content.rendered
   lastModified.value = data.lastModified
 }

@@ -29,11 +29,15 @@ export default function (
     const titleFormatted = isServerFetching
       ? removeHtmlTags(title.rendered)
       : decodeEntities(title.rendered)
-    let description = excerpt.rendered
+    let description = isServerFetching
+      ? removeHtmlTags(excerpt.rendered)
+      : decodeEntities(excerpt.rendered)
     const slug = link.replace('https://backend.garnele-online.de', '/articles')
     const createDate = formatDate(date)
 
-    if (description.length > 150) description = truncateString(description, 150)
+    if (description.length > 150) {
+      description = truncateString(description, 150)
+    }
 
     const articleObject: FormattedArticle = {
       title: titleFormatted,
