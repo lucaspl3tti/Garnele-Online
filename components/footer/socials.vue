@@ -3,10 +3,7 @@
     <div
       v-for="account in accounts"
       :key="account.name"
-      :class="[
-        'social-media__item',
-        `social-media__item--${account.name}`
-      ]"
+      :class="['social-media__item', `social-media__item--${account.name}`]"
     >
       <client-only>
         <a
@@ -29,8 +26,8 @@ const properties = defineProps({
     type: Array,
     default: () => [],
     required: true,
-  }
-});
+  },
+})
 </script>
 
 <style lang="scss">

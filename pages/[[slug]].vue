@@ -73,7 +73,7 @@ function getSeoData(data) {
   return [
     {
       name: 'description',
-      content: excerpt.value
+      content: excerpt.value,
     },
     {
       property: 'og:title',

@@ -26,7 +26,7 @@
                 :key="item.name"
                 :class="[
                   'footer-menu__nav-item',
-                  `footer-menu__nav-item--${item.name}`
+                  `footer-menu__nav-item--${item.name}`,
                 ]"
               >
                 <nuxt-link class="footer-menu__nav-link" :to="item.target">
@@ -78,7 +78,7 @@ const footerMenuItems = [
     target: '/datenschutz',
     copy: 'Privacy Policy - Datenschutzerklärung',
   },
-];
+]
 </script>
 
 <style lang="scss" scoped>

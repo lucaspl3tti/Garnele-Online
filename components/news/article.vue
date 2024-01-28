@@ -11,7 +11,8 @@
       </b-card-title>
 
       <b-card-text>
-        <span class="create-date">{{ article.createDate }}</span><br/>
+        <span class="create-date">{{ article.createDate }}</span>
+        <br />
         <span class="article-excerpt" v-html="article.excerpt" />
       </b-card-text>
 
