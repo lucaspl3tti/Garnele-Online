@@ -3,7 +3,7 @@
     <b-container>
       <div class="footer-main__left">
         <div class="footer-main__socials footer-socials">
-          <!-- <footer-socials :accounts="socialMediaAccounts" /> -->
+          <footer-socials :accounts="socialMediaAccounts" />
         </div>
 
         <div class="footer-main__logo">

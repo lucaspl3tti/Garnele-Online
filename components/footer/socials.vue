@@ -24,8 +24,6 @@
 </template>
 
 <script setup>
-import Shariff from 'shariff'
-
 const properties = defineProps({
   accounts: {
     type: Array,
@@ -33,26 +31,6 @@ const properties = defineProps({
     required: true,
   }
 });
-
-const socialMediaShare = ref('')
-const socialMediaBtn = ref('')
-
-const shariffConfig = {
-  orientation: 'horizontal',
-  buttonStyle: 'icon',
-  theme: 'white',
-  services: ['facebook', 'twitter', 'whatsapp'],
-}
-
-onMounted(() => {
-  initializeSharrif(socialMediaShare.value, shariffConfig.value)
-})
-
-function initializeSharrif(parentElement, config) {
-  new Shariff(parentElement, config)
-
-  const shareButtons = document.querySelectorAll('.shariff-button')
-}
 </script>
 
 <style lang="scss">
@@ -62,9 +40,11 @@ function initializeSharrif(parentElement, config) {
   gap: spacing(4);
 
   &__item-link {
-    color: $color-secondary-600;
+    color: $color-white;
 
     &:hover {
+      color: $color-secondary;
+
       .icon {
         transform: translateX(0);
       }
