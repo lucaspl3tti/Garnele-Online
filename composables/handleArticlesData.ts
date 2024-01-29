@@ -5,6 +5,8 @@ interface Article {
   uri: string
   date: string
   categories: Array<number>
+  featured_img: string
+  author_meta: { display_name: string }
 }
 
 interface FormattedArticle {
@@ -12,6 +14,8 @@ interface FormattedArticle {
   excerpt: string
   link: string
   createDate: string
+  featuredImage: string
+  author: string
   meta: Article
 }
 
@@ -22,7 +26,15 @@ export default function (
   const foundArticles: Array<FormattedArticle> = []
 
   responseData.forEach((article: Article) => {
-    const { title, excerpt, link, date, categories } = article
+    const {
+      title,
+      excerpt,
+      link,
+      date,
+      categories,
+      featured_img,
+      author_meta
+    } = article
 
     if (categories.includes(22)) return
 
@@ -39,11 +51,20 @@ export default function (
       description = truncateString(description, 150)
     }
 
+    let featuredImage = featured_img
+    if (!featuredImage || featuredImage.length === 0) {
+      featuredImage = 'https://garnele-online.de/garnele-online-banner.webp'
+    }
+
+    const author = author_meta.display_name
+
     const articleObject: FormattedArticle = {
       title: titleFormatted,
       excerpt: description,
       link: slug,
       createDate: createDate,
+      featuredImage: featuredImage,
+      author: author,
       meta: {
         ...article,
       },

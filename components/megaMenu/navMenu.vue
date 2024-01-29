@@ -99,6 +99,8 @@
 </template>
 
 <script setup>
+const route = useRoute()
+const slug = route.href
 const runtimeConfig = useRuntimeConfig()
 const self = getCurrentInstance()
 const menu = ref('')

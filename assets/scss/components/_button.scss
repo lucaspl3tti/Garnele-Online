@@ -10,7 +10,7 @@
   transition: background-color 0.4s ease-out;
   outline: 0;
 
-  .bi {
+  .nuxt-icon {
     margin-left: spacing(1);
     transition: transform 0.25s ease-in;
   }
@@ -21,7 +21,7 @@
     color: $color-white;
     text-decoration: none;
 
-    .bi {
+    .nuxt-icon {
       transform: translateX(spacing(2));
     }
   }
@@ -91,4 +91,15 @@
 .btn-light {
   background-color: $color-white;
   border-color: $color-white;
+}
+
+.btn-sm {
+  min-width: 120px;
+  height: 40px;
+  padding: spacing(1) spacing(2);
+}
+
+.btn-lg {
+  min-width: 170px;
+  height: 60px;
 }

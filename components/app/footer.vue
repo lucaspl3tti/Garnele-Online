@@ -70,15 +70,15 @@ const footerMenuItems = [
   {
     name: 'legal',
     target: '/impressum',
-    copy: 'Legal Disclosure - Impressum',
+    copy: 'Impressum',
   },
 
   {
     name: 'privacy',
     target: '/datenschutz',
-    copy: 'Privacy Policy - Datenschutzerklärung',
+    copy: 'Datenschutzerklärung',
   },
-]
+];
 </script>
 
 <style lang="scss" scoped>
@@ -137,6 +137,18 @@ const footerMenuItems = [
   .hover-underline {
     &::after {
       background-color: $color-gray-300;
+    }
+  }
+}
+
+@include tablet-down {
+  .footer-menu {
+    &__nav-link {
+      font-size: 14px;
+    }
+
+    &__copyright {
+      font-size: 16px;
     }
   }
 }

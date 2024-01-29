@@ -1,0 +1,13 @@
+.b-toast {
+  .toast {
+    background-color: rgba(var(--bs-body-bg-rgb), 1);
+  }
+
+  .toast-header {
+    background-color: $color-success;
+  }
+}
+
+.notification-container {
+  z-index: 1000;
+}

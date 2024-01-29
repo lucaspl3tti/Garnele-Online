@@ -66,7 +66,12 @@ const properties = defineProps({
 
   category: {
     type: String || Number,
-    default: '',
+    default: null,
+  },
+
+  tag: {
+    type: String || Number,
+    default: null,
   },
 
   additionalRequestOptions: {
@@ -114,13 +119,24 @@ const responseLength = ref(0)
 onMounted(async () => {
   const defaultFetchUrl = `${apiBase}/wp/v2/posts?per_page=${maxArticles.value}`
 
-  fetchUrl.value =
-    properties.category.length > 0 || properties.category > 0
-      ? `${defaultFetchUrl}&categories=${properties.category}`
-      : defaultFetchUrl
+  if (properties.category) {
+    fetchUrl.value =
+      properties.category.length > 0 || properties.category > 0
+        ? `${defaultFetchUrl}&categories=${properties.category}`
+        : defaultFetchUrl
+  } else if (properties.tag) {
+    fetchUrl.value =
+      properties.tag.length > 0 || properties.tag > 0
+        ? `${defaultFetchUrl}&tags=${properties.tag}`
+        : defaultFetchUrl
+  }
 
   if (properties.additionalRequestOptions.length > 0) {
     fetchUrl.value = `${fetchUrl.value}&${properties.additionalRequestOptions}`
+  }
+
+  if (fetchUrl.value.length === 0) {
+    fetchUrl.value = defaultFetchUrl
   }
 
   const fetchData = await $fetch(fetchUrl.value)
