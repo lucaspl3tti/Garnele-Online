@@ -20,7 +20,10 @@
       <div
         v-for="(network, index) in networks"
         :key="network.key"
-        :class="['social-share-list__item', `social-share-list__item--${network.key}`]"
+        :class="[
+          'social-share-list__item',
+          `social-share-list__item--${network.key}`,
+        ]"
         @click="onClickSocialShareItem(index)"
       >
         <client-only>
@@ -36,7 +39,11 @@
     <client-only>
       <teleport to="body">
         <div class="notification-container position-fixed p-3 bottom-0 start-0">
-          <b-toast v-model="copySuccessfull" variant="success" title="Link kopiert!">
+          <b-toast
+            v-model="copySuccessfull"
+            variant="success"
+            title="Link kopiert!"
+          >
             Der Link des Artikels wurde erfolgreich kopiert!
           </b-toast>
         </div>
@@ -55,7 +62,7 @@ const properties = defineProps({
 
   isNoDropdown: {
     type: Boolean,
-    default: false
+    default: false,
   },
 })
 
@@ -68,18 +75,18 @@ function onClickSocialShareItem(index) {
   switch (clickedItem.key) {
     case 'copyLink':
       onCopyLinkClick()
-      break;
+      break
     case 'facebook':
       onShareFacebookClick()
-      break;
+      break
     case 'twitter':
       onShareTwitterClick()
-      break;
+      break
     case 'whatsapp':
       onShareWhatsappClick()
-      break;
+      break
     default:
-      break;
+      break
   }
 }
 
@@ -87,8 +94,8 @@ function onCopyLinkClick() {
   let hasCopyError = false
 
   try {
-    const currentUrl = window.location.href;
-    navigator.clipboard.writeText(currentUrl);
+    const currentUrl = window.location.href
+    navigator.clipboard.writeText(currentUrl)
   } catch (error) {
     hasCopyError = true
   }
@@ -99,15 +106,17 @@ function onCopyLinkClick() {
 }
 
 function onShareFacebookClick() {
-  const currentUrl = encodeURI(window.location.href);
-  const shareUrl = `http://www.facebook.com/sharer/sharer.phpu=${currentUrl}`;
+  const currentUrl = encodeURI(window.location.href)
+  const shareUrl = `http://www.facebook.com/sharer/sharer.phpu=${currentUrl}`
 
-  window.open(shareUrl, 'NewWindow', newWindowParams);
+  window.open(shareUrl, 'NewWindow', newWindowParams)
 }
 
 function onShareTwitterClick() {
-  const currentUrl = encodeURI(window.location.href);
-  const text = encodeURIComponent('Ich habe diesen interessanten Artikel auf Garnele-Online.de gefunden:')
+  const currentUrl = encodeURI(window.location.href)
+  const text = encodeURIComponent(
+    'Ich habe diesen interessanten Artikel auf Garnele-Online.de gefunden:'
+  )
   const hashtags = encodeURIComponent('')
 
   const shareUrl = `https://twitter.com/intent/tweet?url=${currentUrl}&text=${text}&hashtags=${hashtags}`
@@ -117,7 +126,9 @@ function onShareTwitterClick() {
 
 function onShareWhatsappClick() {
   const currentUrl = encodeURI(window.location.href)
-  const text = encodeURIComponent('Ich habe diesen interessanten Artikel auf Garnele-Online.de gefunden:')
+  const text = encodeURIComponent(
+    'Ich habe diesen interessanten Artikel auf Garnele-Online.de gefunden:'
+  )
 
   const shareUrl = `whatsapp://send?text=${text}%20${currentUrl}`
 

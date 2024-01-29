@@ -78,7 +78,7 @@ const footerMenuItems = [
     target: '/datenschutz',
     copy: 'Datenschutzerklärung',
   },
-];
+]
 </script>
 
 <style lang="scss" scoped>

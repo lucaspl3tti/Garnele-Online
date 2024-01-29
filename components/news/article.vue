@@ -44,7 +44,7 @@ const properties = defineProps({
     type: String,
     default: 'h3',
   },
-});
+})
 </script>
 
 <style lang="scss">

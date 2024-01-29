@@ -1,7 +1,6 @@
 <template>
   <main ref="mainElement" class="garnele-online garnele-online--article">
     <div v-if="!isLoading && !error" class="page-content">
-
       <div class="article-header">
         <div class="article-header__title">
           <h1>{{ title }}</h1>
@@ -200,7 +199,7 @@ async function getSeoData(data) {
   if (keywords.value.length !== 0) {
     let formattedTags = ''
     keywords.value.forEach((tag) => {
-      if (formattedTags.length === 0) return formattedTags = `${tag.name}`
+      if (formattedTags.length === 0) return (formattedTags = `${tag.name}`)
       formattedTags = `${formattedTags}, ${tag.name}`
     })
 
@@ -319,7 +318,8 @@ function calculateReadTime() {
       background-color: $color-primary;
       color: $color-white;
       font-size: 12px;
-      transition: border-color $animation-speed, background-color $animation-speed;
+      transition: border-color $animation-speed,
+        background-color $animation-speed;
 
       &:hover {
         border-color: $color-primary-500;

@@ -36,5 +36,5 @@ useHead({
       content: `${title.value} - Garnele-Online.de`,
     },
   ],
-});
+})
 </script>

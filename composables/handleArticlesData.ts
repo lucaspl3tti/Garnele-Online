@@ -33,7 +33,7 @@ export default function (
       date,
       categories,
       featured_img,
-      author_meta
+      author_meta,
     } = article
 
     if (categories.includes(22)) return

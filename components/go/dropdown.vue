@@ -24,8 +24,8 @@
       :class="[
         'dropdown-menu',
         'go-dropdown__menu',
-       !dropdownShowActiveItem ? 'dropdown-menu--hide-active' : '',
-        ...dropdownMenuClasses
+        !dropdownShowActiveItem ? 'dropdown-menu--hide-active' : '',
+        ...dropdownMenuClasses,
       ]"
       :aria-labelledby="id"
       :role="dropdownRole"
