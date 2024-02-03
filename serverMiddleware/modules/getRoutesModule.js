@@ -16,10 +16,7 @@ module.exports = async () => {
 
     const finalWpPageRoutes = []
     wpPages.forEach((page) => {
-      if (
-        page === '/sample-page' ||
-        page === '/magazin-download-2'
-      ) {
+      if (page === '/sample-page' || page === '/magazin-download-2') {
         return
       }
 
@@ -75,7 +72,7 @@ async function getAllWpPosts(maxCountPerPage) {
     // get posts from new api page
     wpPosts = [
       ...wpPosts,
-      ...(await getWpPostsPerPage(currentPage, maxCountPerPage))
+      ...(await getWpPostsPerPage(currentPage, maxCountPerPage)),
     ]
 
     const isOverMaxCountPosts = wpPosts.length >= maxCount
@@ -92,19 +89,22 @@ async function getWpPostsPerPage(page, maxCountPerPage) {
     route = `${route}&page=${page.toString()}`
   }
 
-  const wpPosts = await axios.get(route).then((response) => {
-    const postUrls = []
+  const wpPosts = await axios
+    .get(route)
+    .then((response) => {
+      const postUrls = []
 
-    response.data.forEach((post) => {
-      const url = `/articles/${post.slug}`
-      postUrls.push(url)
+      response.data.forEach((post) => {
+        const url = `/articles/${post.slug}`
+        postUrls.push(url)
+      })
+
+      return postUrls
     })
-
-    return postUrls
-  }).catch((error) => {
-    console.log('No more article routes found')
-    return []
-  })
+    .catch((error) => {
+      console.log('No more article routes found')
+      return []
+    })
 
   return wpPosts
 }
@@ -128,7 +128,7 @@ async function getAllWpPages(maxCountPerPage) {
     // get pages from new api page
     wpPages = [
       ...wpPages,
-      ...(await getWpPagesPerPage(currentPage, maxCountPerPage))
+      ...(await getWpPagesPerPage(currentPage, maxCountPerPage)),
     ]
 
     const isOverMaxCountPosts = wpPages.length >= maxCount
@@ -145,18 +145,21 @@ async function getWpPagesPerPage(page, maxCountPerPage) {
     route = `${route}&page=${page.toString()}`
   }
 
-  const wpPages = await axios.get(route).then((response) => {
-    const pageUrls = []
+  const wpPages = await axios
+    .get(route)
+    .then((response) => {
+      const pageUrls = []
 
-    response.data.forEach((page) => {
-      pageUrls.push(`/${page.slug}`)
+      response.data.forEach((page) => {
+        pageUrls.push(`/${page.slug}`)
+      })
+
+      return pageUrls
     })
-
-    return pageUrls
-  }).catch((error) => {
-    console.log('No more page routes found')
-    return []
-  })
+    .catch((error) => {
+      console.log('No more page routes found')
+      return []
+    })
 
   return wpPages
 }

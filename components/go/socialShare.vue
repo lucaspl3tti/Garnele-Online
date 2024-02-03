@@ -21,11 +21,11 @@
         <div
           v-for="(network, index) in networks"
           :key="network.key"
+          v-b-tooltip.hover.top="network.value"
           :class="[
             'social-share-list__item',
             `social-share-list__item--${network.key}`,
           ]"
-          v-b-tooltip.hover.top="network.value"
           @click="onClickSocialShareItem(index)"
         >
           <go-icon

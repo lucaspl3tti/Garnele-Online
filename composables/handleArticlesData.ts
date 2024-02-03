@@ -7,7 +7,7 @@ interface Article {
   categories: Array<number>
   featured_img: string
   author_meta: { display_name: string }
-  content: { rendered: string}
+  content: { rendered: string }
 }
 
 interface FormattedArticle {

@@ -1,29 +1,32 @@
 <template>
   <client-only>
-    <div :class="['scroll-to-top', scrolled ? 'show' : '']" @click="onClickScrollToTop">
+    <div
+      :class="['scroll-to-top', scrolled ? 'show' : '']"
+      @click="onClickScrollToTop"
+    >
       <go-icon name="arrow-up" pack="bi" size="32" />
     </div>
   </client-only>
 </template>
 
 <script setup>
-const scrolled = ref(false);
+const scrolled = ref(false)
 
 onMounted(() => {
-  showButton();
-});
+  showButton()
+})
 
 function showButton() {
   window.addEventListener('scroll', () => {
-    scrolled.value = scrollY > 400 ? true : false;
-  });
+    scrolled.value = scrollY > 400 ? true : false
+  })
 }
 
 function onClickScrollToTop() {
   window.scrollTo({
     top: 0,
-    behavior: 'smooth'
-  });
+    behavior: 'smooth',
+  })
 }
 </script>
 
@@ -41,10 +44,9 @@ function onClickScrollToTop() {
   background-color: $color-secondary;
   border-radius: 50%;
   color: $color-white;
-  // box-shadow: 0 2px 15px rgba($color: #000000, $alpha: 0.4);
   transform: scale(1) translateY(200px);
   will-change: transform;
-  transition: transform .33s;
+  transition: transform $animation-speed;
 
   &.show {
     transform: scale(1) translateY(0);
