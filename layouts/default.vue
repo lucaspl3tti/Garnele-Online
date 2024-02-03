@@ -1,9 +1,15 @@
 <template>
-  <app-mega-menu />
+  <div>
+    <div>
+      <app-mega-menu />
 
-  <b-container class="main-container">
-    <slot />
-  </b-container>
+      <b-container class="main-container">
+        <slot />
+      </b-container>
 
-  <app-footer />
+      <app-footer />
+    </div>
+
+    <go-scroll-to-top />
+  </div>
 </template>

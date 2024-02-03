@@ -26,6 +26,8 @@ const mainElement = ref('')
 const { apiBase } = runtimeConfig.public
 const title = ref('')
 const excerpt = ref('')
+const keywords = ref([])
+const type = ref('')
 const html = ref('')
 const lastModified = ref('')
 const error = ref(false)
@@ -44,6 +46,9 @@ onMounted(async () => {
   if (isLegalPage.value) {
     const legalRoute = slug === 'legal' ? 'impressum' : 'datenschutz'
     navigateTo(legalRoute)
+  } else if (type.value === 'post') {
+    const postRoute = `/articles/${slug}`
+    navigateTo(postRoute)
   }
 
   await handleResponseData(fetchData)
@@ -98,5 +103,6 @@ function handleResponseData(data, isServerResponse = false) {
     : decodeEntities(data.excerpt.rendered)
   html.value = data.content.rendered
   lastModified.value = data.lastModified
+  type.value = data.type
 }
 </script>

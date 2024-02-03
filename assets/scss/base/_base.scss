@@ -6,13 +6,6 @@ body {
   color: $color-black;
 }
 
-
-.container {
-  margin: 0;
-  padding: 0 spacing(4);
-  max-width: none !important;
-}
-
 .main-container {
   min-height: calc(100vh - 296px);
   @include paddingY(100px, $isImportant: true);
@@ -92,10 +85,6 @@ img {
     font-size: $font-size-normal;
   }
 
-  .container {
-    padding: 0 spacing(15);
-  }
-
   .main-container {
     min-height: calc(100vh - 314px);
   }
@@ -133,11 +122,19 @@ img {
 }
 
 @include desktop-up {
-  .container {
-    padding: 0 spacing(30)
-  }
-
   .main-container {
     @include paddingY(150px, $isImportant: true);
+  }
+}
+
+@include desktop-medium-up {
+  .container {
+    max-width: 1340px;
+  }
+}
+
+@include desktop-xl-up {
+  .container {
+    max-width: 1540px;
   }
 }

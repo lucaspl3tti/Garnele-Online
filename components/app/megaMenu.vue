@@ -96,6 +96,10 @@ function onMenuItemClicked() {
       color: inherit;
     }
   }
+
+  &__toggle {
+    margin-right: -7px;
+  }
 }
 
 .mega-menu {

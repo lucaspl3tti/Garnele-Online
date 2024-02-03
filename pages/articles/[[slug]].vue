@@ -1,27 +1,63 @@
 <template>
   <main ref="mainElement" class="garnele-online garnele-online--article">
     <div v-if="!isLoading && !error" class="page-content">
-      <h1>{{ title }}</h1>
-
       <div class="article-header">
-        <div class="article-header__top">
-          <div class="create-date">
-            <p>{{ createDate }}</p>
+        <div class="article-header__title">
+          <h1>{{ title }}</h1>
+
+          <p v-html="excerpt" />
+        </div>
+
+        <div class="article-header__info">
+          <div class="article-meta">
+            <div class="article-author">
+              <p>Von {{ author }}</p>
+            </div>
+
+            <div class="article-meta__other">
+              <p class="meta-info">
+                <span class="create-date">{{ createDate }}</span>
+                <client-only>
+                  | <span class="read-time">Lesezeit: {{ readTime }}min</span>
+                </client-only>
+              </p>
+            </div>
           </div>
 
-          <!-- <div class="social-sharing">
-            <SocialShare
-              v-for="network in ['facebook', 'twitter', 'whatsapp']"
-              :key="network"
-              :network="network"
-              :styled="true"
-              :label="true"
-            />
-          </div> -->
+          <div class="social-sharing">
+            <go-social-share :networks="sharingNetworks" />
+          </div>
         </div>
       </div>
 
-      <div v-html="html" />
+      <div ref="articleElement" v-html="html" />
+
+      <div class="article-footer">
+        <div class="more-on-topic">
+          <div class="more-on-topic__title">
+            <h6>Mehr zum Thema</h6>
+          </div>
+
+          <div class="more-on-topic__topics">
+            <nuxt-link
+              v-for="keyword in keywords"
+              :key="keyword.id"
+              class="keyword"
+              :to="`/tags/${keyword.id}`"
+            >
+              {{ keyword.name }}
+            </nuxt-link>
+          </div>
+        </div>
+
+        <div class="social-sharing">
+          <div class="social-sharing__title">
+            <h6>Teilen</h6>
+          </div>
+
+          <go-social-share :networks="sharingNetworks" is-no-dropdown />
+        </div>
+      </div>
     </div>
 
     <div v-if="!isLoading && error" class="error">
@@ -40,16 +76,71 @@ const slug = route.params.slug
 const runtimeConfig = useRuntimeConfig()
 const self = getCurrentInstance()
 const mainElement = ref('')
+const articleElement = ref('')
 
 const { apiBase } = runtimeConfig.public
 const title = ref('')
 const excerpt = ref('')
 const featuredImage = ref('')
+const author = ref('')
+const keywords = ref([])
 const html = ref('')
 const createDate = ref('')
 const lastModified = ref('')
+const readTime = ref('')
 const error = ref(false)
 const isLoading = ref(false)
+
+const sharingNetworks = [
+  {
+    key: 'copyLink',
+    value: 'Link kopieren',
+    icon: {
+      pack: 'bi',
+      name: 'link',
+    },
+    listIcon: {
+      pack: 'bi',
+      name: 'link',
+    },
+  },
+  {
+    key: 'facebook',
+    value: 'Facebook',
+    icon: {
+      pack: 'bi',
+      name: 'facebook',
+    },
+    listIcon: {
+      pack: 'logos',
+      name: 'facebook',
+    },
+  },
+  {
+    key: 'twitter',
+    value: 'Twitter',
+    icon: {
+      pack: 'bi',
+      name: 'twitter',
+    },
+    listIcon: {
+      pack: 'logos',
+      name: 'twitter',
+    },
+  },
+  {
+    key: 'whatsapp',
+    value: 'WhatsApp',
+    icon: {
+      pack: 'bi',
+      name: 'whatsapp',
+    },
+    listIcon: {
+      pack: 'logos',
+      name: 'whatsapp-icon',
+    },
+  },
+]
 
 const fetchData = await $fetch(`${apiBase}/wuxt/v1/slug/${slug}`, {})
 if (fetchData.type === 'page') {
@@ -71,6 +162,8 @@ onMounted(async () => {
   // replace button elements and style links correctly
   replaceWpBtns(mainElement.value)
   addLinkStyling(mainElement.value)
+
+  calculateReadTime()
 })
 
 useHead({
@@ -78,10 +171,12 @@ useHead({
   meta: [...siteMeta],
 })
 
-function getSeoData(data) {
+async function getSeoData(data) {
   title.value = removeHtmlTags(data.title.rendered)
   excerpt.value = removeHtmlTags(data.excerpt.rendered)
   featuredImage.value = data.featured_img
+
+  await getPostKeywords(data)
 
   const metaData = [
     {
@@ -101,10 +196,35 @@ function getSeoData(data) {
     })
   }
 
+  if (keywords.value.length !== 0) {
+    let formattedTags = ''
+    keywords.value.forEach((tag) => {
+      if (formattedTags.length === 0) return (formattedTags = `${tag.name}`)
+      formattedTags = `${formattedTags}, ${tag.name}`
+    })
+
+    metaData.push({
+      name: 'keywords',
+      content: formattedTags,
+    })
+  }
+
   return metaData
 }
 
-function handleResponseData(data, isServerResponse = false) {
+async function getPostKeywords(data) {
+  const { tags } = data
+  const foundTags = []
+
+  for (const tagId of tags) {
+    const tag = await $fetch(`${apiBase}/wp/v2/tags/${tagId}`, {})
+    foundTags.push(tag)
+  }
+
+  keywords.value = [...foundTags]
+}
+
+async function handleResponseData(data, isServerResponse = false) {
   if (!data) {
     error.value = true
     return
@@ -118,8 +238,165 @@ function handleResponseData(data, isServerResponse = false) {
   excerpt.value = isServerResponse
     ? removeHtmlTags(data.excerpt.rendered)
     : decodeEntities(data.excerpt.rendered)
+  author.value = data.author_meta.display_name
   html.value = data.content.rendered
   createDate.value = formatDate(data.date)
   lastModified.value = data.lastModified
 }
+
+function calculateReadTime() {
+  const articleText = articleElement.value.innerText
+  const wordsArray = articleText.split(' ')
+  const wordCount = wordsArray.length
+
+  const wordsPerMinute = 200
+  readTime.value = Math.ceil(wordCount / wordsPerMinute)
+}
 </script>
+
+<style lang="scss">
+.garnele-online--article {
+  .article-header {
+    &__info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: spacing(2);
+      margin: spacing(6) 0 spacing(8);
+      border-top: 1px solid $color-gray-300;
+      border-bottom: 1px solid $color-gray-300;
+      padding: spacing(2) 0;
+
+      p {
+        margin: 0;
+      }
+    }
+
+    .meta-info {
+      font-size: 16px;
+    }
+  }
+
+  .article-footer {
+    display: grid;
+    gap: spacing(4);
+    margin-top: spacing(8);
+    padding: spacing(6) 0 spacing(3);
+
+    .social-sharing {
+      margin-top: spacing(4);
+    }
+
+    .more-on-topic,
+    .social-sharing {
+      &__title {
+        border-bottom: 1px solid $color-gray-300;
+        margin: 0 0 spacing(2);
+
+        h6 {
+          margin: 0;
+          padding-bottom: spacing(1);
+        }
+      }
+    }
+  }
+
+  .more-on-topic {
+    &__topics {
+      display: flex;
+      flex-flow: row wrap;
+      gap: spacing(2);
+    }
+
+    .keyword {
+      margin: 0;
+      border: 1px solid $color-secondary;
+      border-radius: 15px;
+      padding: spacing(1) spacing(4);
+      background-color: $color-secondary;
+      color: $color-white;
+      font-size: 12px;
+      transition: border-color $animation-speed,
+        background-color $animation-speed;
+
+      &:hover {
+        border-color: $color-secondary-700;
+        background-color: $color-secondary-700;
+      }
+    }
+  }
+}
+
+@include tablet-down {
+  .garnele-online--article {
+    .article-header {
+      .social-sharing {
+        .dropdown-toggle {
+          width: 40px;
+          min-width: 40px;
+
+          .btn-text {
+            display: none;
+          }
+
+          .nuxt-icon {
+            margin-left: 0;
+
+            svg {
+              margin: -2px 0 0;
+            }
+          }
+        }
+
+        .dropdown-menu {
+          right: 0;
+          width: auto;
+        }
+      }
+    }
+  }
+}
+
+@include tablet-up {
+  .garnele-online--article {
+    .article-footer {
+      justify-content: space-between;
+      grid-template-columns: 2fr 1fr;
+      gap: spacing(20);
+      padding: spacing(8) 0 spacing(3);
+
+      .social-sharing {
+        display: flex;
+        flex-direction: column;
+        margin-top: 0;
+
+        &__title {
+          width: 100%;
+          text-align: left;
+        }
+      }
+
+      .more-on-topic,
+      .social-sharing {
+        &__title {
+          margin: 0 0 spacing(4);
+        }
+      }
+    }
+
+    .more-on-topic {
+      .keyword {
+        font-size: 16px;
+      }
+    }
+  }
+}
+
+@include desktop-up {
+  .garnele-online--article {
+    .article-footer {
+      padding: spacing(12) 0 spacing(4);
+    }
+  }
+}
+</style>

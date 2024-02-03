@@ -8,14 +8,27 @@
       @click="onDropdownToggleClick"
     >
       <slot name="button-text">
-        {{ toggleText }}
+        <span class="btn-text">
+          {{ buttonText }}
+        </span>
       </slot>
 
-      <go-icon name="chevron-down" pack="bi" size="20" />
+      <slot name="button-icon">
+        <go-icon
+          :name="buttonIcon.name"
+          :pack="buttonIcon.pack"
+          :size="buttonIconSize"
+        />
+      </slot>
     </b-button>
     <ul
       ref="dropdownMenu"
-      :class="['dropdown-menu', 'go-dropdown__menu', ...dropdownMenuClasses]"
+      :class="[
+        'dropdown-menu',
+        'go-dropdown__menu',
+        !dropdownShowActiveItem ? 'dropdown-menu--hide-active' : '',
+        ...dropdownMenuClasses,
+      ]"
       :aria-labelledby="id"
       :role="dropdownRole"
     >
@@ -23,9 +36,20 @@
         <b-dropdown-item
           v-for="(item, index) in dropdownItems"
           :key="index"
-          @click="onClickDropdownItem(index)"
+          :active="isActiveItem.key === item.key"
+          @click="onClickDropdownItem(index, item.key)"
         >
-          {{ item?.value }}
+          <slot :name="`dropdown-menu-item-${item.key}`">
+            <slot :name="item.key">
+              <go-icon
+                v-if="item.icon"
+                :name="item.icon.name"
+                :pack="item.icon.pack"
+                :size="dropdownIconSize"
+              />
+              {{ item?.value }}
+            </slot>
+          </slot>
         </b-dropdown-item>
       </slot>
     </ul>
@@ -61,9 +85,22 @@ const properties = defineProps({
     default: () => [],
   },
 
-  toggleText: {
+  buttonText: {
     type: String,
     default: 'Toggle dropdown',
+  },
+
+  buttonIcon: {
+    type: Object,
+    default: () => ({
+      name: 'chevron-down',
+      pack: 'bi',
+    }),
+  },
+
+  buttonIconSize: {
+    type: [String, Number],
+    default: '20',
   },
 
   dropdownMenuClasses: {
@@ -80,6 +117,16 @@ const properties = defineProps({
     type: Array,
     default: () => [],
   },
+
+  dropdownShowActiveItem: {
+    type: Boolean,
+    default: true,
+  },
+
+  dropdownIconSize: {
+    type: [String, Number],
+    default: '20',
+  },
 })
 
 const emit = defineEmits(['dropdown-item-click'])
@@ -87,6 +134,7 @@ const emit = defineEmits(['dropdown-item-click'])
 const dropdown = ref('')
 const dropdownMenu = ref('')
 const isOpen = ref(false)
+const isActiveItem = ref(properties.dropdownItems[0])
 
 const options = {
   classes: {
@@ -134,7 +182,13 @@ function closeDropdown() {
   isOpen.value = false
 }
 
-function onClickDropdownItem(index) {
+function onClickDropdownItem(index, key) {
+  if (properties.dropdownShowActiveItem && isActiveItem.value.key === key) {
+    return
+  }
+
+  isActiveItem.value = properties.dropdownItems[index]
+
   closeDropdown()
   emit('dropdown-item-click', index)
 }
@@ -142,6 +196,7 @@ function onClickDropdownItem(index) {
 
 <style lang="scss">
 .go-dropdown {
+  position: relative;
   display: inline-block;
 
   .btn.dropdown-toggle {
@@ -173,9 +228,54 @@ function onClickDropdownItem(index) {
     }
   }
 
+  .dropdown-menu {
+    width: 100%;
+    min-width: 0;
+    z-index: $z-fixed - 10;
+
+    &--hide-active {
+      .dropdown-item {
+        &:active,
+        &.active {
+          background-color: transparent;
+          color: $color-black;
+          cursor: pointer;
+
+          &:hover {
+            background-color: $color-secondary;
+            color: $color-white;
+            cursor: pointer;
+          }
+        }
+      }
+    }
+
+    &.show {
+      display: grid;
+      gap: spacing(1);
+    }
+  }
+
   .dropdown-item {
-    &:active {
+    transition: background-color 0.33s, color 0.33s;
+
+    &:hover {
+      background-color: $color-secondary;
+      color: $color-white;
+      cursor: pointer;
+    }
+
+    &:active,
+    &.active {
       background-color: $color-primary-700;
+      color: $color-white;
+      cursor: default;
+
+      &:hover {
+        background-color: $color-primary-700;
+        color: $color-white;
+        cursor: default;
+      }
     }
   }
 }

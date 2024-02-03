@@ -57,12 +57,14 @@ const socialMediaAccounts = [
     name: 'instagram',
     target: 'https://www.instagram.com/garnele_online',
     icon: 'instagram',
+    text: 'Instagram',
   },
 
   {
     name: 'facebook',
     target: 'https://www.facebook.com/people/Garnele-Online/100089286207739/',
     icon: 'facebook',
+    text: 'Facebook',
   },
 ]
 
@@ -70,13 +72,13 @@ const footerMenuItems = [
   {
     name: 'legal',
     target: '/impressum',
-    copy: 'Legal Disclosure - Impressum',
+    copy: 'Impressum',
   },
 
   {
     name: 'privacy',
     target: '/datenschutz',
-    copy: 'Privacy Policy - Datenschutzerklärung',
+    copy: 'Datenschutzerklärung',
   },
 ]
 </script>
@@ -137,6 +139,18 @@ const footerMenuItems = [
   .hover-underline {
     &::after {
       background-color: $color-gray-300;
+    }
+  }
+}
+
+@include tablet-down {
+  .footer-menu {
+    &__nav-link {
+      font-size: 14px;
+    }
+
+    &__copyright {
+      font-size: 16px;
     }
   }
 }

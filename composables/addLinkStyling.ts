@@ -5,6 +5,7 @@ export default function (element: HTMLElement, isLegalPage = false): void {
   links.forEach((link: HTMLAnchorElement): void => {
     const hasWpBtnClass = link.classList.contains('wp-element-button')
     const hasBtnClass = link.classList.contains('btn')
+    const hasTagClass = link.classList.contains('keyword')
     const parentElement = link.parentElement
 
     if (parentElement) {
@@ -18,7 +19,7 @@ export default function (element: HTMLElement, isLegalPage = false): void {
         return link.setAttribute('target', '_blank')
     }
 
-    if (hasWpBtnClass || hasBtnClass) return
+    if (hasWpBtnClass || hasBtnClass || hasTagClass) return
 
     if (!isLegalPage) {
       const linkText = link.textContent

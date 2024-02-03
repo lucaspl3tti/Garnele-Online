@@ -8,6 +8,7 @@
       <client-only>
         <a
           ref="socialMediaBtn"
+          v-b-tooltip.hover.top="account.text"
           class="social-media__item-link"
           :href="account.target"
           target="_blank"

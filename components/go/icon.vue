@@ -11,6 +11,7 @@
     <span
       v-else
       :class="`nuxt-icon nuxt-icon--custom ${pack}-icon ${pack}-icon-${name}`"
+      :style="`width: ${size}px; height: ${size}px;`"
     >
       <icon
         :name="`${pack}:${name}`"
