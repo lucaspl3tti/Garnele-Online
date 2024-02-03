@@ -11,3 +11,15 @@
 .notification-container {
   z-index: 1000;
 }
+
+.form-control {
+  height: 50px;
+  border: 3px solid $color-secondary;
+  border-radius: 40px;
+
+  &:focus,
+  &:focus-visible {
+    border-color: $color-secondary;
+    box-shadow: 0 0 0 0.25rem rgba($color: $color-white, $alpha: 0.25);
+  }
+}
