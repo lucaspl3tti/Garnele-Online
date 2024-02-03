@@ -2,9 +2,7 @@
   <main ref="mainElement" class="garnele-online garnele-online--search">
     <h1>Suche</h1>
 
-    <h2 class="subheading">
-      Suchergebnisse für: {{ searchTermFormatted }}
-    </h2>
+    <h2 class="subheading">Suchergebnisse für: {{ searchTermFormatted }}</h2>
 
     <div v-if="!isLoading && !error" class="page-content">
       <div class="search-results">
@@ -45,7 +43,6 @@ const isLoading = ref(true)
 onMounted(async () => {
   let urlParams = route.href.split('?')
 
-
   if (urlParams.length === 1) {
     error.value = true
     isLoading.value = false
@@ -65,7 +62,9 @@ onMounted(async () => {
   }
 
   searchTerm.value = searchParam.slice(6)
-  searchTermFormatted.value = decodeURIComponent(searchTerm.value).split('+').join(' ')
+  searchTermFormatted.value = decodeURIComponent(searchTerm.value)
+    .split('+')
+    .join(' ')
 
   const resultsData = await $fetch(
     `${apiBase}/wp/v2/posts?search=${searchTerm.value}`

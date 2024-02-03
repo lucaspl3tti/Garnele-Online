@@ -1,14 +1,10 @@
 <template>
   <client-only>
     <div ref="search" class="go-search" @submit.prevent="onSubmitSearch">
-      <form
-        v-if="showSearchInput"
-        ref="searchForm"
-        class="go-search__form"
-      >
+      <form v-if="showSearchInput" ref="searchForm" class="go-search__form">
         <b-form-input
-          ref="searchInput"
           id="search-input"
+          ref="searchInput"
           v-model="searchText"
           placeholder="Suchtext eingeben..."
           trim
@@ -32,7 +28,7 @@ const properties = defineProps({
   isNotHiddenInitially: {
     type: Boolean,
     default: false,
-  }
+  },
 })
 
 const search = ref('')
@@ -89,8 +85,7 @@ async function onClickSearchToggle() {
     width: 100vw;
     padding: spacing(4) spacing(6);
     background-color: $color-primary;
-    box-shadow:
-      0 2px 6px 0 rgba($color: $color-black, $alpha: 0.5),
+    box-shadow: 0 2px 6px 0 rgba($color: $color-black, $alpha: 0.5),
       inset 0 7px 9px -7px rgba($color: $color-black, $alpha: 0.65);
     opacity: 0;
     transition: opacity $animation-speed;
