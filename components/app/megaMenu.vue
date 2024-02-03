@@ -12,8 +12,14 @@
           </nuxt-link>
         </div>
 
-        <div class="header-main__toggle">
-          <mega-menu-toggle @toggled="onToggledMenu" />
+        <div class="header-main__actions">
+          <div class="header-main__search">
+            <go-search />
+          </div>
+
+          <div class="header-main__toggle">
+            <mega-menu-toggle @toggled="onToggledMenu" />
+          </div>
         </div>
       </b-container>
     </div>
@@ -95,6 +101,12 @@ function onMenuItemClicked() {
     a {
       color: inherit;
     }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: spacing(8);
   }
 
   &__toggle {
