@@ -8,7 +8,9 @@
       @click="onDropdownToggleClick"
     >
       <slot name="button-text">
-        {{ buttonText }}
+        <span class="btn-text">
+          {{ buttonText }}
+        </span>
       </slot>
 
       <slot name="button-icon">
@@ -229,6 +231,7 @@ function onClickDropdownItem(index, key) {
   .dropdown-menu {
     width: 100%;
     min-width: 0;
+    z-index: $z-fixed - 10;
 
     &--hide-active {
       .dropdown-item {

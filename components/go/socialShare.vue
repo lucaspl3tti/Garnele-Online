@@ -17,23 +17,24 @@
     </go-dropdown>
 
     <div v-else class="go-social-share__list social-share-list">
-      <div
-        v-for="(network, index) in networks"
-        :key="network.key"
-        :class="[
-          'social-share-list__item',
-          `social-share-list__item--${network.key}`,
-        ]"
-        @click="onClickSocialShareItem(index)"
-      >
-        <client-only>
+      <client-only>
+        <div
+          v-for="(network, index) in networks"
+          :key="network.key"
+          :class="[
+            'social-share-list__item',
+            `social-share-list__item--${network.key}`,
+          ]"
+          v-b-tooltip.hover.top="network.value"
+          @click="onClickSocialShareItem(index)"
+        >
           <go-icon
             :name="network.listIcon.name"
             :pack="network.listIcon.pack"
             size="28"
           />
-        </client-only>
-      </div>
+        </div>
+      </client-only>
     </div>
 
     <client-only>
@@ -157,6 +158,23 @@ function onShareWhatsappClick() {
     &__item {
       &:hover {
         cursor: pointer;
+      }
+    }
+  }
+}
+
+@include tablet-up {
+  .go-social-share {
+    .social-share-list {
+      gap: spacing(4);
+
+      &__item {
+        transform: scale(1);
+        transition: transform $animation-speed;
+
+        &:hover {
+          transform: scale(1.2);
+        }
       }
     }
   }

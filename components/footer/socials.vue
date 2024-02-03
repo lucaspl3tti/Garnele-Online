@@ -12,6 +12,7 @@
           :href="account.target"
           target="_blank"
           rel="noopener noreferrer"
+          v-b-tooltip.hover.top="account.text"
         >
           <go-icon :name="account.icon" pack="bi" size="32" />
         </a>

@@ -258,7 +258,9 @@ function calculateReadTime() {
 .garnele-online--article {
   .article-header {
     &__info {
-      display: grid;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: spacing(2);
       margin: spacing(6) 0 spacing(8);
       border-top: 1px solid $color-gray-300;
@@ -272,10 +274,6 @@ function calculateReadTime() {
 
     .meta-info {
       font-size: 16px;
-    }
-
-    .social-sharing {
-      display: none;
     }
   }
 
@@ -312,18 +310,48 @@ function calculateReadTime() {
 
     .keyword {
       margin: 0;
-      border: 1px solid $color-primary;
+      border: 1px solid $color-secondary;
       border-radius: 15px;
       padding: spacing(1) spacing(4);
-      background-color: $color-primary;
+      background-color: $color-secondary;
       color: $color-white;
       font-size: 12px;
       transition: border-color $animation-speed,
         background-color $animation-speed;
 
       &:hover {
-        border-color: $color-primary-500;
-        background-color: $color-primary-500;
+        border-color: $color-secondary-700;
+        background-color: $color-secondary-700;
+      }
+    }
+  }
+}
+
+@include tablet-down {
+  .garnele-online--article {
+    .article-header {
+      .social-sharing {
+        .dropdown-toggle {
+          width: 40px;
+          min-width: 40px;
+
+          .btn-text {
+            display: none;
+          }
+
+          .nuxt-icon {
+            margin-left: 0;
+
+            svg {
+              margin: -2px 0 0;
+            }
+          }
+        }
+
+        .dropdown-menu {
+          right: 0;
+          width: auto;
+        }
       }
     }
   }
@@ -331,18 +359,6 @@ function calculateReadTime() {
 
 @include tablet-up {
   .garnele-online--article {
-    .article-header {
-      &__info {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      .social-sharing {
-        display: block;
-      }
-    }
-
     .article-footer {
       justify-content: space-between;
       grid-template-columns: 2fr 1fr;

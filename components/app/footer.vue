@@ -57,12 +57,14 @@ const socialMediaAccounts = [
     name: 'instagram',
     target: 'https://www.instagram.com/garnele_online',
     icon: 'instagram',
+    text: 'Instagram',
   },
 
   {
     name: 'facebook',
     target: 'https://www.facebook.com/people/Garnele-Online/100089286207739/',
     icon: 'facebook',
+    text: 'Facebook',
   },
 ]
 

@@ -45,6 +45,11 @@ $color-gray-900: #222;
 $color-success: #75b798;
 $color-error: #dc3545;
 
+$tooltip-background-color: rgba(
+  $color: $color-black,
+  $alpha: 0.8
+);
+
 /* SCSS Gradient */
 $gradient-top: linear-gradient(0deg, #83781bff, #95b46aff, #709255ff, #3e5622ff, #172815ff);
 $gradient-right: linear-gradient(90deg, #83781bff, #95b46aff, #709255ff, #3e5622ff, #172815ff);

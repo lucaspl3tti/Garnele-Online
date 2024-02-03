@@ -7,6 +7,7 @@ interface Article {
   categories: Array<number>
   featured_img: string
   author_meta: { display_name: string }
+  content: { rendered: string}
 }
 
 interface FormattedArticle {
@@ -16,6 +17,7 @@ interface FormattedArticle {
   createDate: string
   featuredImage: string
   author: string
+  content: string
   meta: Article
 }
 
@@ -34,6 +36,7 @@ export default function (
       categories,
       featured_img,
       author_meta,
+      content,
     } = article
 
     if (categories.includes(22)) return
@@ -53,7 +56,7 @@ export default function (
 
     let featuredImage = featured_img
     if (!featuredImage || featuredImage.length === 0) {
-      featuredImage = 'https://garnele-online.de/garnele-online-banner.webp'
+      featuredImage = 'http://garnele-online.de/garnele-online-banner.webp'
     }
 
     const author = author_meta.display_name
@@ -65,6 +68,7 @@ export default function (
       createDate: createDate,
       featuredImage: featuredImage,
       author: author,
+      content: content.rendered,
       meta: {
         ...article,
       },

@@ -9,142 +9,30 @@ const apiBase = 'https://backend.garnele-online.de/wp-json'
 module.exports = async () => {
   const getRoutes = async () => {
     // get all wordpress posts
-    let wpPosts = await axios
-      .get(`${apiBase}/wp/v2/posts?per_page=100`)
-      .then((response) => {
-        const postUrls = []
-
-        response.data.forEach((post) => {
-          const urls = [`/${post.slug}`, `/articles/${post.slug}`]
-          urls.forEach((url) => postUrls.push(url))
-        })
-
-        return postUrls
-      })
-
-    const isOver200Posts = wpPosts.length >= 200
-    let postsLogMessage = `found ${wpPosts.length} number of article routes`
-    postsLogMessage = `${postsLogMessage} ${isOver200Posts ? '' : 'in total'}`
-    console.log(postsLogMessage)
-    console.log('')
-
-    if (wpPosts.length >= 200) {
-      console.log('searching for more articles...')
-
-      // get posts from api page 2
-      const wpPosts2 = await axios
-        .get(`${apiBase}/wp/v2/posts?per_page=100&page=2`)
-        .then((response) => {
-          const postUrls = []
-
-          response.data.forEach((post) => {
-            const urls = [`/${post.slug}`, `/articles/${post.slug}`]
-            urls.forEach((url) => postUrls.push(url))
-          })
-
-          return postUrls
-        })
-
-      wpPosts = [...wpPosts, ...wpPosts2]
-
-      const isOver400Posts = wpPosts.length >= 400
-      let postsLogMessage2 = `found ${wpPosts.length} number of article routes`
-      postsLogMessage2 = `${postsLogMessage2} ${
-        isOver400Posts ? '' : 'in total'
-      }`
-      console.log(postsLogMessage2)
-      console.log('')
-
-      if (wpPosts.length >= 400) {
-        console.log('searching for more articles...')
-
-        // get posts from api page 3
-        const wpPosts3 = await axios
-          .get(`${apiBase}/wp/v2/posts?per_page=100&page=3`)
-          .then((response) => {
-            const postUrls = []
-
-            response.data.forEach((post) => {
-              const urls = [`/${post.slug}`, `/articles/${post.slug}`]
-              urls.forEach((url) => postUrls.push(url))
-            })
-
-            return postUrls
-          })
-
-        wpPosts = [...wpPosts, ...wpPosts3]
-
-        const isOver600Posts = wpPosts.length >= 600
-        let postsLogMessage3 = `found ${wpPosts.length} number of article routes`
-        postsLogMessage3 = `${postsLogMessage3} ${
-          isOver600Posts ? '' : 'in total'
-        }`
-        console.log(postsLogMessage3)
-        console.log('')
-      }
-    }
+    const wpPosts = await getAllWpPosts(100)
 
     // get all wordpress pages
-    let wpPages = await axios
-      .get(`${apiBase}/wp/v2/pages?per_page=100`)
-      .then((response) => {
-        const pageUrls = []
+    const wpPages = await getAllWpPages(100)
 
-        response.data.forEach((page) => {
-          if (
-            page.slug === 'sample-page' ||
-            page.slug === 'magazin-download-2'
-          ) {
-            return
-          }
+    const finalWpPageRoutes = []
+    wpPages.forEach((page) => {
+      if (
+        page === '/sample-page' ||
+        page === '/magazin-download-2'
+      ) {
+        return
+      }
 
-          pageUrls.push(`/${page.slug}`)
-        })
+      finalWpPageRoutes.push(page)
+    })
 
-        return pageUrls
-      })
+    const wpRoutes = [...finalWpPageRoutes, ...wpPosts]
 
-    const isOver100Pages = wpPages.length >= 100
-    let pagesLogMessage = `found ${wpPages.length} number of page routes`
-    pagesLogMessage = `${pagesLogMessage} ${isOver100Pages ? '' : 'in total'}`
-    console.log(pagesLogMessage)
-    console.log('')
-
-    if (wpPages.length >= 100) {
-      console.log('searching for more pages...')
-
-      // get pages from api page 2
-      const wpPages2 = await axios
-        .get(`${apiBase}/wp/v2/pages?per_page=100=page=2`)
-        .then((response) => {
-          const pageUrls = []
-
-          response.data.forEach((page) => {
-            if (
-              page.slug === 'sample-page' ||
-              page.slug === 'magazin-download-2'
-            ) {
-              return
-            }
-
-            pageUrls.push(`/${page.slug}`)
-          })
-
-          return pageUrls
-        })
-
-      wpPages = [...wpPages, ...wpPages2]
-
-      console.log(`found ${wpPages.length} number of page routes in total`)
-      console.log('')
-    }
-
-    const wpRoutes = [...wpPages, ...wpPosts]
     return wpRoutes
   }
 
   const nuxtRoutes = [...(await getRoutes())]
-  console.log(`found ${nuxtRoutes.length} number of routes alltogether`)
+  console.log(`found ${nuxtRoutes.length + 2} number of routes alltogether`)
   console.log('')
 
   let fileTxtContent = ''
@@ -166,4 +54,116 @@ module.exports = async () => {
     if (error) throw error
     console.log('New Routes File Saved!')
   })
+}
+
+async function getAllWpPosts(maxCountPerPage) {
+  let wpPosts = []
+  let maxCount = maxCountPerPage
+  let currentPage = 1
+
+  wpPosts = await getWpPostsPerPage(currentPage, maxCountPerPage)
+
+  const isOver100Posts = wpPosts.length >= maxCount
+  await logCurrentCount(wpPosts.length, isOver100Posts, 'article')
+
+  while (wpPosts.length >= maxCount) {
+    maxCount += maxCountPerPage
+    ++currentPage
+
+    console.log('searching for more articles...')
+
+    // get posts from new api page
+    wpPosts = [
+      ...wpPosts,
+      ...(await getWpPostsPerPage(currentPage, maxCountPerPage))
+    ]
+
+    const isOverMaxCountPosts = wpPosts.length >= maxCount
+    await logCurrentCount(wpPosts.length, isOverMaxCountPosts, 'article')
+  }
+
+  return wpPosts
+}
+
+async function getWpPostsPerPage(page, maxCountPerPage) {
+  let route = `${apiBase}/wp/v2/posts?per_page=${maxCountPerPage}`
+
+  if (page > 1) {
+    route = `${route}&page=${page.toString()}`
+  }
+
+  const wpPosts = await axios.get(route).then((response) => {
+    const postUrls = []
+
+    response.data.forEach((post) => {
+      const url = `/articles/${post.slug}`
+      postUrls.push(url)
+    })
+
+    return postUrls
+  }).catch((error) => {
+    console.log('No more article routes found')
+    return []
+  })
+
+  return wpPosts
+}
+
+async function getAllWpPages(maxCountPerPage) {
+  let wpPages = []
+  let maxCount = maxCountPerPage
+  let currentPage = 1
+
+  wpPages = await getWpPagesPerPage(currentPage, maxCountPerPage)
+
+  const isOver100Pages = wpPages.length >= maxCount
+  await logCurrentCount(wpPages.length, isOver100Pages, 'page')
+
+  while (wpPages.length >= maxCount) {
+    maxCount += maxCountPerPage
+    ++currentPage
+
+    console.log('searching for more pages...')
+
+    // get pages from new api page
+    wpPages = [
+      ...wpPages,
+      ...(await getWpPagesPerPage(currentPage, maxCountPerPage))
+    ]
+
+    const isOverMaxCountPosts = wpPages.length >= maxCount
+    await logCurrentCount(wpPages.length, isOverMaxCountPosts, 'page')
+  }
+
+  return wpPages
+}
+
+async function getWpPagesPerPage(page, maxCountPerPage) {
+  let route = `${apiBase}/wp/v2/pages?per_page=${maxCountPerPage}`
+
+  if (page > 1) {
+    route = `${route}&page=${page.toString()}`
+  }
+
+  const wpPages = await axios.get(route).then((response) => {
+    const pageUrls = []
+
+    response.data.forEach((page) => {
+      pageUrls.push(`/${page.slug}`)
+    })
+
+    return pageUrls
+  }).catch((error) => {
+    console.log('No more page routes found')
+    return []
+  })
+
+  return wpPages
+}
+
+function logCurrentCount(pagesCount, isOverMaxCount, type) {
+  let postsLogMessage = `found ${pagesCount} number of ${type} routes`
+  postsLogMessage += ` ${!isOverMaxCount ? 'in total' : ''}`
+  console.log(postsLogMessage)
+  console.log('')
 }

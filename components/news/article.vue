@@ -16,7 +16,7 @@
 
       <b-card-text tag="div">
         <div class="news-article__info">
-          <div class="article-author">{{ article.author }}</div>
+          <div class="read-time">Lesezeit: {{ readTime }}min</div>
           <div class="create-date">{{ article.createDate }}</div>
         </div>
         <div class="article-excerpt" v-html="article.excerpt" />
@@ -45,6 +45,24 @@ const properties = defineProps({
     default: 'h3',
   },
 })
+
+const readTime = ref('')
+
+onMounted(() => {
+  calculateReadTime()
+})
+
+function calculateReadTime() {
+  const articleTextEl = document.createElement('div')
+  articleTextEl.innerHTML = properties.article.content
+
+  const articleText = articleTextEl.innerText
+  const wordsArray = articleText.split(' ')
+  const wordCount = wordsArray.length
+
+  const wordsPerMinute = 200
+  readTime.value = Math.ceil(wordCount / wordsPerMinute)
+}
 </script>
 
 <style lang="scss">
@@ -113,6 +131,10 @@ const properties = defineProps({
 
 @include desktop-up {
   .news-article {
+    &__info {
+      font-size: $font-size-small;
+    }
+
     .card-text {
       margin-bottom: 3rem;
     }

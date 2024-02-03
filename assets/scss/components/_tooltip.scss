@@ -1,0 +1,99 @@
+.with-tooltip {
+  position: relative;
+
+  &::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    min-width: 120px;
+    border-radius: 2px;
+    padding: spacing(1.5);
+    background-color: $tooltip-background-color;
+    color: $color-white;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 2s;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    border: 5px solid;
+    border-color: $tooltip-background-color transparent transparent transparent;
+    opacity: 0;
+    transition: opacity 2s;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &:hover,
+  &:focus {
+    &::before,
+    &::after {
+      opacity: 1;
+    }
+  }
+}
+
+.tooltip {
+  &--top {
+    &::before {
+      inset-block-end: 120%;
+      inset-block-start: 50%;
+      margin-inline-start: -60px;
+    }
+
+    &::after {
+      inset-block-start: -20%;
+      inset-inline-start: 40%;
+      border-color: $tooltip-background-color transparent transparent
+        transparent;
+    }
+  }
+
+  &--bottom {
+    &::before {
+      inset-block-end: 120%;
+      inset-block-start: 50%;
+      margin-inline-start: -60px;
+    }
+
+    &::after {
+      inset-block-end: -20%;
+      inset-inline-start: 40%;
+      border-color: $tooltip-background-color transparent transparent
+        transparent;
+    }
+  }
+
+  &--left {
+    &::before {
+      inset-block-end: 0%;
+      inset-inline-end: 120%;
+      min-height: 100%;
+    }
+
+    &::after {
+      inset-block-start: 25%;
+      inset-inline-start: -20%;
+      border-color: $tooltip-background-color transparent transparent
+        transparent;
+    }
+  }
+
+  &--right {
+    &::before {
+      inset-block-end: 0%;
+      inset-inline-end: 120%;
+      min-height: 100%;
+    }
+
+    &::after {
+      inset-block-start: 25%;
+      inset-inline-end: -20%;
+      border-color: $tooltip-background-color transparent transparent
+        transparent;
+    }
+  }
+}
