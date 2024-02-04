@@ -18,16 +18,6 @@
         </div>
 
         <div class="article-meta">
-          <div class="article-keywords">
-            <b-badge
-              v-for="keyword in keywords"
-              :key="keyword.slug"
-              variant="primary"
-            >
-              {{ keyword.name }}
-            </b-badge>
-          </div>
-
           <div class="article-excerpt" v-html="article.excerpt" />
         </div>
       </b-card-text>
@@ -41,6 +31,15 @@
         </b-button>
       </template>
     </b-card>
+
+    <b-badge
+      v-if="isNewlyPublished"
+      class="badge-notification"
+      variant="danger"
+      text-indicator
+    >
+      Neu
+    </b-badge>
   </div>
 </template>
 
@@ -58,28 +57,25 @@ const properties = defineProps({
   },
 })
 
-const runtimeConfig = useRuntimeConfig()
-const { apiBase } = runtimeConfig.public
-const keywords = ref([])
+const isNewlyPublished = ref(false)
 
-getPostKeywords(properties.article.meta)
+checkIfArticleIsNew()
 
-async function getPostKeywords(data) {
-  const { tags } = data
-  const firstTags = tags.slice(0, 3)
-  const foundTags = []
+function checkIfArticleIsNew() {
+  const createDate = new Date(properties.article.meta.date)
+  const currentDate = new Date()
 
-  for (const tagId of firstTags) {
-    const tag = await $fetch(`${apiBase}/wp/v2/tags/${tagId}`, {})
-    foundTags.push(tag)
-  }
+  const differenceInMilliseconds = currentDate - createDate
+  const differenceInDays = differenceInMilliseconds / (1000 * 60 * 60 * 24)
 
-  keywords.value = [...foundTags]
+  if (differenceInDays > 7) return
+  isNewlyPublished.value = true
 }
 </script>
 
 <style lang="scss">
 .news-article {
+  position: relative;
   height: 100%;
 
   &__info {
@@ -138,7 +134,11 @@ async function getPostKeywords(data) {
     display: flex;
     flex-flow: row wrap;
     gap: spacing(2);
-    padding: spacing(3) 0 spacing(3);
+  }
+
+  .article-excerpt,
+  .article-keywords {
+    padding: spacing(3) 0 0;
   }
 
   .btn {

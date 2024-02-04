@@ -88,9 +88,10 @@ async function getAllWpPosts(maxCountPerPage) {
 
 async function getWpPostsPerPage(page, maxCountPerPage) {
   let route = `${apiBase}/wp/v2/posts?per_page=${maxCountPerPage}`
+  route += '&categories_exclude=22'
 
   if (page > 1) {
-    route = `${route}&page=${page.toString()}`
+    route += `&page=${page.toString()}`
   }
 
   const wpPosts = await axios

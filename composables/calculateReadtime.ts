@@ -1,7 +1,4 @@
-export default function (
-  articleContent: string,
-  isElement: boolean = false
-): number {
+export default function (articleContent: string, isElement = false): number {
   let articleText
 
   if (!isElement) {

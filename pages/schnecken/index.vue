@@ -1,14 +1,22 @@
 <template>
   <main class="garnele-online garnele-online--news">
+    <go-breadcrumb :items="breadcrumbItems" />
+
     <page-content-overview
       heading="Schnecken"
       subheading="Hier finden Sie alle Infos und Beiträge rund um Schnecken."
       category="24"
+      show-article-count
     />
   </main>
 </template>
 
 <script setup>
+const breadcrumbItems = ref([
+  { id: 'home', text: 'Garnele-Online.de' },
+  { id: 'category', text: 'Schnecken' },
+])
+
 useHead({
   title: 'Schnecken',
   meta: [

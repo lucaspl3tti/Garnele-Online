@@ -1,14 +1,22 @@
 <template>
   <main class="garnele-online garnele-online--news">
+    <go-breadcrumb :items="breadcrumbItems" />
+
     <page-content-overview
       heading="Garnele-Online - Alle Beiträge"
       subheading="Hier finden Sie alle Beiträge des Magazins."
-      :is-all-articles-page="true"
+      show-article-count
+      is-all-articles-page
     />
   </main>
 </template>
 
 <script setup>
+const breadcrumbItems = ref([
+  { id: 'home', text: 'Garnele-Online.de' },
+  { id: 'page', text: 'Alle Beiträge' },
+])
+
 useHead({
   title: 'Alle Beiträge',
   meta: [

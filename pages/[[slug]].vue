@@ -1,5 +1,7 @@
 <template>
   <main ref="mainElement" class="garnele-online garnele-online--page">
+    <go-breadcrumb :items="breadcrumbItems" />
+
     <div v-if="!isLoading && !error" class="page-content">
       <h1>{{ title }}</h1>
 
@@ -30,6 +32,8 @@ const keywords = ref([])
 const type = ref('')
 const html = ref('')
 const lastModified = ref('')
+
+const breadcrumbItems = ref([])
 const error = ref(false)
 const isLoading = ref(false)
 const isLegalPage = ref(false)
@@ -41,6 +45,11 @@ if (slug === 'legal' || slug === 'privacy') {
 const fetchData = await $fetch(`${apiBase}/wuxt/v1/slug/${slug}`, {})
 const siteMeta = await getSeoData(fetchData)
 await handleResponseData(fetchData, true)
+
+breadcrumbItems.value = [
+  { id: 'home', text: 'Garnele-Online.de' },
+  { id: 'page', text: title.value },
+]
 
 onMounted(async () => {
   if (isLegalPage.value) {

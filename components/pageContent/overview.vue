@@ -18,14 +18,11 @@
       v-if="!isLoading"
       :articles="newsArticles"
       :error="error"
-      :show-article-count="false"
+      :show-article-count="showArticleCount"
       :is-home-page="isHomePage"
     />
 
-    <div
-      v-if="isAllArticlesPage && responseLength === maxArticles"
-      class="load-more-articles mt-5"
-    >
+    <div v-if="responseLength === maxArticles" class="load-more-articles mt-5">
       <div v-if="isLoadingMore && !isLoading" class="loading">
         <b-spinner label="Spinning"></b-spinner>
       </div>
@@ -69,9 +66,19 @@ const properties = defineProps({
     default: null,
   },
 
+  articlesPerRequest: {
+    type: [Number, String],
+    default: 50,
+  },
+
   additionalRequestOptions: {
-    type: String,
+    type: [String, Array],
     default: '',
+  },
+
+  showArticleCount: {
+    type: Boolean,
+    default: false,
   },
 
   isAllArticlesPage: {
@@ -123,11 +130,12 @@ const filterOptions = [
 ]
 const activeFilter = ref({})
 const currentPage = ref(1)
-const maxArticles = ref(30)
+const maxArticles = ref(Number(properties.articlesPerRequest))
 const responseLength = ref(0)
 
 onMounted(async () => {
-  const defaultFetchUrl = `${apiBase}/wp/v2/posts?per_page=${maxArticles.value}`
+  let defaultFetchUrl = `${apiBase}/wp/v2/posts?per_page=${maxArticles.value}`
+  defaultFetchUrl += `&categories_exclude=22`
 
   if (properties.category) {
     fetchUrl.value =
@@ -139,14 +147,18 @@ onMounted(async () => {
       properties.tag.length > 0 || properties.tag > 0
         ? `${defaultFetchUrl}&tags=${properties.tag}`
         : defaultFetchUrl
+  } else {
+    fetchUrl.value = defaultFetchUrl
   }
 
   if (properties.additionalRequestOptions.length > 0) {
-    fetchUrl.value = `${fetchUrl.value}&${properties.additionalRequestOptions}`
-  }
-
-  if (fetchUrl.value.length === 0) {
-    fetchUrl.value = defaultFetchUrl
+    if (Array.isArray(properties.additionalRequestOptions)) {
+      properties.additionalRequestOptions.forEach((option) => {
+        fetchUrl.value += `&${option}`
+      })
+    } else {
+      fetchUrl.value += `&${properties.additionalRequestOptions}`
+    }
   }
 
   const fetchData = await $fetch(fetchUrl.value)
@@ -250,8 +262,6 @@ function filterArticlesByReadTime(sortType) {
 }
 
 async function onClickLoadMoreArticles() {
-  if (!properties.isAllArticlesPage) return
-
   isLoadingMore.value = true
   ++currentPage.value
 

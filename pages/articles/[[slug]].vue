@@ -1,5 +1,7 @@
 <template>
   <main ref="mainElement" class="garnele-online garnele-online--article">
+    <go-breadcrumb :items="breadcrumbItems" />
+
     <div v-if="!isLoading && !error" class="page-content">
       <div class="article-header">
         <div class="article-header__title">
@@ -88,6 +90,10 @@ const html = ref('')
 const createDate = ref('')
 const lastModified = ref('')
 const readTime = ref('')
+const categories = ref([])
+const mainCategory = ref({})
+
+const breadcrumbItems = ref([])
 const error = ref(false)
 const isLoading = ref(false)
 
@@ -143,6 +149,7 @@ if (fetchData.type === 'page') {
 
 const siteMeta = await getSeoData(fetchData)
 await handleResponseData(fetchData, true)
+await getBreadcrumbData()
 
 onMounted(async () => {
   if (fetchData.type === 'page') {
@@ -156,6 +163,8 @@ onMounted(async () => {
   addLinkStyling(mainElement.value)
 
   readTime.value = calculateReadtime(articleElement.value.innerText, true)
+
+  await getBreadcrumbData()
 })
 
 useHead({
@@ -234,6 +243,35 @@ async function handleResponseData(data, isServerResponse = false) {
   html.value = data.content.rendered
   createDate.value = formatDate(data.date)
   lastModified.value = data.lastModified
+  categories.value = data.categories
+}
+
+async function getBreadcrumbData() {
+  await getMainArticleCategory()
+
+  const items = [
+    { id: 'home', text: 'Garnele-Online.de' },
+    { id: 'category', text: mainCategory.value.name },
+    { id: 'article', text: title.value, href: route.href },
+  ]
+
+  breadcrumbItems.value = [...items]
+}
+
+async function getMainArticleCategory() {
+  const firstCategory = categories.value[0]
+
+  const categoryData = await $fetch(
+    `${apiBase}/wp/v2/categories/${firstCategory.toString()}`
+  )
+  const { id, name, slug } = categoryData
+
+  mainCategory.value = {
+    id,
+    name,
+    slug,
+    meta: categoryData,
+  }
 }
 </script>
 

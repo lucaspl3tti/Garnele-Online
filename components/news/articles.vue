@@ -70,7 +70,8 @@ const properties = defineProps({
   },
 })
 
-function placeholder() {} // eslint-disable-line
+// eslint-disable-next-line
+function placeholder() {}
 </script>
 
 <style lang="scss">

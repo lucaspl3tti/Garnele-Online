@@ -25,7 +25,14 @@
 }
 
 .badge {
-  background-color: $color-primary-400 !important;
   font-weight: $font-weight-normal;
   font-size: 14px;
+
+  &.bg-primary {
+    background-color: $color-primary-400 !important;
+  }
+}
+
+.badge-notification {
+  left: 96% !important;
 }

@@ -1,11 +1,12 @@
 <template>
   <main ref="mainElement" class="garnele-online garnele-online--search">
-    <h1>Suche</h1>
+    <go-breadcrumb :items="breadcrumbItems" />
 
-    <h2 class="subheading">Suchergebnisse für: {{ searchTermFormatted }}</h2>
+    <div class="page-content">
+      <h1>Suche</h1>
+      <h2 class="subheading">Suchergebnisse für: {{ searchTermFormatted }}</h2>
 
-    <div v-if="!isLoading && !error" class="page-content">
-      <div class="search-results">
+      <div v-if="!isLoading && !error" class="search-results">
         <news-articles
           v-if="!isLoading"
           :articles="results"
@@ -39,6 +40,11 @@ const searchTermFormatted = ref('')
 const results = ref([])
 const error = ref(false)
 const isLoading = ref(true)
+
+const breadcrumbItems = ref([
+  { id: 'home', text: 'Garnele-Online.de' },
+  { id: 'page', text: 'Suche' },
+])
 
 onMounted(async () => {
   let urlParams = route.href.split('?')
