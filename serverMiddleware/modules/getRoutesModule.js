@@ -16,7 +16,11 @@ module.exports = async () => {
 
     const finalWpPageRoutes = []
     wpPages.forEach((page) => {
-      if (page === '/sample-page' || page === '/magazin-download-2') {
+      if (
+        page === '/sample-page' ||
+        page === '/magazin-download-2' ||
+        page === '/home'
+      ) {
         return
       }
 
@@ -29,7 +33,7 @@ module.exports = async () => {
   }
 
   const nuxtRoutes = [...(await getRoutes())]
-  console.log(`found ${nuxtRoutes.length + 2} number of routes alltogether`)
+  console.log(`found ${nuxtRoutes.length + 3} number of routes alltogether`)
   console.log('')
 
   let fileTxtContent = ''
