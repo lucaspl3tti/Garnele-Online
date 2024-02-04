@@ -134,7 +134,7 @@ img {
   }
 
   .main-container {
-    @include paddingY(150px, $isImportant: true);
+    @include paddingY(115px, 125px, true);
   }
 }
 
