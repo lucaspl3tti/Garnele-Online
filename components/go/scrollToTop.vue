@@ -4,7 +4,7 @@
       :class="['scroll-to-top', scrolled ? 'show' : '']"
       @click="onClickScrollToTop"
     >
-      <go-icon name="arrow-up" pack="bi" size="32" />
+      <go-icon name="arrow-up" pack="bi" size="32" has-no-margin />
     </div>
   </client-only>
 </template>

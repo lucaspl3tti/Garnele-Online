@@ -39,14 +39,14 @@
           </div>
 
           <div class="more-on-topic__topics">
-            <nuxt-link
+            <a
               v-for="keyword in keywords"
               :key="keyword.id"
               class="keyword"
-              :to="`/tags/${keyword.id}`"
+              :href="`/tags/${keyword.id}`"
             >
               {{ keyword.name }}
-            </nuxt-link>
+            </a>
           </div>
         </div>
 
@@ -99,31 +99,27 @@ const sharingNetworks = [
       pack: 'bi',
       name: 'link',
     },
-    listIcon: {
-      pack: 'bi',
-      name: 'link',
-    },
   },
   {
     key: 'facebook',
     value: 'Facebook',
     icon: {
-      pack: 'bi',
-      name: 'facebook',
-    },
-    listIcon: {
       pack: 'logos',
       name: 'facebook',
+    },
+  },
+  {
+    key: 'threads',
+    value: 'Threads',
+    icon: {
+      pack: 'bi',
+      name: 'threads',
     },
   },
   {
     key: 'twitter',
     value: 'Twitter',
     icon: {
-      pack: 'bi',
-      name: 'twitter',
-    },
-    listIcon: {
       pack: 'logos',
       name: 'twitter',
     },
@@ -132,10 +128,6 @@ const sharingNetworks = [
     key: 'whatsapp',
     value: 'WhatsApp',
     icon: {
-      pack: 'bi',
-      name: 'whatsapp',
-    },
-    listIcon: {
       pack: 'logos',
       name: 'whatsapp-icon',
     },
@@ -163,7 +155,7 @@ onMounted(async () => {
   replaceWpBtns(mainElement.value)
   addLinkStyling(mainElement.value)
 
-  calculateReadTime()
+  readTime.value = calculateReadtime(articleElement.value.innerText, true)
 })
 
 useHead({
@@ -242,15 +234,6 @@ async function handleResponseData(data, isServerResponse = false) {
   html.value = data.content.rendered
   createDate.value = formatDate(data.date)
   lastModified.value = data.lastModified
-}
-
-function calculateReadTime() {
-  const articleText = articleElement.value.innerText
-  const wordsArray = articleText.split(' ')
-  const wordCount = wordsArray.length
-
-  const wordsPerMinute = 200
-  readTime.value = Math.ceil(wordCount / wordsPerMinute)
 }
 </script>
 

@@ -1,7 +1,7 @@
 <template>
   <client-only>
     <div ref="search" class="go-search" @submit.prevent="onSubmitSearch">
-      <form v-if="showSearchInput" ref="searchForm" class="go-search__form">
+      <form v-if="toggled" ref="searchForm" class="go-search__form">
         <b-form-input
           id="search-input"
           ref="searchInput"
@@ -16,8 +16,14 @@
         </b-button>
       </form>
 
-      <div class="go-search__toggle" @click="onClickSearchToggle">
-        <go-icon name="search" pack="bi" size="24" />
+      <div
+        id="searchToggle"
+        ref="searchToggle"
+        v-b-tooltip.hover.bottom="'Suchen'"
+        class="go-search__toggle"
+        @click="onClickSearchToggle"
+      >
+        <go-icon name="search" pack="bi" size="24" has-no-margin />
       </div>
     </div>
   </client-only>
@@ -34,14 +40,23 @@ const properties = defineProps({
 const search = ref('')
 const searchForm = ref('')
 const searchInput = ref('')
+const searchToggle = ref('')
 
 const searchText = ref('')
-const showSearchInput = ref(false)
+const toggled = ref(false)
+
+onMounted(() => {
+  document.addEventListener('click', handleClickOutside)
+})
+
+onBeforeUnmount(() => {
+  document.removeEventListener('click', handleClickOutside)
+})
 
 function onSubmitSearch() {
   if (searchText.value.length === 0) return
 
-  showSearchInput.value = false
+  toggled.value = false
 
   const searchValue = encodeURIComponent(searchText.value)
   searchText.value = ''
@@ -50,19 +65,42 @@ function onSubmitSearch() {
 }
 
 async function onClickSearchToggle() {
-  if (showSearchInput.value) {
-    search.value.classList.remove('show-search')
-    await sleep(330)
+  if (toggled.value) {
+    await closeSearch()
   }
 
-  showSearchInput.value = !showSearchInput.value
+  toggled.value = !toggled.value
 
-  if (showSearchInput.value) {
+  if (toggled.value) {
     await sleep(330)
     search.value.classList.add('show-search')
 
-    await sleep(330)
+    await sleep(500)
     searchInput.value.focus()
+  }
+}
+
+async function closeSearch() {
+  search.value.classList.remove('show-search')
+  await sleep(330)
+}
+
+async function handleClickOutside(event) {
+  const { target } = event
+  const headerMainBar = document.querySelector('#headerMainBar')
+  const megaMenuToggle = document.querySelector('#megaMenuToggle')
+
+  if (search.value.contains(target) && searchToggle.value.contains(target)) {
+    return
+  }
+
+  if (headerMainBar.contains(target) && !megaMenuToggle.contains(target)) {
+    return
+  }
+
+  if (toggled.value) {
+    await closeSearch()
+    toggled.value = false
   }
 }
 </script>

@@ -14,7 +14,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          <go-icon :name="account.icon" pack="bi" size="32" />
+          <go-icon :name="account.icon" pack="bi" size="32" has-no-margin />
         </a>
       </client-only>
     </div>

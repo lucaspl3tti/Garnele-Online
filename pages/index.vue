@@ -30,7 +30,11 @@
         />
 
         <div class="see-all-articles pt-5">
-          <b-button to="/alle-beitraege" variant="primary" style="width: 200px">
+          <b-button
+            href="/alle-beitraege"
+            variant="primary"
+            style="width: 200px"
+          >
             Alle Artikel
             <go-icon name="arrow-right" pack="bi" size="20" />
           </b-button>

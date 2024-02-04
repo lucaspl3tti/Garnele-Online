@@ -18,6 +18,7 @@ interface FormattedArticle {
   featuredImage: string
   author: string
   content: string
+  readTime: number
   meta: Article
 }
 
@@ -61,6 +62,11 @@ export default function (
 
     const author = author_meta.display_name
 
+    let readTime = 0
+    if (!isServerFetching) {
+      readTime = calculateReadtime(content.rendered)
+    }
+
     const articleObject: FormattedArticle = {
       title: titleFormatted,
       excerpt: description,
@@ -69,6 +75,7 @@ export default function (
       featuredImage: featuredImage,
       author: author,
       content: content.rendered,
+      readTime: readTime,
       meta: {
         ...article,
       },

@@ -6,23 +6,20 @@
       :img-alt="article.title"
     >
       <b-card-title :tag="titleTag">
-        <nuxt-link
-          :to="article.link"
-          class="news-article__link hover-underline"
-        >
+        <a :href="article.link" class="news-article__link hover-underline">
           {{ article.title }}
-        </nuxt-link>
+        </a>
       </b-card-title>
 
       <b-card-text tag="div">
         <div class="news-article__info">
-          <div class="read-time">Lesezeit: {{ readTime }}min</div>
+          <div class="read-time">Lesezeit: {{ article.readTime }}min</div>
           <div class="create-date">{{ article.createDate }}</div>
         </div>
         <div class="article-excerpt" v-html="article.excerpt" />
       </b-card-text>
 
-      <b-button :to="article.link" variant="secondary" class="btn-block">
+      <b-button :href="article.link" variant="secondary" class="btn-block">
         Zum Artikel
         <client-only>
           <go-icon name="arrow-right" pack="bi" size="24" />
@@ -46,23 +43,7 @@ const properties = defineProps({
   },
 })
 
-const readTime = ref('')
-
-onMounted(() => {
-  calculateReadTime()
-})
-
-function calculateReadTime() {
-  const articleTextEl = document.createElement('div')
-  articleTextEl.innerHTML = properties.article.content
-
-  const articleText = articleTextEl.innerText
-  const wordsArray = articleText.split(' ')
-  const wordCount = wordsArray.length
-
-  const wordsPerMinute = 200
-  readTime.value = Math.ceil(wordCount / wordsPerMinute)
-}
+function placeholder() {} // eslint-disable-line
 </script>
 
 <style lang="scss">

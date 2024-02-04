@@ -46,6 +46,7 @@
                 :name="item.icon.name"
                 :pack="item.icon.pack"
                 :size="dropdownIconSize"
+                has-no-margin
               />
               {{ item?.value }}
             </slot>
@@ -258,6 +259,10 @@ function onClickDropdownItem(index, key) {
 
   .dropdown-item {
     transition: background-color 0.33s, color 0.33s;
+
+    .nuxt-icon {
+      margin-right: spacing(1) !important;
+    }
 
     &:hover {
       background-color: $color-secondary;

@@ -3,14 +3,14 @@
     <nuxt-icon
       v-if="pack === 'go'"
       :name="name"
-      :class="`nuxt-icon--go go-icon go-icon-${name}`"
+      :class="[`nuxt-icon--go`, ...getIconClasses()]"
       filled
       :style="`width: ${size}px; height: ${size}px; color: ${color};`"
     />
 
     <span
       v-else
-      :class="`nuxt-icon nuxt-icon--custom ${pack}-icon ${pack}-icon-${name}`"
+      :class="['nuxt-icon', 'nuxt-icon--custom', ...getIconClasses()]"
       :style="`width: ${size}px; height: ${size}px;`"
     >
       <icon
@@ -54,7 +54,26 @@ const properties = defineProps({
     type: String,
     default: 'currentColor',
   },
+
+  hasNoMargin: {
+    type: Boolean,
+    default: false,
+  },
+
+  hasNoDefaultAnimation: {
+    type: Boolean,
+    default: false,
+  },
 })
+
+function getIconClasses() {
+  return [
+    `${properties.pack}-icon`,
+    `${properties.pack}-icon-${properties.name}`,
+    properties.hasNoMargin ? 'nuxt-icon--no-margin' : '',
+    properties.hasNoDefaultAnimation ? 'nuxt-icon--no-default-animation' : '',
+  ]
+}
 </script>
 
 <style lang="scss">
@@ -75,6 +94,26 @@ const properties = defineProps({
       width: inherit;
       height: inherit;
     }
+  }
+
+  &--no-margin {
+    margin: 0 !important;
+
+    svg {
+      margin: 0 !important;
+    }
+  }
+
+  &--no-default-animation {
+    svg {
+      transform: translateX(0) !important;
+    }
+  }
+
+  svg {
+    top: -1px;
+    margin-left: spacing(1);
+    margin-bottom: 0;
   }
 }
 </style>

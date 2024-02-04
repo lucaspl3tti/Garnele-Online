@@ -2,11 +2,6 @@
   <div ref="pageContent" class="page-content">
     <h1>{{ heading }}</h1>
 
-    <!-- <news-search
-        :articlesToSearchThrough="allArticles"
-        @searched="onSearch"
-    /> -->
-
     <h2 v-if="subheading.length > 0" class="subheading">
       {{ subheading }}
     </h2>
@@ -100,15 +95,30 @@ const isLoading = ref(true)
 const isLoadingMore = ref(false)
 const error = ref(false)
 const newsArticles = shallowRef([])
-// const allArticles = ref([])
 const filterOptions = [
   {
     key: 'newest',
     value: 'Neueste',
   },
   {
-    key: 'title',
-    value: 'Titel',
+    key: 'oldest',
+    value: 'Älteste',
+  },
+  {
+    key: 'title-a2z',
+    value: 'Titel A-Z',
+  },
+  {
+    key: 'title-z2a',
+    value: 'Titel Z-A',
+  },
+  {
+    key: 'readTimeDescending',
+    value: 'Lesezeit absteigend',
+  },
+  {
+    key: 'readTimeAscending',
+    value: 'Lesezeit aufsteigend',
   },
 ]
 const activeFilter = ref({})
@@ -148,10 +158,22 @@ onMounted(async () => {
 watch(activeFilter, async (newValue) => {
   switch (newValue.key) {
     case 'newest':
-      filterArticlesByNewest()
+      filterArticleByDate('newest')
       break
-    case 'title':
-      filterArticlesByTitle()
+    case 'oldest':
+      filterArticleByDate('oldest')
+      break
+    case 'title-a2z':
+      filterArticlesByTitle('a2z')
+      break
+    case 'title-z2a':
+      filterArticlesByTitle('z2a')
+      break
+    case 'readTimeDescending':
+      filterArticlesByReadTime('desc')
+      break
+    case 'readTimeAscending':
+      filterArticlesByReadTime('asc')
       break
     default:
       break
@@ -177,38 +199,51 @@ function handleResponseData(data, isLoadMore = false) {
   }
 }
 
-// function onSearch(results) {
-//   newsArticles.value = [...results]
-// }
-
 function onChangeFilter(index) {
   activeFilter.value = filterOptions[index]
 }
 
-function filterArticlesByNewest() {
+function filterArticleByDate(sortType) {
   const articlesToSort = newsArticles.value
 
   articlesToSort.sort((article1, article2) => {
     const createDate1 = new Date(article1.meta.date)
     const createDate2 = new Date(article2.meta.date)
 
-    return createDate2 - createDate1
+    if (sortType === 'newest') return createDate2 - createDate1
+    if (sortType === 'oldest') return createDate1 - createDate2
   })
 
   newsArticles.value = [...articlesToSort]
 }
 
-function filterArticlesByTitle() {
+function filterArticlesByTitle(sortType) {
   const articlesToSort = newsArticles.value
 
   articlesToSort.sort((article1, article2) => {
     const nameA = article1.title.toUpperCase()
     const nameB = article2.title.toUpperCase()
 
-    if (nameA < nameB) return -1
-    if (nameA > nameB) return 1
+    if (sortType === 'a2z') {
+      if (nameA < nameB) return -1
+      if (nameA > nameB) return 1
+    } else if (sortType === 'z2a') {
+      if (nameA < nameB) return 1
+      if (nameA > nameB) return -1
+    }
 
     return 0
+  })
+
+  newsArticles.value = [...articlesToSort]
+}
+
+function filterArticlesByReadTime(sortType) {
+  const articlesToSort = newsArticles.value
+
+  articlesToSort.sort((article1, article2) => {
+    if (sortType === 'desc') return article2.readTime - article1.readTime
+    if (sortType === 'asc') return article1.readTime - article2.readTime
   })
 
   newsArticles.value = [...articlesToSort]

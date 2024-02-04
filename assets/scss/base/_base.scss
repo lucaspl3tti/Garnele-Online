@@ -6,6 +6,10 @@ body {
   color: $color-black;
 }
 
+* {
+  scroll-margin-top: 80px;
+}
+
 .main-container {
   min-height: calc(100vh - 296px);
   @include paddingY(100px, $isImportant: true);
@@ -13,8 +17,7 @@ body {
 
 p {
   a {
-    .bi,
-    .icon {
+    .nuxt-icon {
       margin-right: spacing(1);
     }
   }
@@ -23,13 +26,14 @@ p {
 a {
   color: $color-secondary;
   text-decoration: none;
+  transition: color 0.2s;
 
-  .bi,
-  .icon {
+  .nuxt-icon {
     position: relative;
-    top: -1px;
-    margin-left: spacing(1);
-    transition: transform $animation-speed;
+
+    svg {
+      transition: transform $animation-speed;
+    }
   }
 
   &:is(.link--light) {
@@ -102,8 +106,7 @@ img {
       color: $color-secondary-700;
       text-decoration: none;
 
-      .bi,
-      .icon {
+      .nuxt-icon svg {
         transform: translateX(spacing(1));
       }
 
@@ -122,6 +125,10 @@ img {
 }
 
 @include desktop-up {
+  * {
+    scroll-margin-top: 100px;
+  }
+
   .main-container {
     @include paddingY(150px, $isImportant: true);
   }

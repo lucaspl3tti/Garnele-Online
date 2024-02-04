@@ -1,5 +1,6 @@
 <template>
   <button
+    id="megaMenuToggle"
     ref="toggleButton"
     class="mega-menu-toggle"
     aria-label="Mega Menu Toggle"
@@ -45,6 +46,12 @@ function onClickToggle() {
   cursor: pointer;
   display: flex;
   padding: 0;
+  transform: scale(1);
+  transition: transform $animation-speed;
+
+  &:hover {
+    transform: scale(1.2);
+  }
 
   &__line {
     fill: none;

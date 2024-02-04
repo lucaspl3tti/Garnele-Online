@@ -1,15 +1,17 @@
 <template>
   <header id="headerMain" ref="headerMain" class="header-main">
-    <div class="header-main__bar">
+    <div id="headerMainBar" class="header-main__bar">
       <b-container>
         <div class="header-main__logo">
-          <nuxt-link
-            to="/"
-            aria-label="Back to Homepage"
-            @click="onMenuItemClicked"
-          >
-            <go-icon name="logo" pack="go" size="60" />
-          </nuxt-link>
+          <a href="/" aria-label="Back to Homepage" @click="onMenuItemClicked">
+            <go-icon
+              name="logo"
+              pack="go"
+              size="80"
+              has-no-margin
+              has-no-default-animation
+            />
+          </a>
         </div>
 
         <div class="header-main__actions">
@@ -64,7 +66,14 @@ function closeMenu() {
 }
 
 function handleClickOutside(event) {
-  if (!headerMain.value.contains(event.target) && toggled.value) {
+  const { target } = event
+  const searchToggle = document.querySelector('#searchToggle')
+
+  if (headerMain.value.contains(target) && !searchToggle.contains(target)) {
+    return
+  }
+
+  if (toggled.value) {
     closeMenu()
   }
 }
@@ -99,7 +108,11 @@ function onMenuItemClicked() {
 
   &__logo {
     a {
-      color: inherit;
+      color: $color-white;
+
+      &:hover {
+        color: $color-gray-300;
+      }
     }
   }
 

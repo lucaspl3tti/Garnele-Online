@@ -1,10 +1,10 @@
 <template>
-  <nuxt-link class="nav-menu__link" :to="target" @click="onClickNavLink">
+  <a class="nav-menu__link" :href="target" @click="onClickNavLink">
     <span class="hover-underline">
       {{ title }}
     </span>
     <go-icon name="arrow-right" pack="bi" size="20" />
-  </nuxt-link>
+  </a>
 </template>
 
 <script setup>

@@ -7,9 +7,9 @@
         </div>
 
         <div class="footer-main__logo">
-          <nuxt-link to="/">
+          <a href="/">
             <img src="/img/GO1Kopie.jpg" alt="Garnele-Online Original Logo" />
-          </nuxt-link>
+          </a>
         </div>
       </div>
 
@@ -29,19 +29,14 @@
                   `footer-menu__nav-item--${item.name}`,
                 ]"
               >
-                <nuxt-link class="footer-menu__nav-link" :to="item.target">
+                <a class="footer-menu__nav-link" :href="item.target">
                   <span class="hover-underline">
                     {{ item.copy }}
                   </span>
                   <client-only>
-                    <go-icon
-                      name="arrow-right"
-                      pack="bi"
-                      size="24"
-                      color="currentColor"
-                    />
+                    <go-icon name="arrow-right" pack="bi" size="24" />
                   </client-only>
-                </nuxt-link>
+                </a>
               </li>
             </ul>
           </nav>
@@ -58,6 +53,13 @@ const socialMediaAccounts = [
     target: 'https://www.instagram.com/garnele_online',
     icon: 'instagram',
     text: 'Instagram',
+  },
+
+  {
+    name: 'threads',
+    target: 'https://www.threads.net/@garnele_online',
+    icon: 'threads',
+    text: 'Threads',
   },
 
   {
@@ -81,6 +83,8 @@ const footerMenuItems = [
     copy: 'Datenschutzerklärung',
   },
 ]
+
+function placeholder() {} // eslint-disable-line
 </script>
 
 <style lang="scss" scoped>
@@ -144,6 +148,14 @@ const footerMenuItems = [
 }
 
 @include tablet-down {
+  .footer-main {
+    &__left {
+      .footer-main__logo {
+        order: -1;
+      }
+    }
+  }
+
   .footer-menu {
     &__nav-link {
       font-size: 14px;

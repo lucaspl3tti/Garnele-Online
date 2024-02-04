@@ -23,6 +23,7 @@ export default function (element: HTMLElement): void {
         isBtnSecondary = true
     }
 
+    let openInNewTab = false
     const downloadable = wpBtn.hasAttribute('download')
     const isLink = wpBtn.hasAttribute('href')
     let href = ''
@@ -33,6 +34,10 @@ export default function (element: HTMLElement): void {
       href = wpBtn.getAttribute('href') || ''
       btn = document.createElement('a')
       btn.href = href
+
+      if (href.includes('.pdf')) {
+        openInNewTab = true
+      }
     } else {
       btn = document.createElement('button')
     }
@@ -64,6 +69,12 @@ export default function (element: HTMLElement): void {
 
     if (downloadable) {
       btn.setAttribute('download', '')
+      openInNewTab = true
+    }
+
+    if (openInNewTab) {
+      btn.setAttribute('target', '_blank')
+      btn.setAttribute('rel', 'noopener noreferrer')
     }
 
     wpBtn.replaceWith(btn)

@@ -69,6 +69,8 @@ const properties = defineProps({
     default: false,
   },
 })
+
+function placeholder() {} // eslint-disable-line
 </script>
 
 <style lang="scss">

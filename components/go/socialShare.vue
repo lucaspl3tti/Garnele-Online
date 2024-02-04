@@ -29,9 +29,10 @@
           @click="onClickSocialShareItem(index)"
         >
           <go-icon
-            :name="network.listIcon.name"
-            :pack="network.listIcon.pack"
+            :name="network.icon.name"
+            :pack="network.icon.pack"
             size="28"
+            has-no-margin
           />
         </div>
       </client-only>
@@ -83,6 +84,9 @@ function onClickSocialShareItem(index) {
     case 'twitter':
       onShareTwitterClick()
       break
+    case 'threads':
+      onShareThreadsClick()
+      break
     case 'whatsapp':
       onShareWhatsappClick()
       break
@@ -95,8 +99,8 @@ function onCopyLinkClick() {
   let hasCopyError = false
 
   try {
-    const currentUrl = window.location.href
-    navigator.clipboard.writeText(currentUrl)
+    const url = window.location.href
+    navigator.clipboard.writeText(url)
   } catch (error) {
     hasCopyError = true
   }
@@ -107,31 +111,41 @@ function onCopyLinkClick() {
 }
 
 function onShareFacebookClick() {
-  const currentUrl = encodeURI(window.location.href)
-  const shareUrl = `http://www.facebook.com/sharer/sharer.phpu=${currentUrl}`
+  const url = encodeURI(window.location.href)
+  const shareUrl = `http://www.facebook.com/sharer/sharer.phpu=${url}`
 
   window.open(shareUrl, 'NewWindow', newWindowParams)
 }
 
-function onShareTwitterClick() {
-  const currentUrl = encodeURI(window.location.href)
+function onShareThreadsClick() {
+  const url = encodeURI(window.location.href)
   const text = encodeURIComponent(
-    'Ich habe diesen interessanten Artikel auf Garnele-Online.de gefunden:'
+    `Ich habe diesen interessanten Artikel auf Garnele-Online gefunden: ${url}`
+  )
+
+  const shareUrl = `https://threads.net/intent/post?text=${text}`
+  window.open(shareUrl, 'NewWindow', newWindowParams)
+}
+
+function onShareTwitterClick() {
+  const url = encodeURI(window.location.href)
+  const text = encodeURIComponent(
+    'Ich habe diesen interessanten Artikel auf Garnele-Online gefunden:'
   )
   const hashtags = encodeURIComponent('')
 
-  const shareUrl = `https://twitter.com/intent/tweet?url=${currentUrl}&text=${text}&hashtags=${hashtags}`
+  const shareUrl = `https://twitter.com/intent/tweet?url=${url}&text=${text}&hashtags=${hashtags}`
 
   window.open(shareUrl, 'NewWindow', newWindowParams)
 }
 
 function onShareWhatsappClick() {
-  const currentUrl = encodeURI(window.location.href)
+  const url = encodeURI(window.location.href)
   const text = encodeURIComponent(
-    'Ich habe diesen interessanten Artikel auf Garnele-Online.de gefunden:'
+    'Ich habe diesen interessanten Artikel auf Garnele-Online gefunden:'
   )
 
-  const shareUrl = `whatsapp://send?text=${text}%20${currentUrl}`
+  const shareUrl = `whatsapp://send?text=${text}%20${url}`
 
   window.location.href = shareUrl
 }
@@ -149,6 +163,11 @@ function onShareWhatsappClick() {
         }
       }
     }
+
+    .dropdown-item {
+      padding: spacing(1.5) spacing(3);
+      font-size: 14px;
+    }
   }
 
   .social-share-list {
@@ -165,6 +184,17 @@ function onShareWhatsappClick() {
 
 @include tablet-up {
   .go-social-share {
+    .go-dropdown {
+      .btn.dropdown-toggle {
+        min-width: 170px;
+        font-size: 18px;
+      }
+
+      .dropdown-item {
+        font-size: 16px;
+      }
+    }
+
     .social-share-list {
       gap: spacing(4);
 
