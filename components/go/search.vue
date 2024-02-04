@@ -120,8 +120,9 @@ async function handleClickOutside(event) {
     display: flex;
     align-items: center;
     gap: spacing(3);
-    width: 100vw;
-    padding: spacing(4) spacing(6);
+    width: 100%;
+    border-radius: 0 0 32px 32px;
+    padding: spacing(5) spacing(6);
     background-color: $color-primary;
     box-shadow: 0 2px 6px 0 rgba($color: $color-black, $alpha: 0.5),
       inset 0 7px 9px -7px rgba($color: $color-black, $alpha: 0.65);
@@ -153,7 +154,8 @@ async function handleClickOutside(event) {
           display: none;
         }
 
-        .nuxt-icon {
+        .nuxt-icon,
+        .nuxt-icon svg {
           margin-left: 0;
         }
       }
@@ -189,10 +191,21 @@ async function handleClickOutside(event) {
   }
 }
 
+@include tablet-portrait-up {
+  .go-search {
+    &__form {
+      width: 90%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+}
+
 @include desktop-up {
   .go-search {
     &__form {
       top: 90px;
+      width: 80%;
       padding: spacing(6);
     }
   }
