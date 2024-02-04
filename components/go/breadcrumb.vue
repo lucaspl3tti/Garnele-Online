@@ -23,8 +23,6 @@ const properties = defineProps({
   },
 })
 
-console.log('items', properties.items)
-
 // eslint-disable-next-line
 function placeholder() {}
 </script>
