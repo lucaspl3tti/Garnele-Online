@@ -326,7 +326,7 @@ async function handleResponseData(data, isServerResponse = false) {
             margin-left: 0;
 
             svg {
-              margin: -2px 0 0;
+              margin: -2px 0 0 -2px;
             }
           }
         }

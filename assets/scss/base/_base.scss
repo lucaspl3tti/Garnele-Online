@@ -10,6 +10,10 @@ body {
   scroll-margin-top: 80px;
 }
 
+.container {
+  @include paddingX(spacing(6));
+}
+
 .main-container {
   min-height: calc(100vh - 296px);
   @include paddingY(100px, $isImportant: true);
