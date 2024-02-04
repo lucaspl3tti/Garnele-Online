@@ -16,15 +16,30 @@
           <div class="read-time">Lesezeit: {{ article.readTime }}min</div>
           <div class="create-date">{{ article.createDate }}</div>
         </div>
-        <div class="article-excerpt" v-html="article.excerpt" />
+
+        <div class="article-meta">
+          <div class="article-keywords">
+            <b-badge
+              v-for="keyword in keywords"
+              :key="keyword.slug"
+              variant="primary"
+            >
+              {{ keyword.name }}
+            </b-badge>
+          </div>
+
+          <div class="article-excerpt" v-html="article.excerpt" />
+        </div>
       </b-card-text>
 
-      <b-button :href="article.link" variant="secondary" class="btn-block">
-        Zum Artikel
-        <client-only>
-          <go-icon name="arrow-right" pack="bi" size="24" />
-        </client-only>
-      </b-button>
+      <template #footer>
+        <b-button :href="article.link" variant="secondary" class="btn-block">
+          Zum Artikel
+          <client-only>
+            <go-icon name="arrow-right" pack="bi" size="24" />
+          </client-only>
+        </b-button>
+      </template>
     </b-card>
   </div>
 </template>
@@ -43,7 +58,24 @@ const properties = defineProps({
   },
 })
 
-function placeholder() {} // eslint-disable-line
+const runtimeConfig = useRuntimeConfig()
+const { apiBase } = runtimeConfig.public
+const keywords = ref([])
+
+getPostKeywords(properties.article.meta)
+
+async function getPostKeywords(data) {
+  const { tags } = data
+  const firstTags = tags.slice(0, 3)
+  const foundTags = []
+
+  for (const tagId of firstTags) {
+    const tag = await $fetch(`${apiBase}/wp/v2/tags/${tagId}`, {})
+    foundTags.push(tag)
+  }
+
+  keywords.value = [...foundTags]
+}
 </script>
 
 <style lang="scss">
@@ -88,13 +120,25 @@ function placeholder() {} // eslint-disable-line
     }
 
     &-text {
-      margin: 0;
-      margin-bottom: spacing(8);
+      margin: 0 0 spacing(3);
+    }
+
+    &-footer {
+      border: 0;
+      background-color: $color-white;
+      padding: spacing(2) spacing(4) spacing(4);
     }
   }
 
   .article-excerpt p {
-    margin: spacing(3) 0 0;
+    margin: 0;
+  }
+
+  .article-keywords {
+    display: flex;
+    flex-flow: row wrap;
+    gap: spacing(2);
+    padding: spacing(3) 0 spacing(3);
   }
 
   .btn {
@@ -114,10 +158,6 @@ function placeholder() {} // eslint-disable-line
   .news-article {
     &__info {
       font-size: $font-size-small;
-    }
-
-    .card-text {
-      margin-bottom: 3rem;
     }
   }
 }
