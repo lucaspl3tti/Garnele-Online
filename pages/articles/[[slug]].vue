@@ -368,7 +368,7 @@ async function getMainArticleCategory() {
             margin-left: 0;
 
             svg {
-              margin: -2px 0 0 -2px;
+              margin: -2px 0 0;
             }
           }
         }

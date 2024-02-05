@@ -12,7 +12,7 @@
       @dropdown-item-click="onClickSocialShareItem"
     >
       <template #button-icon>
-        <go-icon name="share" pack="bi" size="16" />
+        <go-icon name="outline-ios-share" pack="ic" size="20" />
       </template>
     </go-dropdown>
 
