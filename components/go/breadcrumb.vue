@@ -5,7 +5,7 @@
         v-for="(item, index) in items"
         :key="item.id"
         class="go-breadcrumb__item"
-        :href="item.href ? item.href : null"
+        :to="item.href ? item.href : null"
         :disabled="!item.href && index !== items.length - 1"
         :active="index === items.length - 1"
       >

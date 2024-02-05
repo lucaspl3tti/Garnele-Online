@@ -41,14 +41,14 @@
           </div>
 
           <div class="more-on-topic__topics">
-            <a
+            <nuxt-link
               v-for="keyword in keywords"
               :key="keyword.id"
               class="keyword"
-              :href="`/tags/${keyword.id}`"
+              :to="`/tags/${keyword.id}`"
             >
               {{ keyword.name }}
-            </a>
+            </nuxt-link>
           </div>
         </div>
 

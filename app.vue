@@ -1,9 +1,10 @@
 <template>
   <div>
-    <SeoKit />
+    <nuxt-loading-indicator />
+    <seo-kit />
 
-    <NuxtLayout>
-      <NuxtPage />
-    </NuxtLayout>
+    <nuxt-layout>
+      <nuxt-page />
+    </nuxt-layout>
   </div>
 </template>

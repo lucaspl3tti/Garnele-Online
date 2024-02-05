@@ -31,7 +31,7 @@
 
         <div class="see-all-articles pt-5">
           <b-button
-            href="/alle-beitraege"
+            to="/alle-beitraege"
             variant="primary"
             style="width: 200px"
           >

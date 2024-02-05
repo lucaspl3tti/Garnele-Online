@@ -7,9 +7,9 @@
         </div>
 
         <div class="footer-main__logo">
-          <a href="/">
+          <nuxt-link to="/">
             <img src="/img/GO1Kopie.jpg" alt="Garnele-Online Original Logo" />
-          </a>
+          </nuxt-link>
         </div>
       </div>
 
@@ -29,14 +29,14 @@
                   `footer-menu__nav-item--${item.name}`,
                 ]"
               >
-                <a class="footer-menu__nav-link" :href="item.target">
+                <nuxt-link class="footer-menu__nav-link" :to="item.target">
                   <span class="hover-underline">
                     {{ item.copy }}
                   </span>
                   <client-only>
                     <go-icon name="arrow-right" pack="bi" size="24" />
                   </client-only>
-                </a>
+                </nuxt-link>
               </li>
             </ul>
           </nav>

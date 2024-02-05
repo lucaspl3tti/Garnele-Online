@@ -6,9 +6,9 @@
       :img-alt="article.title"
     >
       <b-card-title :tag="titleTag">
-        <a :href="article.link" class="news-article__link hover-underline">
+        <nuxt-link :to="article.link" class="news-article__link hover-underline">
           {{ article.title }}
-        </a>
+        </nuxt-link>
       </b-card-title>
 
       <b-card-text tag="div">
@@ -23,7 +23,7 @@
       </b-card-text>
 
       <template #footer>
-        <b-button :href="article.link" variant="secondary" class="btn-block">
+        <b-button :to="article.link" variant="secondary" class="btn-block">
           Zum Artikel
           <client-only>
             <go-icon name="arrow-right" pack="bi" size="24" />
