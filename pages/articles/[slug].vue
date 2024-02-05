@@ -27,14 +27,37 @@
               </div>
             </div>
 
+            <div v-if="hasToc" class="article-toc">
+              <client-only>
+                <p
+                  :class="['article-toc__toggle', { 'show': isOpenToc }]"
+                  @click="onClickTocToggle"
+                >
+                  Inhaltsverzeichnis
+                  <go-icon name="chevron-down" pack="bi" size="20" />
+                </p>
+              </client-only>
+            </div>
+
             <div class="social-sharing">
               <go-social-share :networks="sharingNetworks" />
             </div>
           </div>
+
+          <div class="article-header__toc">
+            <client-only>
+              <go-table-of-contents
+                v-show="isOpenToc"
+                content-selector="#articleContent"
+                @loaded-headings="onLoadedHeadings"
+                @clicked-item="onClickTocItem"
+              />
+            </client-only>
+          </div>
         </header>
 
         <section class="article-content">
-          <div ref="articleElement" v-html="html" />
+          <div ref="articleElement" id="articleContent" v-html="html" />
         </section>
 
         <footer class="article-footer">
@@ -100,6 +123,8 @@ const mainCategory = ref({})
 const breadcrumbItems = ref([])
 const error = ref(false)
 const isLoading = ref(false)
+const hasToc = ref(true)
+const isOpenToc = ref(false)
 
 const sharingNetworks = [
   {
@@ -282,6 +307,18 @@ async function getMainArticleCategory() {
     meta: categoryData,
   }
 }
+
+function onLoadedHeadings(event) {
+  if (event.count === 0) hasToc.value = false
+}
+
+function onClickTocToggle() {
+  isOpenToc.value = !isOpenToc.value
+}
+
+function onClickTocItem() {
+  isOpenToc.value = false
+}
 </script>
 
 <style lang="scss">
@@ -291,6 +328,7 @@ async function getMainArticleCategory() {
 
     &__info {
       display: flex;
+      flex-flow: row wrap;
       justify-content: space-between;
       align-items: center;
       gap: spacing(2);
@@ -306,6 +344,30 @@ async function getMainArticleCategory() {
 
     .meta-info {
       font-size: 16px;
+    }
+
+    .article-toc {
+      font-size: 18px;
+      text-align: center;
+
+      &__toggle {
+        cursor: pointer;
+
+        &:hover {
+          color: $color-secondary;
+        }
+
+        .nuxt-icon svg {
+          transform: rotate(0);
+          transition: transform $animation-speed;
+        }
+
+        &.show {
+          .nuxt-icon svg {
+            transform: rotate(180deg);
+          }
+        }
+      }
     }
   }
 
@@ -362,6 +424,10 @@ async function getMainArticleCategory() {
 @include tablet-down {
   .garnele-online--article {
     .article-header {
+      .article-toc {
+        margin-top: spacing(3);
+      }
+
       .social-sharing {
         .dropdown-toggle {
           width: 40px;
@@ -419,6 +485,17 @@ async function getMainArticleCategory() {
     .more-on-topic {
       .keyword {
         font-size: 16px;
+      }
+    }
+  }
+}
+
+@include desktop-down {
+  .garnele-online--article {
+    .article-header {
+      .article-toc {
+        order: 3;
+        flex: 1 1 100%;
       }
     }
   }
