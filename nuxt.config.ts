@@ -47,7 +47,7 @@ const isDev = environment === 'dev' ? true : false
  * https://nuxt.com/docs/api/configuration/nuxt-config
  */
 export default defineNuxtConfig({
-  linkChecker: { failOn404: false, trailingSlashes: true },
+  linkChecker: { failOn404: false, trailingSlashes: false },
   devtools: {
     enabled: isDev,
   },

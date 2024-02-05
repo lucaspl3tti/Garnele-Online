@@ -72,9 +72,9 @@ onMounted(async () => {
     .split('+')
     .join(' ')
 
-  const resultsData = await $fetch(
-    `${apiBase}/wp/v2/posts?search=${searchTerm.value}`
-  )
+  let searchRoute = `${apiBase}/wp/v2/posts?search=${searchTerm.value}`
+  searchRoute += `&per_page=100&categories_exclude=22`
+  const resultsData = await $fetch(searchRoute)
 
   await handleResultsResponse(resultsData)
   isLoading.value = false

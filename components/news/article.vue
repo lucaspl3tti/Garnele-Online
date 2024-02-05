@@ -1,5 +1,5 @@
 <template>
-  <div class="news-article">
+  <article class="news-article">
     <b-card
       class="news-article__card"
       :img-src="article.featuredImage"
@@ -40,7 +40,7 @@
     >
       Neu
     </b-badge>
-  </div>
+  </article>
 </template>
 
 <script setup>

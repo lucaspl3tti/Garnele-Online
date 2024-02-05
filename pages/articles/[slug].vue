@@ -3,63 +3,67 @@
     <go-breadcrumb :items="breadcrumbItems" />
 
     <div v-if="!isLoading && !error" class="page-content">
-      <div class="article-header">
-        <div class="article-header__title">
-          <h1>{{ title }}</h1>
+      <article class="article">
+        <header class="article-header">
+          <div class="article-header__title">
+            <h1>{{ title }}</h1>
 
-          <p v-html="excerpt" />
-        </div>
+            <p v-html="excerpt" />
+          </div>
 
-        <div class="article-header__info">
-          <div class="article-meta">
-            <div class="article-author">
-              <p>Von {{ author }}</p>
+          <div class="article-header__info">
+            <div class="article-meta">
+              <div class="article-author">
+                <p>Von {{ author }}</p>
+              </div>
+
+              <div class="article-meta__other">
+                <p class="meta-info">
+                  <span class="create-date">{{ createDate }}</span>
+                  <client-only>
+                    | <span class="read-time">Lesezeit: {{ readTime }}min</span>
+                  </client-only>
+                </p>
+              </div>
             </div>
 
-            <div class="article-meta__other">
-              <p class="meta-info">
-                <span class="create-date">{{ createDate }}</span>
-                <client-only>
-                  | <span class="read-time">Lesezeit: {{ readTime }}min</span>
-                </client-only>
-              </p>
+            <div class="social-sharing">
+              <go-social-share :networks="sharingNetworks" />
+            </div>
+          </div>
+        </header>
+
+        <section class="article-content">
+          <div ref="articleElement" v-html="html" />
+        </section>
+
+        <footer class="article-footer">
+          <div class="more-on-topic">
+            <div class="more-on-topic__title">
+              <p class="h6">Mehr zum Thema</p>
+            </div>
+
+            <div class="more-on-topic__topics">
+              <nuxt-link
+                v-for="keyword in keywords"
+                :key="keyword.id"
+                class="keyword"
+                :to="`/tags/${keyword.id}`"
+              >
+                {{ keyword.name }}
+              </nuxt-link>
             </div>
           </div>
 
           <div class="social-sharing">
-            <go-social-share :networks="sharingNetworks" />
+            <div class="social-sharing__title">
+              <p class="h6">Teilen</p>
+            </div>
+
+            <go-social-share :networks="sharingNetworks" is-no-dropdown />
           </div>
-        </div>
-      </div>
-
-      <div ref="articleElement" v-html="html" />
-
-      <div class="article-footer">
-        <div class="more-on-topic">
-          <div class="more-on-topic__title">
-            <h6>Mehr zum Thema</h6>
-          </div>
-
-          <div class="more-on-topic__topics">
-            <nuxt-link
-              v-for="keyword in keywords"
-              :key="keyword.id"
-              class="keyword"
-              :to="`/tags/${keyword.id}`"
-            >
-              {{ keyword.name }}
-            </nuxt-link>
-          </div>
-        </div>
-
-        <div class="social-sharing">
-          <div class="social-sharing__title">
-            <h6>Teilen</h6>
-          </div>
-
-          <go-social-share :networks="sharingNetworks" is-no-dropdown />
-        </div>
-      </div>
+        </footer>
+      </article>
     </div>
 
     <div v-if="!isLoading && error" class="error">
@@ -283,12 +287,14 @@ async function getMainArticleCategory() {
 <style lang="scss">
 .garnele-online--article {
   .article-header {
+    margin: 0 0 spacing(8);
+
     &__info {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: spacing(2);
-      margin: spacing(6) 0 spacing(8);
+      margin: spacing(6) 0 0;
       border-top: 1px solid $color-gray-300;
       border-bottom: 1px solid $color-gray-300;
       padding: spacing(2) 0;
