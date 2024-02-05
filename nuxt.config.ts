@@ -52,6 +52,8 @@ export default defineNuxtConfig({
     enabled: isDev,
   },
 
+  debug: isDev,
+
   nitro: {
     prerender: {
       crawlLinks: true,
@@ -74,6 +76,7 @@ export default defineNuxtConfig({
   },
 
   app: {
+    pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       htmlAttrs: { lang: 'de' },
       charset: 'utf-8',
