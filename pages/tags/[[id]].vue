@@ -28,7 +28,7 @@ description.value = `Alle Beiträge rund um das Thema "${tagData.name}"`
 
 breadcrumbItems.value = [
   { id: 'home', text: 'Garnele-Online.de', href: '/' },
-  { id: 'tags', text: 'Themen' },
+  { id: 'tags', text: 'Schlagwörter' },
   { id: 'tag', text: title.value },
 ]
 

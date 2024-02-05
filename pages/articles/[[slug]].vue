@@ -251,10 +251,11 @@ async function getBreadcrumbData() {
 
   const items = [
     { id: 'home', text: 'Garnele-Online.de', href: '/' },
+    { id: 'categories', text: 'Themen' },
     {
       id: 'category',
       text: mainCategory.value.name,
-      href: `/category/${mainCategory.value.id}`,
+      href: `/categories/${mainCategory.value.id}`,
     },
     { id: 'article', text: title.value, href: route.href },
   ]

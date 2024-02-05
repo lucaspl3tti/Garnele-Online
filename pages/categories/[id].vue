@@ -29,7 +29,7 @@ description.value = `Alle Infos und Beiträge rund um die Kategorie "${title.val
 
 breadcrumbItems.value = [
   { id: 'home', text: 'Garnele-Online.de', href: '/' },
-  { id: 'categories', text: 'Kategorien' },
+  { id: 'categories', text: 'Themen' },
   { id: 'category', text: title.value },
 ]
 
