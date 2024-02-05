@@ -34,7 +34,7 @@ const runtimeConfig = useRuntimeConfig()
 const self = getCurrentInstance()
 const mainElement = ref('')
 
-const { apiBase } = runtimeConfig.public
+const { apiBase, siteUrl } = runtimeConfig.public
 const searchTerm = ref('')
 const searchTermFormatted = ref('')
 const results = ref([])
@@ -42,7 +42,7 @@ const error = ref(false)
 const isLoading = ref(true)
 
 const breadcrumbItems = ref([
-  { id: 'home', text: 'Garnele-Online.de' },
+  { id: 'home', text: 'Garnele-Online.de', href: '/' },
   { id: 'page', text: 'Suche' },
 ])
 

@@ -6,7 +6,8 @@
         :key="item.id"
         class="go-breadcrumb__item"
         :href="item.href ? item.href : null"
-        :active="!item.href || index === items.length - 1"
+        :disabled="!item.href && index !== items.length - 1"
+        :active="index === items.length - 1"
       >
         {{ item.text }}
       </b-breadcrumb-item>
@@ -33,7 +34,18 @@ function placeholder() {}
 
   &__item {
     &.active {
-      color: $color-secondary-700;
+      color: $color-primary-400;
+    }
+
+    .disabled {
+      color: $color-black;
+
+      &:hover,
+      &:focus,
+      &:active {
+        color: $color-black !important;
+        cursor: default;
+      }
     }
   }
 }

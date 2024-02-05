@@ -47,7 +47,7 @@ const siteMeta = await getSeoData(fetchData)
 await handleResponseData(fetchData, true)
 
 breadcrumbItems.value = [
-  { id: 'home', text: 'Garnele-Online.de' },
+  { id: 'home', text: 'Garnele-Online.de', href: '/' },
   { id: 'page', text: title.value },
 ]
 

@@ -139,3 +139,13 @@ function handleArticlesResponse(posts, isServerResponse = false) {
   newestArticles.value = [...shownArticles]
 }
 </script>
+
+<style lang="scss">
+@include desktop-up {
+  .garnele-online--home {
+    .page-content {
+      padding-top: spacing(6);
+    }
+  }
+}
+</style>

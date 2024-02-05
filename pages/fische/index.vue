@@ -13,7 +13,7 @@
 
 <script setup>
 const breadcrumbItems = ref([
-  { id: 'home', text: 'Garnele-Online.de' },
+  { id: 'home', text: 'Garnele-Online.de', href: '/' },
   { id: 'category', text: 'Fische' },
 ])
 

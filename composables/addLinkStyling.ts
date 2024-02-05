@@ -6,6 +6,7 @@ export default function (element: HTMLElement, isLegalPage = false): void {
     const hasWpBtnClass = link.classList.contains('wp-element-button')
     const hasBtnClass = link.classList.contains('btn')
     const hasTagClass = link.classList.contains('keyword')
+    let isBreadcrumbItem = false
     const parentElement = link.parentElement
 
     if (parentElement) {
@@ -13,13 +14,17 @@ export default function (element: HTMLElement, isLegalPage = false): void {
         parentElement.tagName === 'IMG' ||
         parentElement.classList.contains('wp-block-image')
       const parentIsFigure = parentElement.tagName === 'FIGURE'
+      const parentIsBreadcrumbItem =
+        parentElement.classList.contains('breadcrumb-item')
       const href = link.href
+
+      if (parentIsBreadcrumbItem) isBreadcrumbItem = true
 
       if (parentIsImage || parentIsFigure)
         return link.setAttribute('target', '_blank')
     }
 
-    if (hasWpBtnClass || hasBtnClass || hasTagClass) return
+    if (hasWpBtnClass || hasBtnClass || hasTagClass || isBreadcrumbItem) return
 
     if (!isLegalPage) {
       const linkText = link.textContent

@@ -250,8 +250,12 @@ async function getBreadcrumbData() {
   await getMainArticleCategory()
 
   const items = [
-    { id: 'home', text: 'Garnele-Online.de' },
-    { id: 'category', text: mainCategory.value.name },
+    { id: 'home', text: 'Garnele-Online.de', href: '/' },
+    {
+      id: 'category',
+      text: mainCategory.value.name,
+      href: `/category/${mainCategory.value.id}`,
+    },
     { id: 'article', text: title.value, href: route.href },
   ]
 

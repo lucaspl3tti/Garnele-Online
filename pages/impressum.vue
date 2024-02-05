@@ -25,7 +25,7 @@ const runtimeConfig = useRuntimeConfig()
 const self = getCurrentInstance()
 const mainElement = ref('')
 
-const { apiBase } = runtimeConfig.public
+const { apiBase, siteUrl } = runtimeConfig.public
 const title = ref('')
 const excerpt = ref('')
 const html = ref('')
@@ -38,7 +38,7 @@ const fetchData = await $fetch(`${apiBase}/wuxt/v1/slug/legal`, {})
 await handleResponseData(fetchData, true)
 
 const breadcrumbItems = ref([
-  { id: 'home', text: 'Garnele-Online.de' },
+  { id: 'home', text: 'Garnele-Online.de', href: '/' },
   { id: 'page', text: 'Impressum' },
 ])
 
