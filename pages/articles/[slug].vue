@@ -345,7 +345,6 @@ function getRouterOptions(to, paddingTop) {
   }
 
   return {
-    top: 0,
     behavior: 'smooth'
   }
 }
