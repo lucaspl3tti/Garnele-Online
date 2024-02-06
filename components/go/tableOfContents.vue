@@ -1,5 +1,5 @@
 <template>
-  <div v-if="headings.length" class="go-table-of-contents">
+  <div ref="tocElement" class="go-table-of-contents">
     <go-toc-list :headings="headings" @clicked-item="onClickTocItem" />
   </div>
 </template>
@@ -17,6 +17,7 @@ const properties = defineProps({
 
 const emit = defineEmits(['loaded-headings', 'clicked-item'])
 
+const tocElement = ref('')
 const headings = ref([])
 
 onMounted(() => {
@@ -39,7 +40,7 @@ onMounted(() => {
   headings.value = [...finalHeadings]
   headings.value = [...getGroupedHeadings()]
 
-  emit('loaded-headings', { count: headings.value.length })
+  emit('loaded-headings', { count: headings.value.length, el: tocElement.value })
 })
 
 function getGroupedHeadings() {
@@ -61,8 +62,8 @@ function getGroupedHeadings() {
   return headingItems
 }
 
-function onClickTocItem() {
-  emit('clicked-item')
+function onClickTocItem(id) {
+  emit('clicked-item', id)
 }
 </script>
 

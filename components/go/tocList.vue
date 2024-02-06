@@ -13,19 +13,18 @@
         { 'go-toc-list__item--sublist': hasSubheadings(heading) },
       ]"
     >
-      <a
-        :href="`#${heading.id}`"
+      <nuxt-link
         class="hover-underline"
-        @click="onClickTocItem"
+        @click="onClickTocItem(heading.id)"
       >
         {{ getListItemIndex(index + 1) }} {{ heading.text }}
-      </a>
+      </nuxt-link>
 
       <go-toc-list
         v-if="heading.subheadings.length"
         :headings="heading.subheadings"
         is-subheading-list
-        :subitem-parent-index="index + 1"
+        :subitem-parent-index="subitemParentIndex === 0 ? index + 1 : `${subitemParentIndex}.${index + 1}`"
         @clicked-item="onClickTocItem"
       />
     </li>
@@ -46,7 +45,7 @@ const properties = defineProps({
   },
 
   subitemParentIndex: {
-    type: Number,
+    type: [Number, String],
     default: 0,
   },
 })
@@ -64,8 +63,8 @@ function hasSubheadings(heading) {
   return true
 }
 
-function onClickTocItem() {
-  emit('clicked-item')
+function onClickTocItem(id) {
+  emit('clicked-item', id)
 }
 </script>
 

@@ -103,6 +103,7 @@
 
 <script setup>
 const route = useRoute()
+const router = useRouter()
 const slug = route.params.slug
 const runtimeConfig = useRuntimeConfig()
 const self = getCurrentInstance()
@@ -127,6 +128,7 @@ const error = ref(false)
 const isLoading = ref(false)
 const hasToc = ref(true)
 const isOpenToc = ref(false)
+const tocElement = ref(null)
 
 const sharingNetworks = [
   {
@@ -311,15 +313,31 @@ async function getMainArticleCategory() {
 }
 
 function onLoadedHeadings(event) {
-  if (event.count <= 2) hasToc.value = false
+  if (event.count <= 2) return hasToc.value = false
+  tocElement.value = event.el
 }
 
 function onClickTocToggle() {
   isOpenToc.value = !isOpenToc.value
 }
 
-function onClickTocItem() {
+function onClickTocItem(id) {
+  const isMobile = window.innerWidth < 768
+  let paddingTop = tocElement.value.offsetHeight
+  paddingTop += isMobile ? 120 : 150
+
+  router.options.scrollBehavior = (to) => {
+    if (to.hash) {
+      return {
+        el: to.hash,
+        top: paddingTop,
+        behavior: 'smooth'
+      }
+    }
+  }
+
   isOpenToc.value = false
+  router.push({ hash: `#${id}` })
 }
 </script>
 
