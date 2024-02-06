@@ -46,7 +46,7 @@ export default function (element: HTMLElement, isLegalPage = false): void {
         </span>
       `
 
-      if (link.nextSibling) {
+      if (link.nextSibling && link.nextSibling.tagName !== 'BR') {
         arrowRightIcon = ''
       }
 
