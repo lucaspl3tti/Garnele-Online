@@ -7,7 +7,7 @@
       :class="[
         'dropdown-toggle',
         'go-dropdown__toggle',
-        { 'show': isOpen },
+        { show: isOpen },
         ...buttonClasses,
       ]"
       @click="onDropdownToggleClick"

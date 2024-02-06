@@ -31,7 +31,7 @@ const properties = defineProps({
         'warning',
         'info',
         'light',
-        'dark'
+        'dark',
       ].includes(value)
     },
   },

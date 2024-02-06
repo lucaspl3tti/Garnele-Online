@@ -6,7 +6,10 @@
       :img-alt="article.title"
     >
       <b-card-title :tag="titleTag">
-        <nuxt-link :to="article.link" class="news-article__link hover-underline">
+        <nuxt-link
+          :to="article.link"
+          class="news-article__link hover-underline"
+        >
           {{ article.title }}
         </nuxt-link>
       </b-card-title>
@@ -72,7 +75,7 @@ function checkIfArticleIsNew() {
   const differenceInMilliseconds = currentDate - createDate
   const differenceInDays = differenceInMilliseconds / (1000 * 60 * 60 * 24)
 
-  if (differenceInDays > 7) return isNewlyPublished.value = false
+  if (differenceInDays > 7) return (isNewlyPublished.value = false)
   isNewlyPublished.value = true
 }
 </script>

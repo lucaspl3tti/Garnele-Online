@@ -17,7 +17,8 @@ export default function (element: HTMLElement, isLegalPage = false): void {
       const parentIsFigure = parentElement.tagName === 'FIGURE'
       const parentIsBreadcrumbItem =
         parentElement.classList.contains('breadcrumb-item')
-      const parentIsTocItem = parentElement.classList.contains('go-toc-list__item')
+      const parentIsTocItem =
+        parentElement.classList.contains('go-toc-list__item')
       const href = link.href
 
       if (parentIsBreadcrumbItem) isBreadcrumbItem = true
@@ -33,7 +34,9 @@ export default function (element: HTMLElement, isLegalPage = false): void {
       hasTagClass ||
       isBreadcrumbItem ||
       isTocItem
-    ) return
+    ) {
+      return
+    }
 
     if (!isLegalPage) {
       const linkText = link.textContent

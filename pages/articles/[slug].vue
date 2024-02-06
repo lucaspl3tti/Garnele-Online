@@ -30,7 +30,7 @@
             <div v-if="hasToc" class="article-toc">
               <client-only>
                 <p
-                  :class="['article-toc__toggle', { 'show': isOpenToc }]"
+                  :class="['article-toc__toggle', { show: isOpenToc }]"
                   @click="onClickTocToggle"
                 >
                   Inhaltsverzeichnis
@@ -59,7 +59,7 @@
         </header>
 
         <section class="article-content">
-          <div ref="articleElement" id="articleContent" v-html="html" />
+          <div id="articleContent" ref="articleElement" v-html="html" />
         </section>
 
         <footer class="article-footer">

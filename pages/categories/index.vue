@@ -28,7 +28,11 @@
               </b-card-text>
 
               <template #footer>
-                <b-button :to="category.link" variant="secondary" class="btn-block">
+                <b-button
+                  :to="category.link"
+                  variant="secondary"
+                  class="btn-block"
+                >
                   Zum Thema
                   <go-icon name="arrow-right" pack="bi" size="24" />
                 </b-button>

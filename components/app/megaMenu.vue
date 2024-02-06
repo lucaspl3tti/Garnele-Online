@@ -3,7 +3,11 @@
     <div id="headerMainBar" class="header-main__bar">
       <b-container>
         <div class="header-main__logo">
-          <nuxt-link to="/" aria-label="Back to Homepage" @click="onMenuItemClicked">
+          <nuxt-link
+            to="/"
+            aria-label="Back to Homepage"
+            @click="onMenuItemClicked"
+          >
             <go-icon
               name="logo"
               pack="go"

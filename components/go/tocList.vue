@@ -10,13 +10,13 @@
       :key="index"
       :class="[
         'go-toc-list__item',
-        { 'go-toc-list__item--sublist': hasSubheadings(heading) }
+        { 'go-toc-list__item--sublist': hasSubheadings(heading) },
       ]"
     >
       <a
         :href="`#${heading.id}`"
-        @click="onClickTocItem"
         class="hover-underline"
+        @click="onClickTocItem"
       >
         {{ getListItemIndex(index + 1) }} {{ heading.text }}
       </a>

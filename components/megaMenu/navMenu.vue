@@ -19,7 +19,9 @@
             <mega-menu-child-toggle
               v-else
               :title="menuItem?.title"
-              @child-toggled="(event) => onClickChildToggle(event, menuItem.id, 1)"
+              @child-toggled="
+                (event) => onClickChildToggle(event, menuItem.id, 1)
+              "
             />
 
             <ul
@@ -214,7 +216,9 @@ function closeChildChildLists(childList) {
   const childChildToggleLinks = childList.querySelectorAll(
     '.nav-menu__link--toggle'
   )
-  const childChildLists = childList.querySelectorAll('[id^="menuChildList"], [id^="menuChildChildList"]')
+  const childChildLists = childList.querySelectorAll(
+    '[id^="menuChildList"], [id^="menuChildChildList"]'
+  )
 
   if (childChildToggleLinks.length > 0) {
     closeChildToggleLinks(childChildToggleLinks)

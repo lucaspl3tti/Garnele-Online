@@ -5,8 +5,8 @@
 </template>
 
 <script setup>
-import { slugifyWithCounter } from '@sindresorhus/slugify';
-const slugify = slugifyWithCounter();
+import { slugifyWithCounter } from '@sindresorhus/slugify'
+const slugify = slugifyWithCounter()
 
 const properties = defineProps({
   contentSelector: {
@@ -52,7 +52,7 @@ function getGroupedHeadings() {
       return heading.level < currentHeading.level && headingIndex < index
     })
 
-    if (!parentHeading) continue;
+    if (!parentHeading) continue
 
     parentHeading.subheadings.unshift(currentHeading)
     headingItems.splice(index, 1)

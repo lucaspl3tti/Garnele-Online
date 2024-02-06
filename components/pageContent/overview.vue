@@ -235,7 +235,8 @@ function handleResponseData(data, isLoadMore = false) {
       }
     } else {
       if (data.length < maxArticles.value) {
-        loadMoreNotification.value += ' Es wurden nun alle Beiträge erfolgreich gefunden!'
+        loadMoreNotification.value +=
+          ' Es wurden nun alle Beiträge erfolgreich gefunden!'
       }
     }
 
