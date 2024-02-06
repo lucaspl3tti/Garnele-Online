@@ -321,23 +321,33 @@ function onClickTocToggle() {
   isOpenToc.value = !isOpenToc.value
 }
 
-function onClickTocItem(id) {
+async function onClickTocItem(id) {
   const isMobile = window.innerWidth < 768
+  const marginTop = isMobile ? 120 : 150
   let paddingTop = tocElement.value.offsetHeight
-  paddingTop += isMobile ? 120 : 150
+  paddingTop += marginTop
 
-  router.options.scrollBehavior = (to) => {
-    if (to.hash) {
-      return {
-        el: to.hash,
-        top: paddingTop,
-        behavior: 'smooth'
-      }
+  router.options.scrollBehavior = (to) => getRouterOptions(to, paddingTop)
+
+  isOpenToc.value = false
+  await router.push({ hash: `#${id}` })
+
+  router.options.scrollBehavior = (to) => getRouterOptions(to, marginTop)
+}
+
+function getRouterOptions(to, paddingTop) {
+  if (to.hash) {
+    return {
+      el: to.hash,
+      top: paddingTop,
+      behavior: 'smooth'
     }
   }
 
-  isOpenToc.value = false
-  router.push({ hash: `#${id}` })
+  return {
+    top: 0,
+    behavior: 'smooth'
+  }
 }
 </script>
 
