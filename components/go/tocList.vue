@@ -13,7 +13,11 @@
         { 'go-toc-list__item--sublist': hasSubheadings(heading) }
       ]"
     >
-      <a :href="`#${heading.id}`" @click="onClickTocItem" class="hover-underline">
+      <a
+        :href="`#${heading.id}`"
+        @click="onClickTocItem"
+        class="hover-underline"
+      >
         {{ getListItemIndex(index + 1) }} {{ heading.text }}
       </a>
 

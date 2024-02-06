@@ -7,6 +7,7 @@ export default function (element: HTMLElement, isLegalPage = false): void {
     const hasBtnClass = link.classList.contains('btn')
     const hasTagClass = link.classList.contains('keyword')
     let isBreadcrumbItem = false
+    let isTocItem = false
     const parentElement = link.parentElement
 
     if (parentElement) {
@@ -16,15 +17,23 @@ export default function (element: HTMLElement, isLegalPage = false): void {
       const parentIsFigure = parentElement.tagName === 'FIGURE'
       const parentIsBreadcrumbItem =
         parentElement.classList.contains('breadcrumb-item')
+      const parentIsTocItem = parentElement.classList.contains('go-toc-list__item')
       const href = link.href
 
       if (parentIsBreadcrumbItem) isBreadcrumbItem = true
+      if (parentIsTocItem) isTocItem = true
 
       if (parentIsImage || parentIsFigure)
         return link.setAttribute('target', '_blank')
     }
 
-    if (hasWpBtnClass || hasBtnClass || hasTagClass || isBreadcrumbItem) return
+    if (
+      hasWpBtnClass ||
+      hasBtnClass ||
+      hasTagClass ||
+      isBreadcrumbItem ||
+      isTocItem
+    ) return
 
     if (!isLegalPage) {
       const linkText = link.textContent

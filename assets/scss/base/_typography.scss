@@ -7,6 +7,10 @@ h6 {
   color: $color-black;
   word-break: break-word;
   hyphens: auto;
+
+  &[id] {
+    scroll-margin-top: 330px;
+  }
 }
 
 h1,
@@ -54,6 +58,17 @@ h6 {
 }
 
 @include tablet-up {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    &[id] {
+      scroll-margin-top: 360px;
+    }
+  }
+
   h1 {
     font-size: $font-size-h1;
   }
