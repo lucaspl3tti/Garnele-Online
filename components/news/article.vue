@@ -61,6 +61,10 @@ const isNewlyPublished = ref(false)
 
 checkIfArticleIsNew()
 
+onUpdated(() => {
+  checkIfArticleIsNew()
+})
+
 function checkIfArticleIsNew() {
   const createDate = new Date(properties.article.meta.date)
   const currentDate = new Date()
@@ -68,7 +72,7 @@ function checkIfArticleIsNew() {
   const differenceInMilliseconds = currentDate - createDate
   const differenceInDays = differenceInMilliseconds / (1000 * 60 * 60 * 24)
 
-  if (differenceInDays > 7) return
+  if (differenceInDays > 7) return isNewlyPublished.value = false
   isNewlyPublished.value = true
 }
 </script>

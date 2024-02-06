@@ -103,7 +103,7 @@ function placeholder() {}
 
 .news {
   display: grid;
-  gap: spacing(4);
+  gap: spacing(8);
 }
 
 @include tablet-up {
