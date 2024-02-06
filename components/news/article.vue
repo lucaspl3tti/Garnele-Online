@@ -32,14 +32,14 @@
       </template>
     </b-card>
 
-    <b-badge
+    <go-badge
       v-if="isNewlyPublished"
-      class="badge-notification"
       variant="danger"
+      is-notification
       text-indicator
     >
       Neu
-    </b-badge>
+    </go-badge>
   </article>
 </template>
 

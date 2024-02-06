@@ -20,6 +20,7 @@
       :error="error"
       :show-article-count="showArticleCount"
       :is-home-page="isHomePage"
+      :is-all-articles-page="isAllArticlesPage"
     />
 
     <div v-if="responseLength === maxArticles" class="load-more-articles mt-5">
@@ -40,6 +41,21 @@
     <div v-if="isLoading" class="loading">
       <b-spinner label="Spinning"></b-spinner>
     </div>
+
+    <client-only>
+      <teleport to="body">
+        <div class="notification-container position-fixed p-3 bottom-0 start-0">
+          <b-toast
+            v-model="successfullLoadMore"
+            variant="success"
+            title="Weitere Beiträge geladen"
+            :interval="500"
+          >
+            {{ loadMoreNotification }}
+          </b-toast>
+        </div>
+      </teleport>
+    </client-only>
   </div>
 </template>
 
@@ -96,10 +112,12 @@ const runtimeConfig = useRuntimeConfig()
 // const self = getCurrentInstance();
 const pageContent = ref('')
 
-const { apiBase } = runtimeConfig.public
+const { apiBase, maxArticlesCount } = runtimeConfig.public
 const fetchUrl = ref('')
 const isLoading = ref(true)
 const isLoadingMore = ref(false)
+const successfullLoadMore = ref(false)
+const loadMoreNotification = ref('')
 const error = ref(false)
 const newsArticles = shallowRef([])
 const filterOptions = [
@@ -207,7 +225,22 @@ function handleResponseData(data, isLoadMore = false) {
     isLoading.value = false
   } else {
     newsArticles.value = [...newsArticles.value, ...news]
+
+    loadMoreNotification.value = `Es wurden erfolgreich weitere ${news.length} Beiträge geladen.`
+    if (properties.isAllArticlesPage) {
+      if (newsArticles.value.length !== maxArticlesCount) {
+        loadMoreNotification.value += ` Bisher wurden ${newsArticles.value.length} von ${maxArticlesCount} Beiträgen gefunden.`
+      } else {
+        loadMoreNotification.value += ` Es wurden nun alle ${maxArticlesCount} Beiträge erfolgreich geladen!`
+      }
+    } else {
+      if (data.length < maxArticles.value) {
+        loadMoreNotification.value += ' Es wurden nun alle Beiträge erfolgreich gefunden!'
+      }
+    }
+
     isLoadingMore.value = false
+    successfullLoadMore.value = true
   }
 }
 

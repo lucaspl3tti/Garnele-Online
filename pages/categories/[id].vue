@@ -1,5 +1,5 @@
 <template>
-  <main class="garnele-online garnele-online--news">
+  <main class="garnele-online garnele-online--category">
     <go-breadcrumb :items="breadcrumbItems" />
 
     <page-content-overview
@@ -29,7 +29,7 @@ description.value = `Alle Infos und Beiträge rund um die Kategorie "${title.val
 
 breadcrumbItems.value = [
   { id: 'home', text: 'Garnele-Online.de', href: '/' },
-  { id: 'categories', text: 'Themen' },
+  { id: 'categories', text: 'Themen', href: '/categories' },
   { id: 'category', text: title.value },
 ]
 

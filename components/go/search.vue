@@ -1,20 +1,22 @@
 <template>
   <client-only>
     <div ref="search" class="go-search" @submit.prevent="onSubmitSearch">
-      <form v-if="toggled" ref="searchForm" class="go-search__form">
-        <b-form-input
-          id="search-input"
-          ref="searchInput"
-          v-model="searchText"
-          placeholder="Suchtext eingeben..."
-          trim
-        />
+      <transition>
+        <form v-if="toggled" ref="searchForm" class="go-search__form">
+          <b-form-input
+            id="search-input"
+            ref="searchInput"
+            v-model="searchText"
+            placeholder="Suchtext eingeben..."
+            trim
+          />
 
-        <b-button type="submit" variant="secondary">
-          <span class="btn-text">Suchen</span>
-          <go-icon name="search" pack="bi" size="20" />
-        </b-button>
-      </form>
+          <b-button type="submit" variant="secondary">
+            <span class="btn-text">Suchen</span>
+            <go-icon name="search" pack="bi" size="20" />
+          </b-button>
+        </form>
+      </transition>
 
       <div
         id="searchToggle"
@@ -65,24 +67,12 @@ function onSubmitSearch() {
 }
 
 async function onClickSearchToggle() {
-  if (toggled.value) {
-    await closeSearch()
-  }
-
   toggled.value = !toggled.value
 
   if (toggled.value) {
-    await sleep(330)
-    search.value.classList.add('show-search')
-
     await sleep(500)
     searchInput.value.focus()
   }
-}
-
-async function closeSearch() {
-  search.value.classList.remove('show-search')
-  await sleep(330)
 }
 
 async function handleClickOutside(event) {
@@ -99,7 +89,6 @@ async function handleClickOutside(event) {
   }
 
   if (toggled.value) {
-    await closeSearch()
     toggled.value = false
   }
 }
@@ -107,12 +96,6 @@ async function handleClickOutside(event) {
 
 <style lang="scss">
 .go-search {
-  &.show-search {
-    .go-search__form {
-      opacity: 1;
-    }
-  }
-
   &__form {
     position: absolute;
     top: 70px;
@@ -126,7 +109,6 @@ async function handleClickOutside(event) {
     background-color: $color-primary;
     box-shadow: 0 2px 6px 0 rgba($color: $color-black, $alpha: 0.5),
       inset 0 7px 9px -7px rgba($color: $color-black, $alpha: 0.65);
-    opacity: 0;
     transition: opacity $animation-speed;
 
     .form-control {

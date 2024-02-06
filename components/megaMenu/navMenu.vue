@@ -19,7 +19,7 @@
             <mega-menu-child-toggle
               v-else
               :title="menuItem?.title"
-              @child-toggled="(event) => onClickChildToggle(event, menuItem.id)"
+              @child-toggled="(event) => onClickChildToggle(event, menuItem.id, 1)"
             />
 
             <ul
@@ -52,13 +52,13 @@
                   v-else
                   :title="childItem?.title"
                   @child-toggled="
-                    (event) => onClickChildToggle(event, childItem.id)
+                    (event) => onClickChildToggle(event, childItem.id, 2)
                   "
                 />
 
                 <ul
                   v-if="childItem?.childs.length > 0"
-                  :id="`menuChildList-${childItem.id}`"
+                  :id="`menuChildChildList-${childItem.id}`"
                   class="nav-menu__child-list nav-menu__child-list--childs hidden"
                 >
                   <li
@@ -180,7 +180,7 @@ function addItemToParent(item) {
   items[parentId].childs = [...items[parentId].childs, item]
 }
 
-function onClickChildToggle(event, listId) {
+function onClickChildToggle(event, listId, level) {
   let path = event.composedPath()
 
   // get clicked menu element from event
@@ -192,7 +192,12 @@ function onClickChildToggle(event, listId) {
   )
   clickedItem = clickedItem[0]
 
-  const childList = menu.value.querySelector(`#menuChildList-${listId}`)
+  let childList
+  if (level === 1) {
+    childList = menu.value.querySelector(`#menuChildList-${listId}`)
+  } else if (level === 2) {
+    childList = menu.value.querySelector(`#menuChildChildList-${listId}`)
+  }
 
   if (childList.classList.contains('toggled')) {
     closeChildChildLists(childList)
@@ -209,7 +214,7 @@ function closeChildChildLists(childList) {
   const childChildToggleLinks = childList.querySelectorAll(
     '.nav-menu__link--toggle'
   )
-  const childChildLists = childList.querySelectorAll('[id^="menuChildList"]')
+  const childChildLists = childList.querySelectorAll('[id^="menuChildList"], [id^="menuChildChildList"]')
 
   if (childChildToggleLinks.length > 0) {
     closeChildToggleLinks(childChildToggleLinks)
@@ -278,7 +283,7 @@ function closeChildLists(childLists) {
     margin: 0;
     padding: 0;
     color: $color-white;
-    font-size: $font-size-normal;
+    font-size: 18px;
   }
 
   &__list {
@@ -323,13 +328,14 @@ function closeChildLists(childLists) {
   }
 }
 
-// @include tablet-portrait-up {
-//   .nav-menu {
-//     &__list-wrapper {
-//       padding-top: spacing(8);
-//     }
-//   }
-// }
+@include tablet-to-portrait {
+  .nav-menu {
+    &__list,
+    &__child-list {
+      font-size: 20px;
+    }
+  }
+}
 
 @include desktop-up {
   .nav-menu {

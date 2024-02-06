@@ -46,12 +46,14 @@
 
           <div class="article-header__toc">
             <client-only>
-              <go-table-of-contents
-                v-show="isOpenToc"
-                content-selector="#articleContent"
-                @loaded-headings="onLoadedHeadings"
-                @clicked-item="onClickTocItem"
-              />
+              <transition>
+                <go-table-of-contents
+                  v-show="isOpenToc"
+                  content-selector="#articleContent"
+                  @loaded-headings="onLoadedHeadings"
+                  @clicked-item="onClickTocItem"
+                />
+              </transition>
             </client-only>
           </div>
         </header>
@@ -280,7 +282,7 @@ async function getBreadcrumbData() {
 
   const items = [
     { id: 'home', text: 'Garnele-Online.de', href: '/' },
-    { id: 'categories', text: 'Themen' },
+    { id: 'categories', text: 'Themen', href: '/categories' },
     {
       id: 'category',
       text: mainCategory.value.name,
@@ -309,7 +311,7 @@ async function getMainArticleCategory() {
 }
 
 function onLoadedHeadings(event) {
-  if (event.count === 0) hasToc.value = false
+  if (event.count <= 2) hasToc.value = false
 }
 
 function onClickTocToggle() {

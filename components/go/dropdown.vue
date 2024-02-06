@@ -4,7 +4,12 @@
       :id="id"
       :variant="variant"
       :size="size"
-      :class="['dropdown-toggle', 'go-dropdown__toggle', ...buttonClasses]"
+      :class="[
+        'dropdown-toggle',
+        'go-dropdown__toggle',
+        { 'show': isOpen },
+        ...buttonClasses,
+      ]"
       @click="onDropdownToggleClick"
     >
       <slot name="button-text">
@@ -21,39 +26,43 @@
         />
       </slot>
     </b-button>
-    <ul
-      ref="dropdownMenu"
-      :class="[
-        'dropdown-menu',
-        'go-dropdown__menu',
-        !dropdownShowActiveItem ? 'dropdown-menu--hide-active' : '',
-        ...dropdownMenuClasses,
-      ]"
-      :aria-labelledby="id"
-      :role="dropdownRole"
-    >
-      <slot name="dropdown-menu">
-        <b-dropdown-item
-          v-for="(item, index) in dropdownItems"
-          :key="index"
-          :active="isActiveItem.key === item.key"
-          @click="onClickDropdownItem(index, item.key)"
-        >
-          <slot :name="`dropdown-menu-item-${item.key}`">
-            <slot :name="item.key">
-              <go-icon
-                v-if="item.icon"
-                :name="item.icon.name"
-                :pack="item.icon.pack"
-                :size="dropdownIconSize"
-                has-no-margin
-              />
-              {{ item?.value }}
+
+    <transition>
+      <ul
+        v-show="isOpen"
+        ref="dropdownMenu"
+        :class="[
+          'dropdown-menu',
+          'go-dropdown__menu',
+          { 'dropdown-menu--hide-active': !dropdownShowActiveItem },
+          ...dropdownMenuClasses,
+        ]"
+        :aria-labelledby="id"
+        :role="dropdownRole"
+      >
+        <slot name="dropdown-menu">
+          <b-dropdown-item
+            v-for="(item, index) in dropdownItems"
+            :key="index"
+            :active="isActiveItem.key === item.key"
+            @click="onClickDropdownItem(index, item.key)"
+          >
+            <slot :name="`dropdown-menu-item-${item.key}`">
+              <slot :name="item.key">
+                <go-icon
+                  v-if="item.icon"
+                  :name="item.icon.name"
+                  :pack="item.icon.pack"
+                  :size="dropdownIconSize"
+                  has-no-margin
+                />
+                {{ item?.value }}
+              </slot>
             </slot>
-          </slot>
-        </b-dropdown-item>
-      </slot>
-    </ul>
+          </b-dropdown-item>
+        </slot>
+      </ul>
+    </transition>
   </div>
 </template>
 
@@ -152,7 +161,7 @@ onBeforeUnmount(() => {
 })
 
 function onDropdownToggleClick() {
-  openDropdown()
+  toggleDropdown()
 }
 
 function handleClickOutside(event) {
@@ -161,25 +170,11 @@ function handleClickOutside(event) {
   }
 }
 
-function openDropdown() {
-  const { classes } = options
-  const toggle = dropdown.value.querySelector('.go-dropdown__toggle')
-  const menu = dropdownMenu.value
-
-  toggle.classList.toggle(classes.show)
-  menu.classList.toggle(classes.show)
-
+function toggleDropdown() {
   isOpen.value = !isOpen.value
 }
 
 function closeDropdown() {
-  const { classes } = options
-  const toggle = dropdown.value.querySelector('.go-dropdown__toggle')
-  const menu = dropdownMenu.value
-
-  toggle.classList.remove(classes.show)
-  menu.classList.remove(classes.show)
-
   isOpen.value = false
 }
 
@@ -230,9 +225,11 @@ function onClickDropdownItem(index, key) {
   }
 
   .dropdown-menu {
+    display: block;
     width: 100%;
     min-width: 0;
     z-index: $z-fixed - 10;
+    transition: opacity $animation-speed !important;
 
     &--hide-active {
       .dropdown-item {

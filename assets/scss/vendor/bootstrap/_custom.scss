@@ -23,16 +23,3 @@
     box-shadow: 0 0 0 0.25rem rgba($color: $color-white, $alpha: 0.25);
   }
 }
-
-.badge {
-  font-weight: $font-weight-normal;
-  font-size: 14px;
-
-  &.bg-primary {
-    background-color: $color-primary-400 !important;
-  }
-}
-
-.badge-notification {
-  left: 96% !important;
-}

@@ -44,6 +44,18 @@
   }
 }
 
+@mixin tablet-to-portrait {
+  @media (min-width: 768px) and (max-width: 992px) {
+    @content;
+  }
+}
+
+@mixin tablet-to-desktop {
+  @media (min-width: 768px) and (max-width: 1200px) {
+    @content;
+  }
+}
+
 @mixin desktop-up {
   @media (min-width: 1200px) {
     @content;

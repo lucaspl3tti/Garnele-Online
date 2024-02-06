@@ -18,12 +18,18 @@ let nuxtRoutes: Array<string> = []
 // check if routes file exists
 const routesFileExists = filesystem.existsSync(routesFilepath) ? true : false
 
+let articleRouteCount = 0
+
 if (routesFileExists) {
   const foundRoutes = filesystem
     .readFileSync(routesFilepath)
     .toString()
     .split('\n')
   nuxtRoutes = foundRoutes.filter((route: string) => route != '')
+
+  articleRouteCount = [...nuxtRoutes].filter((route: string): boolean => {
+    return route.includes('/articles/')
+  }).length
 }
 
 /**
@@ -67,6 +73,7 @@ export default defineNuxtConfig({
       apiBase,
       graphqlUrl,
       siteUrl,
+      maxArticlesCount: articleRouteCount,
       siteName: 'Garnele-Online.de',
       siteDescription:
         'Das Online-Magazin für alle Bereiche der Süßwasser Aquaristik mit Fokus auf den Wirbellosen.',

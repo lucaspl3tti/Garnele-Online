@@ -4,12 +4,7 @@
       v-if="articles.length > 0 && !error && showArticleCount"
       class="articles__count"
     >
-      <p>
-        {{ articles.length }}
-        <span v-if="articles.length === 1">Beitrag</span>
-        <span v-else>Beiträge</span>
-        gefunden
-      </p>
+      <p>{{ description }}</p>
     </div>
 
     <div
@@ -68,6 +63,29 @@ const properties = defineProps({
     type: Boolean,
     default: false,
   },
+
+  isAllArticlesPage: {
+    type: Boolean,
+    default: false,
+  },
+})
+
+const runtimeConfig = useRuntimeConfig()
+const { maxArticlesCount } = runtimeConfig.public
+
+const description = computed(() => {
+  const articlesCount = properties.articles.length
+  const maxArticles = maxArticlesCount
+  const wording = properties.articles.length === 1 ? 'Beitrag' : 'Beiträge'
+  let text
+
+  if (properties.isAllArticlesPage) {
+    text = `${articlesCount} ${wording} von ${maxArticles} Beiträgen geladen`
+  } else {
+    text = `${articlesCount} ${wording} geladen`
+  }
+
+  return text
 })
 
 // eslint-disable-next-line

@@ -43,7 +43,11 @@ $color-gray-900: #222;
 
 // functional colors
 $color-success: #75b798;
+$color-success-dark: #198754;
 $color-error: #dc3545;
+$color-danger: $color-error;
+$color-warning: #ffc107;
+$color-info: #0dcaf0;
 
 $tooltip-background-color: rgba(
   $color: $color-black,
