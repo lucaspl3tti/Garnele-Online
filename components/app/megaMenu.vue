@@ -20,7 +20,7 @@
 
         <div class="header-main__actions">
           <div class="header-main__search">
-            <go-search />
+            <go-search @toggled="closeMenu" />
           </div>
 
           <div class="header-main__toggle">
@@ -48,13 +48,7 @@ const headerMain = ref('')
 
 const toggled = ref(false)
 
-onMounted(() => {
-  document.addEventListener('click', handleClickOutside)
-})
-
-onBeforeUnmount(() => {
-  document.removeEventListener('click', handleClickOutside)
-})
+onClickOutside(headerMain, () => handleClickOutside())
 
 function onToggledMenu() {
   toggled.value = !toggled.value
@@ -68,14 +62,7 @@ function closeMenu() {
   toggleElement.removeAttribute('aria-expanded')
 }
 
-function handleClickOutside(event) {
-  const { target } = event
-  const searchToggle = document.querySelector('#searchToggle')
-
-  if (headerMain.value.contains(target) && !searchToggle.contains(target)) {
-    return
-  }
-
+function handleClickOutside() {
   if (toggled.value) {
     closeMenu()
   }

@@ -40,6 +40,8 @@ const properties = defineProps({
   },
 })
 
+const emit = defineEmits(['toggled'])
+
 const search = ref('')
 const searchForm = ref('')
 const searchInput = ref('')
@@ -48,13 +50,7 @@ const searchToggle = ref('')
 const searchText = ref('')
 const toggled = ref(false)
 
-onMounted(() => {
-  document.addEventListener('click', handleClickOutside)
-})
-
-onBeforeUnmount(() => {
-  document.removeEventListener('click', handleClickOutside)
-})
+onClickOutside(search, (event) => handleClickOutside(event))
 
 function onSubmitSearch() {
   if (searchText.value.length === 0) return
@@ -69,10 +65,14 @@ function onSubmitSearch() {
 
 async function onClickSearchToggle() {
   toggled.value = !toggled.value
+  await sleep(100)
+  const { focused } = useFocus(searchInput, { initialValue: true })
 
   if (toggled.value) {
+    emit('toggled')
+
     await sleep(500)
-    searchInput.value.focus()
+    focused.value = true
   }
 }
 
@@ -80,10 +80,6 @@ async function handleClickOutside(event) {
   const { target } = event
   const headerMainBar = document.querySelector('#headerMainBar')
   const megaMenuToggle = document.querySelector('#megaMenuToggle')
-
-  if (search.value.contains(target) && searchToggle.value.contains(target)) {
-    return
-  }
 
   if (headerMainBar.contains(target) && !megaMenuToggle.contains(target)) {
     return

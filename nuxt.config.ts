@@ -171,6 +171,7 @@ export default defineNuxtConfig({
     '@nuxt/devtools',
     '@nuxtjs/eslint-module',
     '@stefanobartoletti/nuxt-social-share',
+    '@vueuse/nuxt',
   ],
 
   css: ['bootstrap/dist/css/bootstrap.css', '~/assets/scss/main.scss'],

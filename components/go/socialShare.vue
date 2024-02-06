@@ -42,8 +42,8 @@
       <teleport to="body">
         <div class="notification-container position-fixed p-3 bottom-0 start-0">
           <b-toast
-            v-model="copySuccessfull"
-            variant="success"
+            v-model="showNotification"
+            :variant="copySuccessfull ? 'success' : 'danger'"
             title="Link kopiert!"
           >
             Der Link des Artikels wurde erfolgreich kopiert!
@@ -70,6 +70,7 @@ const properties = defineProps({
 
 const newWindowParams = 'menubar=no,toolbar=no,status=no,width=570,height=570'
 const copySuccessfull = ref(false)
+const showNotification = ref(false)
 
 function onClickSocialShareItem(index) {
   const clickedItem = properties.networks[index]
@@ -95,19 +96,14 @@ function onClickSocialShareItem(index) {
   }
 }
 
-function onCopyLinkClick() {
-  let hasCopyError = false
+async function onCopyLinkClick() {
+  const url = window.location.href
+  const { copy, copied } = useClipboard()
 
-  try {
-    const url = window.location.href
-    navigator.clipboard.writeText(url)
-  } catch (error) {
-    hasCopyError = true
-  }
+  await copy(url)
 
-  if (hasCopyError) return
-
-  copySuccessfull.value = true
+  copySuccessfull.value = copied
+  showNotification.value = true
 }
 
 function onShareFacebookClick() {

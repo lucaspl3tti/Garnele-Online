@@ -44,6 +44,7 @@
   },
   "dependencies": {
     "@sindresorhus/slugify": "^2.2.1",
+    "@vueuse/nuxt": "^10.7.2",
     "aos": "^2.3.4",
     "axios": "^1.2.2",
     "bootstrap-icons": "^1.9.1",
