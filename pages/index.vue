@@ -13,7 +13,9 @@
       </div>
 
       <div class="newest-articles pt-5">
-        <h2 class="text-center">Aktuellste Artikel</h2>
+        <h2 class="text-center">
+          Aktuellste Artikel
+        </h2>
 
         <p class="subheading text-center">
           Eine Übersicht der sechs aktuellsten Beiträge des Magazins.
@@ -45,13 +47,10 @@
 </template>
 
 <script setup>
-const route = useRoute()
 const runtimeConfig = useRuntimeConfig()
-const self = getCurrentInstance()
 const homepage = ref('')
 
 const { apiBase, graphqlUrl } = runtimeConfig.public
-const lastModified = ref('')
 const title = ref('')
 const html = ref('')
 const newestArticles = ref([])

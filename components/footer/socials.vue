@@ -22,6 +22,7 @@
 </template>
 
 <script setup>
+// eslint-disable-next-line
 const properties = defineProps({
   accounts: {
     type: Array,
@@ -29,6 +30,9 @@ const properties = defineProps({
     required: true,
   },
 })
+
+// eslint-disable-next-line
+function placeholder() {}
 </script>
 
 <style lang="scss">

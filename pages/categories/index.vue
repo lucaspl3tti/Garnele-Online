@@ -5,7 +5,9 @@
     <div class="page-content">
       <h1>Themen</h1>
 
-      <h2 class="subheading">Alle Kategorien von Garnele-Online.de</h2>
+      <h2 class="subheading">
+        Alle Kategorien von Garnele-Online.de
+      </h2>
 
       <div v-if="!error" class="categories">
         <client-only>
@@ -50,9 +52,7 @@
 </template>
 
 <script setup>
-const route = useRoute()
 const runtimeConfig = useRuntimeConfig()
-const self = getCurrentInstance()
 
 const { apiBase } = runtimeConfig.public
 const categories = ref([])
@@ -65,7 +65,7 @@ const descriptionTexts = [
   'Erfahren Sie mehr zu',
 ]
 
-let categoriesRoute = `${apiBase}/wp/v2/categories?per_page=100&exclude=22`
+const categoriesRoute = `${apiBase}/wp/v2/categories?per_page=100&exclude=22`
 const categoriesData = await $fetch(categoriesRoute)
 
 await handleCategoriesResponse(categoriesData)

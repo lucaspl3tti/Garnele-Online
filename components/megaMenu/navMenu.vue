@@ -95,16 +95,15 @@
         </ul>
       </div>
 
-      <div v-else class="nav-menu__error">Menu not found</div>
+      <div v-else class="nav-menu__error">
+        Menu not found
+      </div>
     </div>
   </client-only>
 </template>
 
 <script setup>
-const route = useRoute()
-const slug = route.href
 const runtimeConfig = useRuntimeConfig()
-const self = getCurrentInstance()
 const menu = ref('')
 
 const emit = defineEmits(['menu-item-clicked'])
@@ -183,7 +182,7 @@ function addItemToParent(item) {
 }
 
 function onClickChildToggle(event, listId, level) {
-  let path = event.composedPath()
+  const path = event.composedPath()
 
   // get clicked menu element from event
   let clickedItem = path.filter(

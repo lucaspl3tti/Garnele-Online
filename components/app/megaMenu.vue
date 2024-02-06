@@ -44,7 +44,6 @@
 </template>
 
 <script setup>
-const self = getCurrentInstance()
 const headerMain = ref('')
 
 const toggled = ref(false)

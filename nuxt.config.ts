@@ -169,10 +169,15 @@ export default defineNuxtConfig({
     'nuxt-icon',
     'nuxt-icons',
     '@nuxt/devtools',
+    '@nuxtjs/eslint-module',
     '@stefanobartoletti/nuxt-social-share',
   ],
 
   css: ['bootstrap/dist/css/bootstrap.css', '~/assets/scss/main.scss'],
+
+  eslint: {
+    lintOnStart: false,
+  },
 
   extends: ['nuxt-seo-kit'],
 })

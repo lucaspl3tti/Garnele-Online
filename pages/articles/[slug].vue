@@ -65,7 +65,9 @@
         <footer class="article-footer">
           <div class="more-on-topic">
             <div class="more-on-topic__title">
-              <p class="h6">Mehr zum Thema</p>
+              <p class="h6">
+                Mehr zum Thema
+              </p>
             </div>
 
             <div class="more-on-topic__topics">
@@ -82,7 +84,9 @@
 
           <div class="social-sharing">
             <div class="social-sharing__title">
-              <p class="h6">Teilen</p>
+              <p class="h6">
+                Teilen
+              </p>
             </div>
 
             <go-social-share :networks="sharingNetworks" is-no-dropdown />
@@ -106,7 +110,6 @@ const route = useRoute()
 const router = useRouter()
 const slug = route.params.slug
 const runtimeConfig = useRuntimeConfig()
-const self = getCurrentInstance()
 const mainElement = ref('')
 const articleElement = ref('')
 

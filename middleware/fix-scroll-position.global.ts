@@ -1,4 +1,4 @@
-export default defineNuxtRouteMiddleware((to, from) => {
+export default defineNuxtRouteMiddleware(() => {
   useNuxtApp().hook('page:finish', () => {
     if (history.state.scroll) {
       setTimeout(() => window.scrollTo(history.state.scroll), 0);

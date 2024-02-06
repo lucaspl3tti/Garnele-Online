@@ -16,6 +16,7 @@
 </template>
 
 <script setup>
+// eslint-disable-next-line
 const properties = defineProps({
   items: {
     type: Array,

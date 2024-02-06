@@ -20,12 +20,10 @@
 </template>
 
 <script setup>
-const route = useRoute()
 const runtimeConfig = useRuntimeConfig()
-const self = getCurrentInstance()
 const mainElement = ref('')
 
-const { apiBase, siteUrl } = runtimeConfig.public
+const { apiBase } = runtimeConfig.public
 const title = ref('')
 const excerpt = ref('')
 const html = ref('')

@@ -4,7 +4,9 @@
 
     <div class="page-content">
       <h1>Suche</h1>
-      <h2 class="subheading">Suchergebnisse für: {{ searchTermFormatted }}</h2>
+      <h2 class="subheading">
+        Suchergebnisse für: {{ searchTermFormatted }}
+      </h2>
 
       <div v-if="!isLoading && !error" class="search-results">
         <news-articles
@@ -31,10 +33,9 @@
 <script setup>
 const route = useRoute()
 const runtimeConfig = useRuntimeConfig()
-const self = getCurrentInstance()
 const mainElement = ref('')
 
-const { apiBase, siteUrl } = runtimeConfig.public
+const { apiBase } = runtimeConfig.public
 const searchTerm = ref('')
 const searchTermFormatted = ref('')
 const results = ref([])

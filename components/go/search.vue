@@ -32,6 +32,7 @@
 </template>
 
 <script setup>
+// eslint-disable-next-line
 const properties = defineProps({
   isNotHiddenInitially: {
     type: Boolean,

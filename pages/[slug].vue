@@ -22,13 +22,11 @@
 const route = useRoute()
 const slug = route.params.slug
 const runtimeConfig = useRuntimeConfig()
-const self = getCurrentInstance()
 const mainElement = ref('')
 
 const { apiBase } = runtimeConfig.public
 const title = ref('')
 const excerpt = ref('')
-const keywords = ref([])
 const type = ref('')
 const html = ref('')
 const lastModified = ref('')

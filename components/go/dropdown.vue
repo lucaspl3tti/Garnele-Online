@@ -146,12 +146,6 @@ const dropdownMenu = ref('')
 const isOpen = ref(false)
 const isActiveItem = ref(properties.dropdownItems[0])
 
-const options = {
-  classes: {
-    show: 'show',
-  },
-}
-
 onMounted(() => {
   document.addEventListener('click', handleClickOutside)
 })

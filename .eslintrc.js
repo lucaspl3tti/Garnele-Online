@@ -6,29 +6,24 @@ module.exports = {
     node: true,
   },
 
-  parserOptions: {
-    ecmaVersion: 2024,
-    sourceType: 'module',
-    parser: '@typescript-eslint/parser',
-  },
-
-  extends: [
-    'plugin:@typescript-eslint/recommended',
-    'plugin:nuxt/recommended',
-    'plugin:vue/vue3-recommended',
-    'plugin:prettier/recommended',
-    'prettier',
-  ],
-
-  plugins: ['@typescript-eslint'],
+  extends: ['@nuxt/eslint-config'],
 
   rules: {
-    '@typescript-eslint/no-this-alias': 'off',
-    '@typescript-eslint/no-unused-vars': 'off',
-    '@typescript-eslint/no-var-requires': 'off',
+    // '@typescript-eslint/no-this-alias': 'off',
+    // '@typescript-eslint/no-unused-vars': 'off',
+    // '@typescript-eslint/no-var-requires': 'off',
     'vue/multi-word-component-names': 'off',
     'vue/no-v-html': 'off',
     'vue/require-explicit-emits': 'off',
     'vue/script-setup-no-uses-vars': 'off',
+    'vue/html-self-closing': 'off',
+    'vue/max-attributes-per-line': ['error', {
+      singleline: {
+        max: 4
+      },
+      multiline: {
+        max: 1
+      }
+    }],
   },
-}
+};

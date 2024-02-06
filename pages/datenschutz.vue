@@ -20,9 +20,7 @@
 </template>
 
 <script setup>
-const route = useRoute()
 const runtimeConfig = useRuntimeConfig()
-const self = getCurrentInstance()
 const mainElement = ref('')
 
 const { apiBase } = runtimeConfig.public

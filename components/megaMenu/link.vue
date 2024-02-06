@@ -8,6 +8,7 @@
 </template>
 
 <script setup>
+// eslint-disable-next-line
 const properties = defineProps({
   target: {
     type: String,

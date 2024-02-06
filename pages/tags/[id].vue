@@ -15,7 +15,6 @@
 const route = useRoute()
 const id = route.params.id
 const runtimeConfig = useRuntimeConfig()
-const self = getCurrentInstance()
 
 const { apiBase } = runtimeConfig.public
 const title = ref('')

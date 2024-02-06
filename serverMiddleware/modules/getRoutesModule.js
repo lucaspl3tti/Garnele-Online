@@ -106,7 +106,7 @@ async function getWpPostsPerPage(page, maxCountPerPage) {
 
       return postUrls
     })
-    .catch((error) => {
+    .catch(() => {
       console.log('No more article routes found')
       return []
     })
@@ -161,7 +161,7 @@ async function getWpPagesPerPage(page, maxCountPerPage) {
 
       return pageUrls
     })
-    .catch((error) => {
+    .catch(() => {
       console.log('No more page routes found')
       return []
     })

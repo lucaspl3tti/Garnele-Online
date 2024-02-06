@@ -18,6 +18,7 @@
 </template>
 
 <script setup>
+// eslint-disable-next-line
 const properties = defineProps({
   variant: {
     type: String,
@@ -38,10 +39,12 @@ const properties = defineProps({
 
   to: {
     type: String,
+    default: null,
   },
 
   href: {
     type: String,
+    default: null,
   },
 
   isNotification: {

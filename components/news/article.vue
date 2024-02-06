@@ -16,8 +16,13 @@
 
       <b-card-text tag="div">
         <div class="news-article__info">
-          <div class="read-time">Lesezeit: {{ article.readTime }}min</div>
-          <div class="create-date">{{ article.createDate }}</div>
+          <div class="read-time">
+            Lesezeit: {{ article.readTime }}min
+          </div>
+
+          <div class="create-date">
+            {{ article.createDate }}
+          </div>
         </div>
 
         <div class="article-meta">

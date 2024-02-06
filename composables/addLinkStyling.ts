@@ -19,7 +19,6 @@ export default function (element: HTMLElement, isLegalPage = false): void {
         parentElement.classList.contains('breadcrumb-item')
       const parentIsTocItem =
         parentElement.classList.contains('go-toc-list__item')
-      const href = link.href
 
       if (parentIsBreadcrumbItem) isBreadcrumbItem = true
       if (parentIsTocItem) isTocItem = true

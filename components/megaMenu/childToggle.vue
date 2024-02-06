@@ -11,6 +11,7 @@
 </template>
 
 <script setup>
+// eslint-disable-next-line
 const properties = defineProps({
   title: {
     type: String,

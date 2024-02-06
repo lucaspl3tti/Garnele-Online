@@ -5,7 +5,9 @@
     :dropdown-items="filterOptions"
     @dropdown-item-click="onClickDropdownItem"
   >
-    <template #button-text>Sortieren nach: {{ activeItem?.value }}</template>
+    <template #button-text>
+      Sortieren nach: {{ activeItem?.value }}
+    </template>
   </go-dropdown>
 </template>
 
