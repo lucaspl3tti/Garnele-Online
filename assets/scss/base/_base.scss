@@ -60,20 +60,14 @@ img {
 
 .hover-underline,
 .hover-underline--focus {
-  display: inline-block;
   position: relative;
   margin-bottom: 0;
-
-  &::after {
-    content: "";
-    @include abs-position($top: auto, $bottom: 0);
-    width: 100%;
-    transform: scaleX(0);
-    height: 2px;
-    background-color: $color-secondary-700;
-    transform-origin: bottom right;
-    transition: transform 0.25s ease-out;
-  }
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+  transition: background-size .3s;
 }
 
 .error {
@@ -98,10 +92,9 @@ img {
   }
 
   .hover-underline {
-    &:hover::after,
-    &.show::after {
-      transform: scaleX(1);
-      transform-origin: bottom left;
+    &:hover,
+    &.show {
+      background-size: 100% 2px;
     }
   }
 
