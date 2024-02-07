@@ -90,7 +90,8 @@ function getVoice() {
     return voice.lang === 'de-DE'
   })
 
-  voice.value = voices.value[0]
+  voice.value = voices.value.find((voice) => voice.name === 'Anna')
+  if (!voice.value) voice.value = voices.value[0]
 }
 
 async function play() {
