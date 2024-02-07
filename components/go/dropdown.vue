@@ -188,6 +188,12 @@ function onClickDropdownItem(index, key) {
       transition: transform $animation-speed;
     }
 
+    &:hover {
+      .nuxt-icon {
+        transform: translateX(0);
+      }
+    }
+
     &.show {
       border-color: $color-primary-700;
       background-color: $color-primary-700;
