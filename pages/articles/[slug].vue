@@ -11,7 +11,12 @@
             <p v-html="excerpt" />
           </div>
 
-          <div class="article-header__info">
+          <div
+            :class="[
+              'article-header__info',
+              { 'article-header__info--no-toc': !hasToc },
+            ]"
+          >
             <div class="article-meta">
               <div class="article-author">
                 <p>Von {{ author }}</p>
@@ -375,6 +380,13 @@ function getRouterOptions(to, paddingTop) {
       border-top: 1px solid $color-gray-300;
       border-bottom: 1px solid $color-gray-300;
       padding: spacing(2) 0;
+
+      &--no-toc {
+        .article-read {
+          margin-left: auto;
+          margin-right: 2px;
+        }
+      }
 
       p {
         margin: 0;
