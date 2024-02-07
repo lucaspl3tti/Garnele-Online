@@ -50,7 +50,7 @@ const icon = computed(() => `${iconSymbol.value}-circle`)
 
 const speech = useSpeechSynthesis(
   textToRead,
-  { voice, pitch: 1.25, rate: 1.1, lang: 'de-DE' },
+  { voice, pitch: 1, rate: 1.15, lang: 'de-DE' },
 )
 
 onMounted(() => {
@@ -90,7 +90,7 @@ function getVoice() {
     return voice.lang === 'de-DE'
   })
 
-  voice.value = voices.value[6]
+  voice.value = voices.value[0]
 }
 
 async function play() {
