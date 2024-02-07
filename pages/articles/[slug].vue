@@ -332,7 +332,7 @@ function onClickTocToggle() {
 }
 
 async function onClickTocItem(id) {
-  const isMobile = await useMediaQuery('(max-width: 768)')
+  const { isMobile } = useDevice()
   const marginTop = isMobile ? 120 : 150
   let paddingTop = tocElement.value.offsetHeight
   paddingTop += marginTop

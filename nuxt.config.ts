@@ -66,6 +66,7 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: true,
       routes: [...nuxtRoutes],
+      ignore: ['/styleguide'],
     },
   },
 
@@ -149,11 +150,6 @@ export default defineNuxtConfig({
     name: 'Garnele-Online.de',
   },
 
-  socialShare: {
-    styled: true,
-    label: true,
-  },
-
   vite: {
     css: {
       preprocessorOptions: {
@@ -170,6 +166,7 @@ export default defineNuxtConfig({
     'bootstrap-vue-next/nuxt',
     'nuxt-icon',
     'nuxt-icons',
+    '@nuxtjs/device',
     '@nuxt/devtools',
     '@nuxtjs/eslint-module',
     '@stefanobartoletti/nuxt-social-share',
@@ -177,6 +174,10 @@ export default defineNuxtConfig({
   ],
 
   css: ['bootstrap/dist/css/bootstrap.css', '~/assets/scss/main.scss'],
+
+  device: {
+    refreshOnResize: true
+  },
 
   eslint: {
     lintOnStart: false,
