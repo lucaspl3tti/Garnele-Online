@@ -61,7 +61,11 @@
                 <ul
                   v-if="childItem?.childs.length > 0"
                   :id="`menuChildChildList-${childItem.id}`"
-                  class="nav-menu__child-list nav-menu__child-list--childs hidden"
+                  :class="[
+                    'nav-menu__child-list',
+                    'nav-menu__child-list--childs',
+                    'hidden'
+                  ]"
                 >
                   <li
                     :id="`menuChildItem-${childItem?.id}`"

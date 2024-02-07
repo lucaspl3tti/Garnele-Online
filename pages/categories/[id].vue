@@ -24,7 +24,8 @@ const breadcrumbItems = ref([])
 const categoryData = await $fetch(`${apiBase}/wp/v2/categories/${id}`, {})
 
 title.value = categoryData.name
-description.value = `Alle Infos und Beiträge rund um die Kategorie "${title.value}".`
+description.value =
+  `Alle Infos und Beiträge rund um die Kategorie "${title.value}".`
 
 breadcrumbItems.value = [
   { id: 'home', text: 'Garnele-Online.de', href: '/' },

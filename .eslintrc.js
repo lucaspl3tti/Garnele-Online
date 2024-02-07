@@ -25,5 +25,7 @@ module.exports = {
         max: 1
       }
     }],
+    'max-len': ['error', { code: 80 }],
+    'semi': ['error', 'never'],
   },
-};
+}

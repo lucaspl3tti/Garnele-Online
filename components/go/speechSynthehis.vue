@@ -1,6 +1,9 @@
 <template>
   <client-only>
-    <div v-if="speech.isSupported && text.length !== 0" class="go-speech-synthehis">
+    <div
+      v-if="speech.isSupported && text.length !== 0"
+      class="go-speech-synthehis"
+    >
       <transition>
         <div
           v-show="speech.isPlaying.value || isInitiallyStarted"
@@ -13,7 +16,7 @@
       </transition>
 
       <div
-        v-b-tooltip.hover.bottom="speech.status.value === 'play' ? 'Pausieren' : 'Anhören'"
+        v-b-tooltip.hover.bottom="toggleTooltipText"
         :class="[
           'go-speech-synthehis__btn',
           'go-speech-synthehis__toggle',
@@ -47,6 +50,9 @@ const isReading = ref(false)
 const isLoading = ref(false)
 const iconSymbol = ref('play')
 const icon = computed(() => `${iconSymbol.value}-circle`)
+const toggleTooltipText = computed(() => {
+  return speech.status.value === 'play' ? 'Pausieren' : 'Anhören'
+})
 
 const speech = useSpeechSynthesis(
   textToRead,
@@ -90,7 +96,11 @@ function getVoice() {
     return voice.lang === 'de-DE'
   })
 
-  voice.value = voices.value.find((voice) => voice.name === 'Anna')
+  voice.value = voices.value.find((voice) => voice.name === 'Martin')
+
+  if (!voice.value)
+    voice.value = voices.value.find((voice) => voice.name === 'Anna')
+
   if (!voice.value) voice.value = voices.value[0]
 }
 

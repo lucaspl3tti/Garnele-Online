@@ -39,6 +39,7 @@ export default function (element: HTMLElement, isLegalPage = false): void {
 
     if (!isLegalPage) {
       const linkText = link.textContent
+      /* eslint-disable */
       let arrowRightIcon = `
         <span class="nuxt-icon nuxt-icon--custom bi-icon bi-icon-arrow-right">
           <svg
@@ -56,6 +57,7 @@ export default function (element: HTMLElement, isLegalPage = false): void {
           </svg>
         </span>
       `
+      /* eslint-enable */
 
       if (link.nextSibling && link.nextSibling.tagName !== 'BR') {
         arrowRightIcon = ''

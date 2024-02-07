@@ -184,7 +184,8 @@ const sharingNetworks = [
 const fetchData = await $fetch(`${apiBase}/wuxt/v1/slug/${slug}`, {})
 if (fetchData.type === 'page') {
   throw new Error(
-    'Trying to fetch data from normal page as article. Please check your configuration.'
+    'Trying to fetch data from normal page as article.' +
+    ' Please check your configuration.'
   )
 }
 

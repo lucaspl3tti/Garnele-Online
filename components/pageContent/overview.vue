@@ -226,17 +226,22 @@ function handleResponseData(data, isLoadMore = false) {
   } else {
     newsArticles.value = [...newsArticles.value, ...news]
 
-    loadMoreNotification.value = `Es wurden erfolgreich weitere ${news.length} Beiträge geladen.`
+    loadMoreNotification.value =
+      `Es wurden erfolgreich weitere ${news.length} Beiträge geladen.`
+
     if (properties.isAllArticlesPage) {
       if (newsArticles.value.length !== maxArticlesCount) {
-        loadMoreNotification.value += ` Bisher wurden ${newsArticles.value.length} von ${maxArticlesCount} Beiträgen gefunden.`
+        loadMoreNotification.value +=
+          ` Bisher wurden ${newsArticles.value.length}` +
+          ` von ${maxArticlesCount} Beiträgen gefunden.`
       } else {
-        loadMoreNotification.value += ` Es wurden nun alle ${maxArticlesCount} Beiträge erfolgreich geladen!`
+        loadMoreNotification.value +=
+          ` Es wurden alle ${maxArticlesCount} Beiträge erfolgreich geladen!`
       }
     } else {
       if (data.length < maxArticles.value) {
         loadMoreNotification.value +=
-          ' Es wurden nun alle Beiträge erfolgreich gefunden!'
+          ' Es wurden alle Beiträge erfolgreich gefunden!'
       }
     }
 

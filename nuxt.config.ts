@@ -40,11 +40,13 @@ const apiBase = env.API_URL
 const graphqlUrl = env.GRAPHQL_URL
 const siteUrl = env.APP_URL
 const environment = env.APP_ENV
+const enableDebug = env.ENABLE_DEBUG
 
 /**
  * Config data
  */
 const isDev = environment === 'dev' ? true : false
+const isDebugEnabled = enableDebug == '1' ? true : false
 
 /**
  * Define garnele-online project nuxt config and settings
@@ -58,7 +60,7 @@ export default defineNuxtConfig({
     enabled: isDev,
   },
 
-  debug: isDev,
+  debug: isDebugEnabled,
 
   nitro: {
     prerender: {
@@ -76,7 +78,7 @@ export default defineNuxtConfig({
       maxArticlesCount: articleRouteCount,
       siteName: 'Garnele-Online.de',
       siteDescription:
-        'Das Online-Magazin für alle Bereiche der Süßwasser Aquaristik mit Fokus auf den Wirbellosen.',
+        'Das Online-Magazin für alle Bereiche der Süßwasser Aquaristik mit Fokus auf den Wirbellosen.', // eslint-disable-line
       language: 'de-DE',
       titleSeparator: '-',
     },
@@ -93,7 +95,7 @@ export default defineNuxtConfig({
         {
           name: 'description',
           content:
-            'Das Online-Magazin für alle Bereiche der Süßwasser Aquaristik mit Fokus auf den Wirbellosen.',
+            'Das Online-Magazin für alle Bereiche der Süßwasser Aquaristik mit Fokus auf den Wirbellosen.', // eslint-disable-line
         },
         {
           name: 'msapplication-TileColor',

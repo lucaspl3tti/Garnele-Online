@@ -130,7 +130,8 @@ function onShareTwitterClick() {
   )
   const hashtags = encodeURIComponent('')
 
-  const shareUrl = `https://twitter.com/intent/tweet?url=${url}&text=${text}&hashtags=${hashtags}`
+  const shareUrl =`https://twitter.com/intent/tweet` +
+    `?url=${url}&text=${text}&hashtags=${hashtags}`
 
   window.open(shareUrl, 'NewWindow', newWindowParams)
 }

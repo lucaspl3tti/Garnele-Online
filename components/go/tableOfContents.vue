@@ -40,7 +40,10 @@ onMounted(() => {
   headings.value = [...finalHeadings]
   headings.value = [...getGroupedHeadings()]
 
-  emit('loaded-headings', { count: headings.value.length, el: tocElement.value })
+  emit('loaded-headings', {
+    count: headings.value.length,
+    el: tocElement.value,
+  })
 })
 
 function getGroupedHeadings() {

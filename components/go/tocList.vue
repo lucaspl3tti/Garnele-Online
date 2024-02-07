@@ -24,7 +24,7 @@
         v-if="heading.subheadings.length"
         :headings="heading.subheadings"
         is-subheading-list
-        :subitem-parent-index="subitemParentIndex === 0 ? index + 1 : `${subitemParentIndex}.${index + 1}`"
+        :subitem-parent-index="getSubItemIndex(index)"
         @clicked-item="onClickTocItem"
       />
     </li>
@@ -51,6 +51,12 @@ const properties = defineProps({
 })
 
 const emit = defineEmits(['clicked-item'])
+
+function getSubItemIndex(index) {
+  return properties.subitemParentIndex === 0
+    ? index + 1
+    : `${properties.subitemParentIndex}.${index + 1}`
+}
 
 function getListItemIndex(index) {
   if (!properties.isSubheadingList) return `${index}.`

@@ -48,6 +48,7 @@ export default function (element: HTMLElement): void {
     if (isBlockBtn) btn.classList.add('btn-block')
 
     // btn.classList.add('btn')
+    /* eslint-disable */
     btn.innerHTML = `
       <div class="btn-content">
         ${btnText}
@@ -66,6 +67,7 @@ export default function (element: HTMLElement): void {
         </svg>
       </div>
     `
+    /* eslint-enable */
 
     if (downloadable) {
       btn.setAttribute('download', '')
