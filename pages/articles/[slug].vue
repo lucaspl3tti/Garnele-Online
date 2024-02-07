@@ -42,6 +42,10 @@
             <div class="social-sharing">
               <go-social-share :networks="sharingNetworks" />
             </div>
+
+            <div class="article-read">
+              <go-speech-synthehis :text="text" />
+            </div>
           </div>
 
           <div class="article-header__toc">
@@ -120,6 +124,7 @@ const featuredImage = ref('')
 const author = ref('')
 const keywords = ref([])
 const html = ref('')
+const text = ref('')
 const createDate = ref('')
 const lastModified = ref('')
 const readTime = ref('')
@@ -198,7 +203,8 @@ onMounted(async () => {
   replaceWpBtns(mainElement.value)
   addLinkStyling(mainElement.value)
 
-  readTime.value = calculateReadtime(articleElement.value.innerText, true)
+  text.value = articleElement.value.innerText
+  readTime.value = calculateReadtime(text.value, true)
 
   await getBreadcrumbData()
 })
@@ -378,9 +384,17 @@ function getRouterOptions(to, paddingTop) {
       font-size: 16px;
     }
 
+    .article-meta {
+      flex: 0 0 calc(75% - spacing(1));
+    }
+
+    .social-sharing {
+      flex: 0 0 calc(25% - spacing(1));
+    }
+
     .article-toc {
       font-size: 18px;
-      text-align: center;
+      text-align: left;
 
       &__toggle {
         cursor: pointer;
@@ -522,12 +536,36 @@ function getRouterOptions(to, paddingTop) {
   }
 }
 
+@include tablet-to-desktop {
+  .garnele-online--article {
+    .article-header {
+      .article-meta,
+      .social-sharing {
+        flex: 0 0 calc(50% - spacing(1));
+      }
+    }
+  }
+}
+
 @include desktop-down {
   .garnele-online--article {
     .article-header {
+      .article-meta {
+        order: 1;
+      }
+
+      .social-sharing {
+        order: 2;
+        display: flex;
+        justify-content: flex-end;
+      }
+
       .article-toc {
         order: 3;
-        flex: 1 1 100%;
+      }
+
+      .article-read {
+        order: 4;
       }
     }
   }
@@ -535,6 +573,26 @@ function getRouterOptions(to, paddingTop) {
 
 @include desktop-up {
   .garnele-online--article {
+    .article-header {
+      .article-meta,
+      .social-sharing {
+        flex: 0 0 auto;
+      }
+
+      .social-sharing {
+        order: 4;
+      }
+
+      .article-toc {
+        margin: 0 auto;
+      }
+
+      .article-read {
+        order: 3;
+        margin-right: spacing(3);
+      }
+    }
+
     .article-footer {
       padding: spacing(12) 0 spacing(4);
     }
