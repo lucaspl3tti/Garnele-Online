@@ -2,27 +2,29 @@
   <client-only>
     <div v-if="speech.isSupported && text.length !== 0" class="go-speech-synthehis">
       <transition>
-        <b-button
+        <div
           v-show="speech.isPlaying.value || isInitiallyStarted"
           v-b-tooltip.hover.bottom="'Stoppen'"
-          variant="secondary"
-          class="go-speech-synthehis__cancel btn-icon"
+          class="go-speech-synthehis__btn go-speech-synthehis__cancel"
           @click="onClickSpeechCancel"
         >
-          <go-icon name="stop-fill" pack="bi" size="24" />
-        </b-button>
+          <go-icon name="stop-circle" pack="bi" size="32" />
+        </div>
       </transition>
 
-      <b-button
+      <div
         v-b-tooltip.hover.bottom="speech.status.value === 'play' ? 'Pausieren' : 'Anhören'"
-        variant="primary"
-        class="go-speech-synthehis__toggle btn-icon"
+        :class="[
+          'go-speech-synthehis__btn',
+          'go-speech-synthehis__toggle',
+          { 'go-speech-synthehis__btn--load': isLoading },
+        ]"
         @click="onClickSpeechToggle"
       >
-        <go-icon v-if="!isLoading" :name="icon" pack="bi" size="24" />
+        <go-icon v-if="!isLoading" :name="icon" pack="bi" size="32" />
 
         <b-spinner v-else label="Spinning" />
-      </b-button>
+      </div>
     </div>
   </client-only>
 </template>
@@ -44,7 +46,7 @@ const isInitiallyStarted = ref(false)
 const isReading = ref(false)
 const isLoading = ref(false)
 const iconSymbol = ref('play')
-const icon = computed(() => `${iconSymbol.value}-fill`)
+const icon = computed(() => `${iconSymbol.value}-circle`)
 
 const speech = useSpeechSynthesis(
   textToRead,
@@ -64,10 +66,6 @@ watch(speech.isPlaying, async () => {
   isLoading.value = false
 
   if (!isInitiallyStarted.value) isInitiallyStarted.value = true
-})
-
-watch(speech.status, async (newValue) => {
-  console.log('status', newValue)
 })
 
 async function onClickSpeechToggle() {
@@ -128,10 +126,33 @@ async function stop() {
   display: flex;
   gap: spacing(2);
 
-  .bi-icon-pause-fill,
-  .bi-icon-stop-fill {
-    svg {
-      margin-left: 1px;
+  &__btn {
+    border: 2px solid transparent;
+    border-radius: 50%;
+    color: $color-black;
+    transition: color $animation-speed, border-color $animation-speed;
+
+    &--load {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 36px;
+      height: 36px;
+      border-color: $color-black;
+
+      &:hover {
+        border-color: $color-secondary;
+      }
+    }
+
+    &:hover {
+      color: $color-secondary;
+      cursor: pointer;
+    }
+
+    .nuxt-icon svg {
+      margin-bottom: 0;
+      margin-left: 0;
     }
   }
 

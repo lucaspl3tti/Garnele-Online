@@ -113,7 +113,9 @@
   height: 40px;
   padding: spacing(1.5);
 
-  .nuxt-icon {
+  .nuxt-icon,
+  .nuxt-icon svg {
     margin-left: 0;
+    margin-bottom: 0;
   }
 }

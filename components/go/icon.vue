@@ -77,7 +77,13 @@ function getIconClasses() {
 </script>
 
 <style lang="scss">
+.go-icon-wrapper {
+  display: inline-block;
+}
+
 .nuxt-icon {
+  display: inline-block;
+
   &--go {
     & > svg {
       width: inherit;
