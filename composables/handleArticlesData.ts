@@ -8,6 +8,7 @@ interface Article {
   featured_img: string
   author_meta: { display_name: string }
   content: { rendered: string }
+  published_date: string
 }
 
 interface FormattedArticle {
@@ -15,6 +16,7 @@ interface FormattedArticle {
   excerpt: string
   link: string
   createDate: string
+  createDateUnformatted: string
   featuredImage: string
   author: string
   content: string
@@ -38,6 +40,7 @@ export default function (
       featured_img,
       author_meta,
       content,
+      published_date,
     } = article
 
     if (categories.includes(22)) return
@@ -50,10 +53,16 @@ export default function (
       : decodeEntities(excerpt.rendered)
     const slug = link.replace('https://backend.garnele-online.de', '/articles')
     const createDate = formatDate(date)
+    const publishedDate = published_date !== ''
+      ? formatDate(published_date)
+      : ''
 
     if (description.length > 150) {
       description = truncateString(description, 150)
     }
+
+    const postedDate = publishedDate !== '' ? publishedDate : createDate
+    const postedDateUnformatted = publishedDate !== '' ? published_date : date
 
     let featuredImage = featured_img
     if (!featuredImage || featuredImage.length === 0) {
@@ -71,7 +80,8 @@ export default function (
       title: titleFormatted,
       excerpt: description,
       link: slug,
-      createDate: createDate,
+      createDate: postedDate,
+      createDateUnformatted: postedDateUnformatted,
       featuredImage: featuredImage,
       author: author,
       content: content.rendered,

@@ -74,7 +74,7 @@ onUpdated(() => {
 })
 
 function checkIfArticleIsNew() {
-  const createDate = new Date(properties.article.meta.date)
+  const createDate = new Date(properties.article.createDateUnformatted)
   const currentDate = new Date()
 
   const differenceInMilliseconds = currentDate - createDate
