@@ -108,7 +108,7 @@ async function onCopyLinkClick() {
 
 function onShareFacebookClick() {
   const url = encodeURI(window.location.href)
-  const shareUrl = `http://www.facebook.com/sharer/sharer.phpu=${url}`
+  const shareUrl = `http://www.facebook.com/sharer/sharer.php?u=${url}`
 
   window.open(shareUrl, 'NewWindow', newWindowParams)
 }
