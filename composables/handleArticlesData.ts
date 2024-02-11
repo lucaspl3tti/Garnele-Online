@@ -44,7 +44,7 @@ export default function (
       published_date,
     } = article
 
-    // if (categories.includes(22)) return
+    if (categories.includes(22)) return
 
     // get article title
     const titleFormatted = isServerFetching
