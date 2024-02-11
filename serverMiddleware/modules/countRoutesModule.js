@@ -22,6 +22,7 @@ module.exports = (directory1, directory2, callback) => {
         item === 'browserconfig.xml' || item === 'site.webmanifest'
       const isAssetsFolder = item === 'img'
       const isArticlesFolder = item === 'articles'
+      const isPayloadFile = item.includes('_payload.js')
 
       if (
         isCacheFile ||
@@ -30,7 +31,8 @@ module.exports = (directory1, directory2, callback) => {
         isSmartphoneIcon ||
         isConfigFile ||
         isAssetsFolder ||
-        isArticlesFolder
+        isArticlesFolder ||
+        isPayloadFile
       ) {
         return
       }
