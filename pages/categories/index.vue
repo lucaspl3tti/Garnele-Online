@@ -10,38 +10,36 @@
       </h2>
 
       <div v-if="!error" class="categories">
-        <client-only>
-          <article
-            v-for="category in categories"
-            :key="category.id"
-            class="category"
-          >
-            <b-card>
-              <b-card-title tag="h3">
-                <nuxt-link :to="category.link" class="hover-underline">
-                  {{ category.name }}
-                </nuxt-link>
-              </b-card-title>
+        <article
+          v-for="category in categories"
+          :key="category.id"
+          class="category"
+        >
+          <b-card>
+            <b-card-title tag="h3">
+              <nuxt-link :to="category.link" class="hover-underline">
+                {{ category.name }}
+              </nuxt-link>
+            </b-card-title>
 
-              <b-card-text tag="div">
-                <div class="category-description">
-                  {{ category.description }}
-                </div>
-              </b-card-text>
+            <b-card-text tag="div">
+              <div class="category-description">
+                {{ category.description }}
+              </div>
+            </b-card-text>
 
-              <template #footer>
-                <b-button
-                  :to="category.link"
-                  variant="secondary"
-                  class="btn-block"
-                >
-                  Zum Thema
-                  <go-icon name="arrow-right" pack="bi" size="24" />
-                </b-button>
-              </template>
-            </b-card>
-          </article>
-        </client-only>
+            <template #footer>
+              <b-button
+                :to="category.link"
+                variant="secondary"
+                class="btn-block"
+              >
+                Zum Thema
+                <go-icon name="arrow-right" pack="bi" size="24" />
+              </b-button>
+            </template>
+          </b-card>
+        </article>
       </div>
 
       <div v-else class="error">
@@ -59,6 +57,8 @@ const categories = ref([])
 const breadcrumbItems = ref([])
 const error = ref(false)
 
+const emit = defineEmits(['page-loaded'])
+
 const descriptionTexts = [
   'Alles rund um das Thema',
   'Artikel und Information über',
@@ -74,6 +74,10 @@ breadcrumbItems.value = [
   { id: 'home', text: 'Garnele-Online.de', href: '/' },
   { id: 'categories', text: 'Themen' },
 ]
+
+onMounted(() => {
+  emit('page-loaded')
+})
 
 useHead({
   title: 'Themen',

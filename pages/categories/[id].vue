@@ -21,6 +21,8 @@ const title = ref('')
 const description = ref('')
 const breadcrumbItems = ref([])
 
+const emit = defineEmits(['page-loaded'])
+
 const categoryData = await $fetch(`${apiBase}/wp/v2/categories/${id}`, {})
 
 title.value = categoryData.name
@@ -32,6 +34,10 @@ breadcrumbItems.value = [
   { id: 'categories', text: 'Themen', href: '/categories' },
   { id: 'category', text: title.value },
 ]
+
+onMounted(() => {
+  emit('page-loaded')
+})
 
 useHead({
   title: `${title.value} - Kategorie`,

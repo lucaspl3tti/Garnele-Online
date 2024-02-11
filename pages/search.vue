@@ -42,6 +42,8 @@ const results = ref([])
 const error = ref(false)
 const isLoading = ref(true)
 
+const emit = defineEmits(['page-loaded'])
+
 const breadcrumbItems = ref([
   { id: 'home', text: 'Garnele-Online.de', href: '/' },
   { id: 'page', text: 'Suche' },
@@ -79,6 +81,7 @@ onMounted(async () => {
 
   await handleResultsResponse(resultsData)
   isLoading.value = false
+  emit('page-loaded')
 })
 
 useHead({

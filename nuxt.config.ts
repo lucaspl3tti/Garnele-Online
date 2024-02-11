@@ -76,6 +76,7 @@ export default defineNuxtConfig({
       apiBase,
       graphqlUrl,
       siteUrl,
+      isDev,
       maxArticlesCount: articleRouteCount,
       siteName: 'Garnele-Online.de',
       siteDescription:

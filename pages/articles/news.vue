@@ -12,12 +12,18 @@
 </template>
 
 <script setup>
+const emit = defineEmits(['page-loaded'])
+
 const subheading = 'Hier finden Sie alle aktuellen Artikel bzgl. Neuigkeiten und Pressemitteilungen.' // eslint-disable-line
 
 const breadcrumbItems = ref([
   { id: 'home', text: 'Garnele-Online.de', href: '/' },
   { id: 'category', text: 'News' },
 ])
+
+onMounted(() => {
+  emit('page-loaded')
+})
 
 useHead({
   title: 'News',

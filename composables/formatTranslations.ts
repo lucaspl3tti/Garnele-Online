@@ -1,7 +1,10 @@
 export default function (string: string, debug = false): unknown {
   const split = string.split('{:de}')
   if (split.length === 1) {
-    if (debug) console.log('Only english translation found: ', split)
+    // @DEBUG: debuggin english translations
+    if (debug) {
+      console.log('Only english translation found: ', split)
+    }
 
     return {
       de: string,
@@ -9,7 +12,10 @@ export default function (string: string, debug = false): unknown {
     }
   }
 
-  if (debug) console.log('English and German Translations found: ', split)
+  // @DEBUG: debuggin english and german translations
+  if (debug) {
+    console.log('English and German Translations found: ', split)
+  }
 
   let object = {}
 

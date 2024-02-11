@@ -146,7 +146,9 @@ const dropdownMenu = ref('')
 const isOpen = ref(false)
 const isActiveItem = ref(properties.dropdownItems[0])
 
-onClickOutside(dropdown, () => handleClickOutside())
+onMounted(() => {
+  onClickOutside(dropdown, () => handleClickOutside())
+})
 
 function onDropdownToggleClick() {
   toggleDropdown()

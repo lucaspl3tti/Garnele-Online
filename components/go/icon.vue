@@ -13,12 +13,14 @@
       :class="['nuxt-icon', 'nuxt-icon--custom', ...getIconClasses()]"
       :style="`width: ${size}px; height: ${size}px;`"
     >
-      <icon
-        :name="`${pack}:${name}`"
-        :size="size"
-        :color="color"
-        :style="`width: ${size}px; height: ${size}px;`"
-      />
+      <client-only>
+        <icon
+          :name="`${pack}:${name}`"
+          :size="size"
+          :color="color"
+          :style="`width: ${size}px; height: ${size}px;`"
+        />
+      </client-only>
     </span>
   </span>
 </template>

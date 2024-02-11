@@ -1,23 +1,23 @@
 <template>
-  <client-only>
-    <div ref="search" class="go-search" @submit.prevent="onSubmitSearch">
-      <transition>
-        <form v-if="toggled" ref="searchForm" class="go-search__form">
-          <b-form-input
-            id="search-input"
-            ref="searchInput"
-            v-model="searchText"
-            placeholder="Suchtext eingeben..."
-            trim
-          />
+  <div ref="search" class="go-search" @submit.prevent="onSubmitSearch">
+    <transition>
+      <form v-if="toggled" ref="searchForm" class="go-search__form">
+        <b-form-input
+          id="search-input"
+          ref="searchInput"
+          v-model="searchText"
+          placeholder="Suchtext eingeben..."
+          trim
+        />
 
-          <b-button type="submit" variant="secondary">
-            <span class="btn-text">Suchen</span>
-            <go-icon name="search" pack="bi" size="20" />
-          </b-button>
-        </form>
-      </transition>
+        <b-button type="submit" variant="secondary">
+          <span class="btn-text">Suchen</span>
+          <go-icon name="search" pack="bi" size="20" />
+        </b-button>
+      </form>
+    </transition>
 
+    <client-only>
       <div
         id="searchToggle"
         ref="searchToggle"
@@ -27,8 +27,8 @@
       >
         <go-icon name="search" pack="bi" size="24" has-no-margin />
       </div>
-    </div>
-  </client-only>
+    </client-only>
+  </div>
 </template>
 
 <script setup>
@@ -50,7 +50,9 @@ const searchToggle = ref('')
 const searchText = ref('')
 const toggled = ref(false)
 
-onClickOutside(search, (event) => handleClickOutside(event))
+onMounted(() => {
+  onClickOutside(search, (event) => handleClickOutside(event))
+})
 
 function onSubmitSearch() {
   if (searchText.value.length === 0) return

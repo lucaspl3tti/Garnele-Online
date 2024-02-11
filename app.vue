@@ -3,9 +3,7 @@
     <nuxt-loading-indicator />
     <seo-kit />
 
-    <nuxt-layout>
-      <nuxt-page />
-    </nuxt-layout>
+    <nuxt-layout />
   </div>
 </template>
 

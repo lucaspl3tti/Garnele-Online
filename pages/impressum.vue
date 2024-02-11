@@ -32,6 +32,8 @@ const error = ref(false)
 const isLoading = ref(false)
 const isLegalPage = ref(false)
 
+const emit = defineEmits(['page-loaded'])
+
 const fetchData = await $fetch(`${apiBase}/wuxt/v1/slug/legal`, {})
 await handleResponseData(fetchData, true)
 
@@ -46,6 +48,8 @@ onMounted(async () => {
   // replace button elements and style links correctly
   replaceWpBtns(mainElement.value)
   addLinkStyling(mainElement.value, isLegalPage.value)
+
+  emit('page-loaded')
 })
 
 useHead({

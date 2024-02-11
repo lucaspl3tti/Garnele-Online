@@ -12,10 +12,16 @@
 </template>
 
 <script setup>
+const emit = defineEmits(['page-loaded'])
+
 const breadcrumbItems = ref([
   { id: 'home', text: 'Garnele-Online.de', href: '/' },
   { id: 'category', text: 'Garnelen' },
 ])
+
+onMounted(() => {
+  emit('page-loaded')
+})
 
 useHead({
   title: 'Garnelen',

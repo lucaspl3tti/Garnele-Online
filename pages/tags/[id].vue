@@ -21,6 +21,8 @@ const title = ref('')
 const description = ref('')
 const breadcrumbItems = ref([])
 
+const emit = defineEmits(['page-loaded'])
+
 const tagData = await $fetch(`${apiBase}/wp/v2/tags/${id}`, {})
 title.value = tagData.name
 description.value = `Alle Beiträge rund um das Thema "${tagData.name}"`
@@ -30,6 +32,10 @@ breadcrumbItems.value = [
   { id: 'tags', text: 'Schlagwörter' },
   { id: 'tag', text: title.value },
 ]
+
+onMounted(() => {
+  emit('page-loaded')
+})
 
 useHead({
   title: title.value,

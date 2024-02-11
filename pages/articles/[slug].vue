@@ -26,8 +26,13 @@
                 <p class="meta-info">
                   <span class="create-date">{{ createDate }}</span>
                   <client-only>
-                    | <span class="read-time">Lesezeit: {{ readTime }}min</span>
+                    <span class="read-time">
+                      | Lesezeit: {{ readTime }}min
+                    </span>
                   </client-only>
+                  <span class="last-modified">
+                    <br />{{ lastModifiedTime }}
+                  </span>
                 </p>
               </div>
             </div>
@@ -81,9 +86,18 @@
 
             <div class="more-on-topic__topics">
               <nuxt-link
+                v-for="(category, index) in articleCategories"
+                :key="index"
+                class="keyword keyword--category"
+                :to="`/categories/${category}`"
+              >
+                {{ category.name }}
+              </nuxt-link>
+
+              <nuxt-link
                 v-for="keyword in keywords"
                 :key="keyword.id"
-                class="keyword"
+                class="keyword keyword--tag"
                 :to="`/tags/${keyword.id}`"
               >
                 {{ keyword.name }}
@@ -127,13 +141,16 @@ const title = ref('')
 const excerpt = ref('')
 const featuredImage = ref('')
 const author = ref('')
+const tags = ref([])
 const keywords = ref([])
 const html = ref('')
 const text = ref('')
 const createDate = ref('')
 const lastModified = ref('')
+const lastModifiedTime = ref('')
 const readTime = ref('')
 const categories = ref([])
+const articleCategories = ref([])
 const mainCategory = ref({})
 
 const breadcrumbItems = ref([])
@@ -142,6 +159,8 @@ const isLoading = ref(false)
 const hasToc = ref(true)
 const isOpenToc = ref(false)
 const tocElement = ref(null)
+
+const emit = defineEmits(['page-loaded'])
 
 const sharingNetworks = [
   {
@@ -196,7 +215,9 @@ if (fetchData.type === 'page') {
 
 const siteMeta = await getSeoData(fetchData)
 await handleResponseData(fetchData, true)
+await calculateLastModifiedTime()
 await getBreadcrumbData()
+await getPostCategories()
 
 onMounted(async () => {
   if (fetchData.type === 'page') {
@@ -209,10 +230,9 @@ onMounted(async () => {
   replaceWpBtns(mainElement.value)
   addLinkStyling(mainElement.value)
 
-  text.value = articleElement.value.innerText
-  readTime.value = calculateReadtime(text.value, true)
-
-  await getBreadcrumbData()
+  text.value = articleElement.value.textContent
+  readTime.value = calculateReadtime(html.value)
+  emit('page-loaded')
 })
 
 useHead({
@@ -273,6 +293,18 @@ async function getPostKeywords(data) {
   keywords.value = [...foundTags]
 }
 
+async function getPostCategories() {
+  const allCategories = categories.value
+  const foundCategories = []
+
+  for (const categoryId of allCategories) {
+    const category = await $fetch(`${apiBase}/wp/v2/categories/${categoryId}`)
+    foundCategories.push(category)
+  }
+
+  articleCategories.value = [...foundCategories]
+}
+
 async function handleResponseData(data, isServerResponse = false) {
   if (!data) {
     error.value = true
@@ -290,8 +322,9 @@ async function handleResponseData(data, isServerResponse = false) {
   author.value = data.author_meta.display_name
   html.value = data.content.rendered
   createDate.value = formatDate(data.date)
-  lastModified.value = data.lastModified
+  lastModified.value = data.modified
   categories.value = data.categories
+  tags.value = data.tags
 }
 
 async function getBreadcrumbData() {
@@ -324,6 +357,40 @@ async function getMainArticleCategory() {
     name,
     slug,
     meta: categoryData,
+  }
+}
+
+function calculateLastModifiedTime() {
+  const postedOnDate = new Date(lastModified.value)
+  const currentDate = new Date()
+
+  const differenceInMilliseconds =
+    currentDate.getTime() - postedOnDate.getTime()
+  const differenceInMinutes =
+    Math.floor(differenceInMilliseconds / (1000 * 60))
+  const differenceInHours =
+    Math.floor(differenceInMilliseconds / (1000 * 60 * 60))
+  const differenceInDays =
+    Math.floor(differenceInMilliseconds / (1000 * 60 * 60 * 24))
+
+  if (differenceInDays < 14) {
+    let label = 'vor '
+
+    if (differenceInMinutes < 60) {
+      label += `${differenceInMinutes}`
+      label += differenceInMinutes > 1 ? ' Minuten' : ' Minute'
+    } else if (differenceInHours < 24) {
+      label += `${differenceInHours}`
+      label += differenceInHours > 1 ? ' Stunden' : ' Stunde'
+    } else {
+      label += `${differenceInDays}`
+      label += differenceInDays > 1 ? ' Tagen' : ' Tag'
+    }
+
+    lastModifiedTime.value = `Zuletzt ${label} aktualisiert`
+  } else {
+    lastModifiedTime.value =
+      `Zuletzt am ${formatDate(postedOnDate)} aktualisiert`
   }
 }
 

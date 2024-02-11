@@ -21,7 +21,7 @@
           </div>
 
           <div class="create-date">
-            {{ article.createDate }}
+            {{ article.postedOn }}
           </div>
         </div>
 
@@ -33,9 +33,7 @@
       <template #footer>
         <b-button :to="article.link" variant="secondary" class="btn-block">
           Zum Artikel
-          <client-only>
-            <go-icon name="arrow-right" pack="bi" size="24" />
-          </client-only>
+          <go-icon name="arrow-right" pack="bi" size="24" />
         </b-button>
       </template>
     </b-card>
@@ -77,7 +75,7 @@ function checkIfArticleIsNew() {
   const createDate = new Date(properties.article.createDateUnformatted)
   const currentDate = new Date()
 
-  const differenceInMilliseconds = currentDate - createDate
+  const differenceInMilliseconds = currentDate.getTime() - createDate.getTime()
   const differenceInDays = differenceInMilliseconds / (1000 * 60 * 60 * 24)
 
   if (differenceInDays > 7) return (isNewlyPublished.value = false)

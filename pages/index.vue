@@ -58,6 +58,8 @@ const errorHomepage = ref(false)
 const errorArticles = ref(false)
 const isLoading = ref(false)
 
+const emit = defineEmits(['page-loaded'])
+
 const homepageData = await $fetch(graphqlUrl, {
   method: 'get',
   query: {
@@ -91,6 +93,8 @@ onMounted(async () => {
   addLinkStyling(homepage.value)
 
   await handleArticlesResponse(articlesData)
+
+  emit('page-loaded')
 })
 
 useHead({

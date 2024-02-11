@@ -63,6 +63,8 @@ onMounted(async () => {
   // replace button elements and style links correctly
   replaceWpBtns(mainElement.value)
   addLinkStyling(mainElement.value, isLegalPage.value)
+
+  emit('page-loaded')
 })
 
 useHead({

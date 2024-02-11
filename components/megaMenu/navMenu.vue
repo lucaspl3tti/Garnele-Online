@@ -1,109 +1,107 @@
 <template>
-  <client-only>
-    <div ref="menu" class="mega-menu__menu nav-menu">
-      <div v-if="!error" class="nav-menu__list-wrapper">
-        <ul class="nav-menu__list">
-          <li
-            v-for="(menuItem, itemIndex) in menuItems"
-            :id="`menuItem-${menuItem?.id}`"
-            :key="itemIndex"
-            class="nav-menu__item"
+  <div ref="menu" class="mega-menu__menu nav-menu">
+    <div v-if="!error" class="nav-menu__list-wrapper">
+      <ul class="nav-menu__list">
+        <li
+          v-for="(menuItem, itemIndex) in menuItems"
+          :id="`menuItem-${menuItem?.id}`"
+          :key="itemIndex"
+          class="nav-menu__item"
+        >
+          <mega-menu-link
+            v-if="menuItem?.childs.length === 0"
+            :target="menuItem?.slug"
+            :title="menuItem?.title"
+            @link-click="onClickNavLink"
+          />
+
+          <mega-menu-child-toggle
+            v-else
+            :title="menuItem?.title"
+            @child-toggled="
+              (event) => onClickChildToggle(event, menuItem.id, 1)
+            "
+          />
+
+          <ul
+            v-if="menuItem?.childs.length > 0"
+            :id="`menuChildList-${menuItem.id}`"
+            class="nav-menu__child-list hidden"
           >
-            <mega-menu-link
-              v-if="menuItem?.childs.length === 0"
-              :target="menuItem?.slug"
-              :title="menuItem?.title"
-              @link-click="onClickNavLink"
-            />
-
-            <mega-menu-child-toggle
-              v-else
-              :title="menuItem?.title"
-              @child-toggled="
-                (event) => onClickChildToggle(event, menuItem.id, 1)
-              "
-            />
-
-            <ul
-              v-if="menuItem?.childs.length > 0"
-              :id="`menuChildList-${menuItem.id}`"
-              class="nav-menu__child-list hidden"
+            <li
+              :id="`menuChildItem-${menuItem?.id}`"
+              class="nav-menu__item nav-menu__item--child"
+              @click="onClickNavLink"
             >
-              <li
-                :id="`menuChildItem-${menuItem?.id}`"
-                class="nav-menu__item nav-menu__item--child"
-                @click="onClickNavLink"
+              <mega-menu-link :target="menuItem?.slug" title="Übersicht" />
+            </li>
+
+            <li
+              v-for="(childItem, childIndex) in menuItem.childs"
+              :id="`menuChildItem-${childItem?.id}`"
+              :key="childIndex"
+              class="nav-menu__item nav-menu__item--child"
+            >
+              <mega-menu-link
+                v-if="childItem?.childs.length === 0"
+                :target="childItem?.slug"
+                :title="childItem?.title"
+                @link-click="onClickNavLink"
+              />
+
+              <mega-menu-child-toggle
+                v-else
+                :title="childItem?.title"
+                @child-toggled="
+                  (event) => onClickChildToggle(event, childItem.id, 2)
+                "
+              />
+
+              <ul
+                v-if="childItem?.childs.length > 0"
+                :id="`menuChildChildList-${childItem.id}`"
+                :class="[
+                  'nav-menu__child-list',
+                  'nav-menu__child-list--childs',
+                  'hidden'
+                ]"
               >
-                <mega-menu-link :target="menuItem?.slug" title="Übersicht" />
-              </li>
-
-              <li
-                v-for="(childItem, childIndex) in menuItem.childs"
-                :id="`menuChildItem-${childItem?.id}`"
-                :key="childIndex"
-                class="nav-menu__item nav-menu__item--child"
-              >
-                <mega-menu-link
-                  v-if="childItem?.childs.length === 0"
-                  :target="childItem?.slug"
-                  :title="childItem?.title"
-                  @link-click="onClickNavLink"
-                />
-
-                <mega-menu-child-toggle
-                  v-else
-                  :title="childItem?.title"
-                  @child-toggled="
-                    (event) => onClickChildToggle(event, childItem.id, 2)
-                  "
-                />
-
-                <ul
-                  v-if="childItem?.childs.length > 0"
-                  :id="`menuChildChildList-${childItem.id}`"
-                  :class="[
-                    'nav-menu__child-list',
-                    'nav-menu__child-list--childs',
-                    'hidden'
-                  ]"
+                <li
+                  :id="`menuChildItem-${childItem?.id}`"
+                  class="nav-menu__item nav-menu__item--child"
+                  @click="onClickNavLink"
                 >
-                  <li
-                    :id="`menuChildItem-${childItem?.id}`"
-                    class="nav-menu__item nav-menu__item--child"
-                    @click="onClickNavLink"
-                  >
-                    <mega-menu-link
-                      :target="childItem?.slug"
-                      title="Übersicht"
-                    />
-                  </li>
+                  <mega-menu-link
+                    :target="childItem?.slug"
+                    title="Übersicht"
+                  />
+                </li>
 
-                  <li
-                    v-for="(
-                      childChildItem, childChildIndex
-                    ) in childItem.childs"
-                    :id="`menuChildItem-${childChildItem?.id}`"
-                    :key="childChildIndex"
-                    class="nav-menu__item nav-menu__item--child"
-                    @click="onClickNavLink"
-                  >
-                    <mega-menu-link
-                      :target="childChildItem?.slug"
-                      :title="childChildItem?.title"
-                    />
-                  </li>
-                </ul>
-              </li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-
-      <div v-else class="nav-menu__error">
-        Menu not found
-      </div>
+                <li
+                  v-for="(
+                    childChildItem, childChildIndex
+                  ) in childItem.childs"
+                  :id="`menuChildItem-${childChildItem?.id}`"
+                  :key="childChildIndex"
+                  class="nav-menu__item nav-menu__item--child"
+                  @click="onClickNavLink"
+                >
+                  <mega-menu-link
+                    :target="childChildItem?.slug"
+                    :title="childChildItem?.title"
+                  />
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
     </div>
-  </client-only>
+
+    <div v-else class="nav-menu__error">
+      Menu not found
+    </div>
+  </div>
 </template>
 
 <script setup>

@@ -56,7 +56,7 @@ const toggleTooltipText = computed(() => {
 
 const speech = useSpeechSynthesis(
   textToRead,
-  { voice, pitch: 1, rate: 1.15, lang: 'de-DE' },
+  { voice, pitch: 1, rate: 1, lang: 'de-DE' },
 )
 
 onMounted(() => {
