@@ -55,7 +55,7 @@ const isDebugEnabled = enableDebug == '1' ? true : false
  * https://nuxt.com/docs/api/configuration/nuxt-config
  */
 export default defineNuxtConfig({
-  linkChecker: { failOn404: false, trailingSlashes: false },
+  linkChecker: { failOn404: false, trailingSlashes: true },
   devtools: {
     enabled: isDev,
   },
