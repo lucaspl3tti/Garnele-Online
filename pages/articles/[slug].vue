@@ -86,15 +86,6 @@
 
             <div class="more-on-topic__topics">
               <nuxt-link
-                v-for="(category, index) in articleCategories"
-                :key="index"
-                class="keyword keyword--category"
-                :to="`/categories/${category}`"
-              >
-                {{ category.name }}
-              </nuxt-link>
-
-              <nuxt-link
                 v-for="keyword in keywords"
                 :key="keyword.id"
                 class="keyword keyword--tag"
@@ -150,7 +141,6 @@ const lastModified = ref('')
 const lastModifiedTime = ref('')
 const readTime = ref('')
 const categories = ref([])
-const articleCategories = ref([])
 const mainCategory = ref({})
 
 const breadcrumbItems = ref([])
@@ -217,7 +207,6 @@ const siteMeta = await getSeoData(fetchData)
 await handleResponseData(fetchData, true)
 await calculateLastModifiedTime()
 await getBreadcrumbData()
-await getPostCategories()
 
 onMounted(async () => {
   if (fetchData.type === 'page') {
@@ -291,18 +280,6 @@ async function getPostKeywords(data) {
   }
 
   keywords.value = [...foundTags]
-}
-
-async function getPostCategories() {
-  const allCategories = categories.value
-  const foundCategories = []
-
-  for (const categoryId of allCategories) {
-    const category = await $fetch(`${apiBase}/wp/v2/categories/${categoryId}`)
-    foundCategories.push(category)
-  }
-
-  articleCategories.value = [...foundCategories]
 }
 
 async function handleResponseData(data, isServerResponse = false) {
