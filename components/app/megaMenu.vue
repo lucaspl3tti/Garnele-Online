@@ -48,7 +48,9 @@ const headerMain = ref('')
 
 const toggled = ref(false)
 
-onClickOutside(headerMain, () => handleClickOutside())
+onMounted(() => {
+  onClickOutside(headerMain, () => handleClickOutside())
+})
 
 function onToggledMenu() {
   toggled.value = !toggled.value
@@ -56,6 +58,8 @@ function onToggledMenu() {
 
 function closeMenu() {
   toggled.value = false
+
+  if (!headerMain.value) return
 
   const toggleElement = headerMain.value.querySelector('.mega-menu-toggle')
   toggleElement.classList.remove('toggled')
@@ -83,7 +87,7 @@ function onMenuItemClicked() {
     width: 100vw;
     max-width: 100%;
     height: 70px;
-    background-color: $color-primary;
+    background: $gradient-primary;
     color: $color-white;
     box-shadow: 0 2px 6px 0 rgba($color: $color-black, $alpha: 0.5);
 

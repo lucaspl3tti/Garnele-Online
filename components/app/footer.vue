@@ -33,9 +33,7 @@
                   <span class="hover-underline">
                     {{ item.copy }}
                   </span>
-                  <client-only>
-                    <go-icon name="arrow-right" pack="bi" size="24" />
-                  </client-only>
+                  <go-icon name="arrow-right" pack="bi" size="24" />
                 </nuxt-link>
               </li>
             </ul>
@@ -93,7 +91,7 @@ function placeholder() {}
   padding: spacing(12) 0;
   width: 100vw;
   max-width: 100%;
-  background-color: $color-primary;
+  background: $gradient-primary-reversed;
   color: $color-white;
   box-shadow: inset 0 2px 6px 0 rgba($color: $color-black, $alpha: 0.5);
 
