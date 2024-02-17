@@ -157,6 +157,17 @@ async function handleClickOutside(event) {
       .btn {
         .nuxt-icon {
           margin-left: spacing(2);
+          transform: scale(1);
+
+          svg {
+            top: -3px;
+          }
+        }
+
+        &:hover {
+          .nuxt-icon {
+            transform: scale(1.2);
+          }
         }
       }
     }

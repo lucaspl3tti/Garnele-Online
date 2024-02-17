@@ -82,6 +82,10 @@ function onClickTocItem(id) {
   padding: 0;
   margin: 0;
 
+  a {
+    cursor: pointer;
+  }
+
   // &__item {
   //   &--sublist {
   //     margin-bottom: spacing(3);

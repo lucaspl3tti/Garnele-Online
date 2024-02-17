@@ -1,6 +1,8 @@
 // default colors
 $color-white: #f8f7fd;
-$color-black: #161618;
+$color-black: #0f0f0f;
+
+$color-theme-dark-background: #071815;
 
 // primary color variants
 $color-primary-dark: #04271e;
@@ -15,6 +17,10 @@ $color-primary-700: #267345;
 $color-primary-500: #3f7345;
 $color-primary-400: #519259;
 
+$color-theme-dark-primary-dark: #021914;
+$color-theme-dark-primary: #05372a;
+$color-theme-dark-primary-light: #084837;
+
 // secondary color variants
 $color-secondary: #8e6d33;
 
@@ -23,6 +29,12 @@ $color-secondary-600: $color-secondary;
 $color-secondary-500: #BF9742;
 $color-secondary-400: #E6B325;
 $color-secondary-300: #F3C892;
+
+$color-theme-dark-secondary-dark: #403013;
+$color-theme-dark-secondary: #61481C;
+$color-theme-dark-secondary-light: #8e6d33;
+
+$color-theme-dark-secondary-400: #c89814;
 
 // tertiary color variants
 $color-tertiary: #395144;
@@ -61,6 +73,10 @@ $tooltip-background-color: rgba(
 /* SCSS Gradient */
 $gradient-primary: linear-gradient(210deg, $color-primary-dark 0%, $color-primary 25%, $color-primary 65%, $color-primary-light 100%);
 $gradient-primary-reversed: linear-gradient(135deg, $color-primary-dark 0%, $color-primary 25%, $color-primary 65%, $color-primary-light 100%);
+
+$gradient-theme-dark-primary: linear-gradient(210deg, $color-theme-dark-primary-dark 0%, $color-theme-dark-primary 25%, $color-theme-dark-primary 65%, $color-theme-dark-primary-light 100%);
+$gradient-theme-dark-primary-reversed: linear-gradient(135deg, $color-theme-dark-primary-dark 0%, $color-theme-dark-primary 25%, $color-theme-dark-primary 65%, $color-theme-dark-primary-light 100%);
+
 $gradient-top: linear-gradient(0deg, #83781bff, #95b46aff, #709255ff, #3e5622ff, #172815ff);
 $gradient-right: linear-gradient(90deg, #83781bff, #95b46aff, #709255ff, #3e5622ff, #172815ff);
 $gradient-bottom: linear-gradient(180deg, #83781bff, #95b46aff, #709255ff, #3e5622ff, #172815ff);

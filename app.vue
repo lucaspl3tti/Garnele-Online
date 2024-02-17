@@ -1,6 +1,5 @@
 <template>
   <div>
-    <nuxt-loading-indicator />
     <seo-kit />
 
     <nuxt-layout />

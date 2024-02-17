@@ -72,6 +72,10 @@ const newWindowParams = 'menubar=no,toolbar=no,status=no,width=570,height=570'
 const copySuccessfull = ref(false)
 const showNotification = ref(false)
 
+watch(() => copySuccessfull.value, (newValue) => {
+  if (newValue.value) showNotification.value = true
+})
+
 function onClickSocialShareItem(index) {
   const clickedItem = properties.networks[index]
 
@@ -103,7 +107,6 @@ async function onCopyLinkClick() {
   await copy(url)
 
   copySuccessfull.value = copied
-  showNotification.value = true
 }
 
 function onShareFacebookClick() {

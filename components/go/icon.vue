@@ -8,20 +8,19 @@
       :style="`width: ${size}px; height: ${size}px; color: ${color};`"
     />
 
-    <span
-      v-else
-      :class="['nuxt-icon', 'nuxt-icon--custom', ...getIconClasses()]"
-      :style="`width: ${size}px; height: ${size}px;`"
-    >
-      <client-only>
+    <client-only v-else>
+      <span
+        :class="['nuxt-icon', 'nuxt-icon--custom', ...getIconClasses()]"
+        :style="`width: ${size}px; height: ${size}px;`"
+      >
         <icon
           :name="`${pack}:${name}`"
           :size="size"
           :color="color"
           :style="`width: ${size}px; height: ${size}px;`"
         />
-      </client-only>
-    </span>
+      </span>
+    </client-only>
   </span>
 </template>
 

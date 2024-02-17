@@ -455,6 +455,7 @@ function getRouterOptions(to, paddingTop) {
 
       &__toggle {
         cursor: pointer;
+        transition: color $animation-speed;
 
         &:hover {
           color: $color-secondary;

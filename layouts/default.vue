@@ -1,10 +1,9 @@
 <template>
-  <div>
+  <div class="go-page-wrapper">
     <div>
       <app-mega-menu />
 
       <b-container class="main-container">
-        <!-- <slot /> -->
         <nuxt-page @page-loaded="onPageLoaded" />
       </b-container>
 
@@ -16,18 +15,49 @@
     <!-- @TODO: Research error handling in nuxt3 before finally implementing -->
     <!-- <app-error /> -->
 
-    <client-only>
-      <teleport to="body">
+    <teleport to="body">
+      <nuxt-loading-indicator />
+
+      <client-only>
         <app-loading-indicator :is-page-loading="isPageLoading" />
-      </teleport>
-    </client-only>
+      </client-only>
+    </teleport>
   </div>
 </template>
 
 <script setup>
+// import { useColorMode as useVueUseColorMode } from '@vueuse/core'
+
 const runtimeConfig = useRuntimeConfig().public
 const isDevEnvironment = runtimeConfig.isDev
 const isPageLoading = ref(true)
+
+
+const colorMode = useColorMode()
+// const { system, store } = colorMode.value
+
+// if (!system || !store) {
+//   if (system && !store) {
+//     colorMode.value = system.value
+//   }
+
+//   if (!system && store) {
+//     colorMode.value = store.value
+//   }
+
+//   if (!system && !store) {
+//     colorMode.value = 'auto'
+//   }
+// }
+
+// useHead({
+//   bodyAttrs: {
+//     // class: colorMode.value === 'dark' ? 'go-theme-dark' : 'go-theme-light'
+//     class: computed(() => {
+//       return `go-theme-${colorMode.value}`
+//     }),
+//   },
+// })
 
 function onPageLoaded() {
   // @DEBUG: log if page has loaded on dev environment

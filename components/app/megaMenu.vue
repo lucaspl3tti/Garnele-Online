@@ -23,6 +23,10 @@
             <go-search @toggled="closeMenu" />
           </div>
 
+          <div v-if="isDarkModeEnabled" class="header-main__theme-switch">
+            <go-theme-switch />
+          </div>
+
           <div class="header-main__toggle">
             <mega-menu-toggle @toggled="onToggledMenu" />
           </div>
@@ -44,6 +48,8 @@
 </template>
 
 <script setup>
+const runtimeConfig = useRuntimeConfig().public
+const { isDarkModeEnabled} = runtimeConfig
 const headerMain = ref('')
 
 const toggled = ref(false)

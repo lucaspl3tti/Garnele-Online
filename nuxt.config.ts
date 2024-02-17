@@ -41,12 +41,14 @@ const graphqlUrl = env.GRAPHQL_URL
 const siteUrl = env.APP_URL
 const environment = env.APP_ENV
 const enableDebug = env.ENABLE_DEBUG
+const enableDarkTheme = env.ENABLE_DARK_THEME
 
 /**
  * Config data
  */
-const isDev = environment === 'dev' ? true : false
-const isDebugEnabled = enableDebug == '1' ? true : false
+const isDev = environment === 'dev'
+const isDebugEnabled = enableDebug == '1'
+const isDarkModeEnabled = enableDarkTheme == '1'
 
 /**
  * Define garnele-online project nuxt config and settings
@@ -77,6 +79,7 @@ export default defineNuxtConfig({
       graphqlUrl,
       siteUrl,
       isDev,
+      isDarkModeEnabled,
       maxArticlesCount: articleRouteCount,
       siteName: 'Garnele-Online.de',
       siteDescription:
@@ -142,7 +145,7 @@ export default defineNuxtConfig({
       ],
     },
 
-    rootId: 'nuxt-app',
+    rootId: 'garnele-online',
   },
 
   site: {
@@ -167,6 +170,7 @@ export default defineNuxtConfig({
     'bootstrap-vue-next/nuxt',
     'nuxt-icon',
     'nuxt-icons',
+    '@nuxtjs/color-mode',
     '@nuxtjs/device',
     '@nuxt/devtools',
     '@nuxtjs/eslint-module',
@@ -176,8 +180,22 @@ export default defineNuxtConfig({
 
   css: ['bootstrap/dist/css/bootstrap.css', '~/assets/scss/main.scss'],
 
+  // isDarkModeEnabled
+  colorMode: {
+    // default value of $colorMode.preference
+    preference: isDarkModeEnabled ? 'system' : 'light',
+
+    // fallback value if not system preference found
+    fallback: 'light',
+
+    // other config options
+    classPrefix: 'go-theme-',
+    classSuffix: '',
+    storageKey: 'nuxt-color-mode',
+  },
+
   device: {
-    refreshOnResize: true
+    refreshOnResize: true,
   },
 
   eslint: {
