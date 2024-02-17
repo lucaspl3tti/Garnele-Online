@@ -38,14 +38,16 @@
       </template>
     </b-card>
 
-    <go-badge
-      v-if="isNewlyPublished"
-      variant="danger"
-      is-notification
-      text-indicator
-    >
-      Neu
-    </go-badge>
+    <client-only>
+      <go-badge
+        v-if="isNewlyPublished"
+        variant="danger"
+        is-notification
+        text-indicator
+      >
+        Neu
+      </go-badge>
+    </client-only>
   </article>
 </template>
 
