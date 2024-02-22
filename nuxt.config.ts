@@ -57,7 +57,7 @@ const isDarkModeEnabled = enableDarkTheme == '1'
  * https://nuxt.com/docs/api/configuration/nuxt-config
  */
 export default defineNuxtConfig({
-  linkChecker: { failOn404: false, trailingSlashes: true },
+  linkChecker: { enabled: false },
   devtools: {
     enabled: isDev,
   },
