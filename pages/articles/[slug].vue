@@ -219,7 +219,11 @@ onMounted(async () => {
   replaceWpBtns(mainElement.value)
   addLinkStyling(mainElement.value)
 
-  text.value = articleElement.value.textContent
+  text.value = `
+    ${removeHtmlTags(title.value)}
+    ${removeHtmlTags(excerpt.value)}
+    ${articleElement.value.textContent}
+  `
   readTime.value = calculateReadtime(html.value)
   emit('page-loaded')
 })

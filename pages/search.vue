@@ -16,6 +16,7 @@
           additional-class="search-results__articles"
           error-homepage-wording="Beiträge"
           show-article-count
+          is-search-page
         />
       </div>
     </div>

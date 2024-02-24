@@ -100,12 +100,11 @@ function checkIfArticleIsNew() {
     height: 100%;
     background-color: $color-white;
     border: 0 solid $color-gray-400;
-    border-radius: 8px;
-    box-shadow: 0 0 6px 0 rgba($color: $color-black, $alpha: 0.35);
+    border-radius: 0;
+    box-shadow: 0 2px 6px 0 rgba($color: $color-black, $alpha: 0.35);
 
     &-img {
-      border-top-left-radius: 8px;
-      border-top-right-radius: 8px;
+      border-radius: 0;
       aspect-ratio: 16/9;
       object-fit: cover;
     }
@@ -135,6 +134,7 @@ function checkIfArticleIsNew() {
       border: 0;
       background-color: $color-white;
       padding: spacing(2) spacing(4) spacing(4);
+      border-radius: 0;
     }
   }
 

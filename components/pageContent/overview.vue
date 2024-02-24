@@ -84,7 +84,7 @@ const properties = defineProps({
 
   articlesPerRequest: {
     type: [Number, String],
-    default: 50,
+    default: 30,
   },
 
   additionalRequestOptions: {
@@ -186,28 +186,7 @@ onMounted(async () => {
 })
 
 watch(activeFilter, async (newValue) => {
-  switch (newValue.key) {
-    case 'newest':
-      filterArticleByDate('newest')
-      break
-    case 'oldest':
-      filterArticleByDate('oldest')
-      break
-    case 'title-a2z':
-      filterArticlesByTitle('a2z')
-      break
-    case 'title-z2a':
-      filterArticlesByTitle('z2a')
-      break
-    case 'readTimeDescending':
-      filterArticlesByReadTime('desc')
-      break
-    case 'readTimeAscending':
-      filterArticlesByReadTime('asc')
-      break
-    default:
-      break
-  }
+  filterArticles(newValue)
 })
 
 function handleResponseData(data, isLoadMore = false) {
@@ -268,6 +247,31 @@ function filterArticleByDate(sortType) {
   newsArticles.value = [...articlesToSort]
 }
 
+async function filterArticles(filter) {
+  switch (filter.key) {
+    case 'newest':
+      filterArticleByDate('newest')
+      break
+    case 'oldest':
+      filterArticleByDate('oldest')
+      break
+    case 'title-a2z':
+      filterArticlesByTitle('a2z')
+      break
+    case 'title-z2a':
+      filterArticlesByTitle('z2a')
+      break
+    case 'readTimeDescending':
+      filterArticlesByReadTime('desc')
+      break
+    case 'readTimeAscending':
+      filterArticlesByReadTime('asc')
+      break
+    default:
+      break
+  }
+}
+
 function filterArticlesByTitle(sortType) {
   const articlesToSort = newsArticles.value
 
@@ -309,6 +313,7 @@ async function onClickLoadMoreArticles() {
   responseLength.value = fetchData.length
 
   await handleResponseData(fetchData, isLoadingMore.value)
+  filterArticles(activeFilter.value)
 }
 </script>
 

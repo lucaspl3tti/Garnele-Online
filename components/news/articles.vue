@@ -68,6 +68,11 @@ const properties = defineProps({
     type: Boolean,
     default: false,
   },
+
+  isSearchPage: {
+    type: Boolean,
+    default: false,
+  },
 })
 
 const runtimeConfig = useRuntimeConfig()
@@ -81,6 +86,8 @@ const description = computed(() => {
 
   if (properties.isAllArticlesPage) {
     text = `${articlesCount} ${wording} von ${maxArticles} Beiträgen geladen`
+  } else if (properties.isSearchPage) {
+    text = `${articlesCount} ${wording} gefunden`
   } else {
     text = `${articlesCount} ${wording} geladen`
   }

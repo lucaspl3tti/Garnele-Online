@@ -42,6 +42,7 @@ const siteUrl = env.APP_URL
 const environment = env.APP_ENV
 const enableDebug = env.ENABLE_DEBUG
 const enableDarkTheme = env.ENABLE_DARK_THEME
+const enableLinkChecker = env.ENABLE_LINK_CHECKER
 
 /**
  * Config data
@@ -49,6 +50,7 @@ const enableDarkTheme = env.ENABLE_DARK_THEME
 const isDev = environment === 'dev'
 const isDebugEnabled = enableDebug == '1'
 const isDarkModeEnabled = enableDarkTheme == '1'
+const isLinkCheckerEnabled = enableLinkChecker == '1'
 
 /**
  * Define garnele-online project nuxt config and settings
@@ -58,9 +60,12 @@ const isDarkModeEnabled = enableDarkTheme == '1'
  */
 export default defineNuxtConfig({
   linkChecker: {
-    failOn404: false,
+    enabled: isLinkCheckerEnabled,
+    failOnError: false,
     skipInspections: ['trailing-slash'],
+    showLiveInspections: false,
   },
+
   devtools: {
     enabled: isDev,
   },
@@ -173,6 +178,7 @@ export default defineNuxtConfig({
     'bootstrap-vue-next/nuxt',
     'nuxt-icon',
     'nuxt-icons',
+    'nuxt-link-checker',
     '@nuxtjs/color-mode',
     '@nuxtjs/device',
     '@nuxt/devtools',
