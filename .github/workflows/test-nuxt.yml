@@ -1,0 +1,21 @@
+name: Test the changes
+
+on:
+  pull_request:
+    branches:
+    - main
+
+jobs:
+  # Build job
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18.17.1"
+          cache: ${{ steps.detect-package-manager.outputs.manager }}
+      - name: Install dependencies
+        run: npm ci --prefer-offline --no-audit
+      - name: Test all changes
+        run: npm run prepare && npm run lint
