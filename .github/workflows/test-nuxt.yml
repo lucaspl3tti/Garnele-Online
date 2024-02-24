@@ -16,6 +16,6 @@ jobs:
           node-version: "18.17.1"
           cache: ${{ steps.detect-package-manager.outputs.manager }}
       - name: Install dependencies
-        run: npm ci --prefer-offline --no-audit
+        run: npm i
       - name: Test all changes
         run: npm run prepare && npm run lint
