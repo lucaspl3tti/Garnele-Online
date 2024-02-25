@@ -145,7 +145,7 @@ function handleCategoriesResponse(data) {
       height: 100%;
       background-color: $color-white;
       border: 0 solid $color-gray-400;
-      border-radius: 8px;
+      border-radius: 0;
       box-shadow: 0 0 6px 0 rgba($color: $color-black, $alpha: 0.35);
 
       &-footer {
