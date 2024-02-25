@@ -222,6 +222,7 @@ function onClickDropdownItem(index, key) {
     display: block;
     width: 100%;
     min-width: 0;
+    border-radius: 0;
     z-index: $z-fixed - 10;
     transition: opacity $animation-speed !important;
 

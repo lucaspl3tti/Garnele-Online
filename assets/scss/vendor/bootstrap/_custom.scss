@@ -1,9 +1,11 @@
 .b-toast {
   .toast {
+    border-radius: 0;
     background-color: rgba(var(--bs-body-bg-rgb), 1);
   }
 
   .toast-header {
+    border-radius: 0;
     background-color: $color-success;
   }
 }

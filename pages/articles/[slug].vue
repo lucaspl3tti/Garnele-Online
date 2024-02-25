@@ -27,7 +27,7 @@
                   <span class="create-date">{{ createDate }}</span>
                   <client-only>
                     <span class="read-time">
-                      | Lesezeit: {{ readTime }}min
+                      | {{ readTime }}min Lesezeit
                     </span>
                   </client-only>
                   <span class="last-modified">
@@ -513,7 +513,7 @@ function getRouterOptions(to, paddingTop) {
     .keyword {
       margin: 0;
       border: 1px solid $color-secondary;
-      border-radius: 15px;
+      border-radius: 50px;
       padding: spacing(1) spacing(4);
       background-color: $color-secondary;
       color: $color-white;
