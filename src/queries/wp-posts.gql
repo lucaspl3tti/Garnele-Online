@@ -1,0 +1,86 @@
+# Retrieve posts of specified amount
+query GetWpPosts($amount: Int = 50, $after: String = null) {
+  posts(
+    where: {categoryNotIn: "22"},
+    first: $amount,
+    after: $after
+  ) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      ...postFields
+    }
+  }
+}
+
+# Retrieve posts by categoryId
+query GetWpPostsByCategory(
+  $categoryId: Int!,
+  $amount: Int = 50,
+  $after: String = null
+) {
+  posts(
+    where: {
+      categoryId: $categoryId,
+      categoryNotIn: "22",
+    },
+    first: $amount,
+    after: $after
+  ) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      ...postFields
+    }
+  }
+}
+
+# Retrieve posts by tagId
+query GetWpPostsByTag(
+  $tagId: String!,
+  $amount: Int = 50,
+  $after: String = null
+) {
+  posts(
+    where: {
+      tagId: $tagId,
+      categoryNotIn: "22",
+    },
+    first: $amount,
+    after: $after
+  ) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      ...postFields
+    }
+  }
+}
+
+# Search posts by value
+query SearchWpPosts($searchValue: String!, $amount: Int = 100) {
+  posts(
+    where: {
+      search: $searchValue,
+      categoryNotIn: "22",
+    },
+    first: $amount
+  ) {
+    nodes {
+      ...postFields
+    }
+  }
+}
+
+# Retrieve post by ID
+query GetWpPost($slug: ID!) {
+  post(id: $slug, idType: SLUG) {
+    ...postFields
+  }
+}

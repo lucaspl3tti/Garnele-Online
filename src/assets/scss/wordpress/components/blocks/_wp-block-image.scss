@@ -1,0 +1,42 @@
+.wp-block-image {
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  @include marginY(spacing(4));
+  @include marginX(0 !important);
+
+  &.alignleft,
+  &.aligncenter,
+  &.alignright {
+    display: flex;
+    flex-flow: column;
+    @include marginX(0 !important);
+  }
+
+  &.alignleft {
+    align-items: flex-start;
+  }
+
+  &.aligncenter {
+    align-items: center;
+  }
+
+  &.alignright {
+    align-items: flex-end;
+  }
+
+  :where([style*="border-width"]) {
+    border-style: solid;
+  }
+
+  img[class*="wp-image"] {
+    max-width: 100%;
+    height: auto;
+    vertical-align: bottom;
+  }
+}
+
+img[class*="wp-image-"] {
+  max-width: 100%;
+  height: auto;
+}

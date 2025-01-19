@@ -1,0 +1,128 @@
+body {
+  margin: 0;
+  background-color: $color-white;
+  color: $color-black;
+  font-family: $font-body;
+  font-size: $font-size-normal-mobile;
+}
+
+* {
+  scroll-margin-top: 90px;
+}
+
+.main-container {
+  min-height: calc(100vh - 296px);
+  @include paddingY(100px !important);
+}
+
+p {
+  a {
+    .nuxt-icon {
+      margin-right: spacing(1);
+    }
+  }
+}
+
+a {
+  color: $color-secondary;
+  text-decoration: none;
+  transition: color 0.2s;
+
+  .nuxt-icon {
+    position: relative;
+
+    svg {
+      transition: transform $animation-speed;
+    }
+  }
+
+  &:is(.link--light) {
+    color: $color-white;
+  }
+
+  &:active {
+    color: $color-secondary-300;
+  }
+
+  &:focus {
+    color: $color-secondary-400;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.hover-underline,
+.hover-underline--focus {
+  position: relative;
+  margin-bottom: 0;
+  background-image: linear-gradient(currentColor, currentColor); // stylelint-disable-line value-keyword-case
+  background-repeat: no-repeat;
+  background-position: 0% 100%;
+  background-size: 0% 2px;
+  text-decoration: none;
+  transition: background-size .3s;
+}
+
+.hover-underline {
+  &:hover,
+  &.show {
+    background-size: 100% 2px;
+  }
+}
+
+.error {
+  color: $color-error;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@include tablet-up {
+  body {
+    font-size: $font-size-normal;
+  }
+
+  .main-container {
+    min-height: calc(100vh - 314px);
+  }
+
+  a {
+    &:hover {
+      color: $color-secondary-700;
+      text-decoration: none;
+
+      .nuxt-icon svg {
+        transform: translateX(spacing(1));
+      }
+
+      .hover-underline::after {
+        transform: scaleX(1);
+        transform-origin: bottom left;
+      }
+    }
+  }
+}
+
+@include tablet-portrait-up {
+  .main-container {
+    min-height: calc(100vh - 218px);
+  }
+}
+
+@include desktop-up {
+  * {
+    scroll-margin-top: 110px;
+  }
+
+  .main-container {
+    @include paddingY(115px !important, 125px !important);
+  }
+}

@@ -1,0 +1,18 @@
+@import '@/assets/scss/abstracts/variables.scss';
+@import '~/node_modules/bootstrap/scss/bootstrap';
+@import '@/assets/scss/vendor/bootstrap/custom';
+
+// import wordpress styling ---> needs to be here, so it can be overwritten in other scss files
+@import '@/assets/scss/wordpress/wordpress.scss';
+
+// Import base styling
+@import '@/assets/scss/base/base';
+@import '@/assets/scss/base/typography';
+
+// import components
+@import '@/assets/scss/components/button';
+@import '@/assets/scss/components/card';
+@import '@/assets/scss/components/icons';
+
+// import themes
+@import '@/assets/scss/themes/dark';

@@ -1,77 +1,77 @@
 /**
- * import plugins
- */
-import svgLoader from 'vite-svg-loader'
-
-/**
  * import modules
  */
-import fs from 'fs'
-const filesystem = fs
+import { resolve } from 'path';
+import fs from 'fs';
+const filesystem = fs;
 
 /**
  * get nuxt routes
  */
-const routesFilepath = __dirname + '/serverMiddleware/nuxtRoutes.txt'
-let nuxtRoutes: Array<string> = []
+const routesFilepath = __dirname + '/serverMiddleware/nuxtRoutes.txt';
+let nuxtRoutes: Array<string> = [];
 
 // check if routes file exists
-const routesFileExists = filesystem.existsSync(routesFilepath) ? true : false
+const routesFileExists = filesystem.existsSync(routesFilepath) ? true : false;
 
-let articleRouteCount = 0
+let articleRouteCount = 0;
 
 if (routesFileExists) {
   const foundRoutes = filesystem
     .readFileSync(routesFilepath)
     .toString()
-    .split('\n')
-  nuxtRoutes = foundRoutes.filter((route: string) => route != '')
+    .split('\n');
+  nuxtRoutes = foundRoutes.filter((route: string) => route != '');
 
   articleRouteCount = [...nuxtRoutes].filter((route: string): boolean => {
-    return route.includes('/articles/')
-  }).length
+    return route.includes('/articles/');
+  }).length;
 }
 
 /**
  * .env data
  */
-const { env } = process
-const apiBase = env.API_URL
-const graphqlUrl = env.GRAPHQL_URL
-const siteUrl = env.APP_URL
-const environment = env.APP_ENV
-const enableDebug = env.ENABLE_DEBUG
-const enableDarkTheme = env.ENABLE_DARK_THEME
-const enableLinkChecker = env.ENABLE_LINK_CHECKER
+const { env } = process;
+const apiBase = env.API_URL;
+const graphqlUrl = env.GRAPHQL_URL;
+const siteUrl = env.APP_URL;
+const environment = env.APP_ENV;
+const enableDebug = env.ENABLE_DEBUG;
+const enableDarkTheme = env.ENABLE_DARK_THEME;
+const devServerPort = env.APP_DEV_SERVER_PORT;
 
 /**
  * Config data
  */
-const isDev = environment === 'dev'
-const isDebugEnabled = enableDebug == '1'
-const isDarkModeEnabled = enableDarkTheme == '1'
-const isLinkCheckerEnabled = enableLinkChecker == '1'
+const isDev = environment === 'dev';
+const isDebugEnabled = enableDebug == '1';
+const isDarkModeEnabled = enableDarkTheme == '1';
 
-/**
- * Define garnele-online project nuxt config and settings
- *
- * https://nuxt.com/docs/getting-started/configuration
- * https://nuxt.com/docs/api/configuration/nuxt-config
- */
+const siteTitle = 'Garnele-Online.de';
+const siteDescription = 'Das Online-Magazin für alle Bereiche der Süßwasser Aquaristik mit Fokus auf den Wirbellosen.'; // eslint-disable-line max-len
+const siteDefaultLanguage = 'de-DE';
+const appColor = '#064635';
+
+// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  linkChecker: {
-    enabled: isLinkCheckerEnabled,
-    failOnError: false,
-    skipInspections: ['trailing-slash'],
-    showLiveInspections: false,
-  },
-
-  devtools: {
-    enabled: isDev,
-  },
-
+  // nuxt general config
+  compatibilityDate: '2024-11-01',
+  devtools: { enabled: isDev },
   debug: isDebugEnabled,
+  devServer: {
+    port: Number(devServerPort) || 3000,
+  },
 
+  srcDir: resolve(__dirname, './src'),
+  serverDir: resolve(__dirname, './server'),
+
+  alias: {
+    '~': resolve(__dirname, './'),
+    '@': resolve(__dirname, './src'),
+    '@helper': resolve(__dirname, './src/helpers/helper'),
+  },
+
+  // nitro config
   nitro: {
     prerender: {
       crawlLinks: true,
@@ -80,19 +80,32 @@ export default defineNuxtConfig({
     },
   },
 
+  // vite config
+  vite: {
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData: '@use "sass:map"; @use "sass:color"; @use "sass:meta"; @use "sass:list"; @import "@/assets/scss/abstracts/variables.scss";', // eslint-disable-line max-len
+          quietDeps: true,
+        },
+      },
+    },
+  },
+
+  // config of the app
   runtimeConfig: {
     // Keys within public, will be also exposed to the client-side
     public: {
       apiBase,
       graphqlUrl,
+      GQL_HOST: graphqlUrl,
       siteUrl,
       isDev,
       isDarkModeEnabled,
       maxArticlesCount: articleRouteCount,
-      siteName: 'Garnele-Online.de',
-      siteDescription:
-        'Das Online-Magazin für alle Bereiche der Süßwasser Aquaristik mit Fokus auf den Wirbellosen.', // eslint-disable-line
-      language: 'de-DE',
+      siteName: siteTitle,
+      siteDescription,
+      language: siteDefaultLanguage,
       titleSeparator: '-',
     },
   },
@@ -100,23 +113,22 @@ export default defineNuxtConfig({
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
-      htmlAttrs: { lang: 'de' },
+      htmlAttrs: { lang: siteDefaultLanguage },
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1',
-      title: 'Garnele-Online.de',
+      title: siteTitle,
       meta: [
         {
           name: 'description',
-          content:
-            'Das Online-Magazin für alle Bereiche der Süßwasser Aquaristik mit Fokus auf den Wirbellosen.', // eslint-disable-line
+          content: siteDescription,
         },
         {
           name: 'msapplication-TileColor',
-          content: '#064635',
+          content: appColor,
         },
         {
           name: 'theme-color',
-          content: '#064635',
+          content: appColor,
         },
         {
           property: 'og:image',
@@ -148,7 +160,7 @@ export default defineNuxtConfig({
         {
           rel: 'mask-icon',
           href: '/safari-pinned-tab.svg',
-          color: '#064635',
+          color: appColor,
         },
       ],
     },
@@ -156,40 +168,39 @@ export default defineNuxtConfig({
     rootId: 'garnele-online',
   },
 
-  site: {
-    indexable: !isDev,
-    url: siteUrl,
-    name: 'Garnele-Online.de',
-  },
-
-  vite: {
-    css: {
-      preprocessorOptions: {
-        scss: {
-          additionalData: '@import "~/assets/scss/abstracts/variables.scss";',
-        },
+  components: {
+    dirs: [
+      '@/components',
+      {
+        path: '~/node_modules/@stefanobartoletti/nuxt-social-share/dist/runtime', // eslint-disable-line max-len
+        extensions: ['vue'],
+        prefix: 'Nuxt',
       },
-    },
-
-    plugins: [svgLoader()],
+    ],
   },
 
+  imports: {
+    dirs: [ 'composables/**' ],
+  },
+
+  css: ['bootstrap/dist/css/bootstrap.css', '@/assets/scss/main.scss'],
+
+  // modules and module configs
   modules: [
-    'bootstrap-vue-next/nuxt',
-    'nuxt-icon',
-    'nuxt-icons',
-    'nuxt-link-checker',
-    '@nuxtjs/color-mode',
-    '@nuxtjs/device',
-    '@nuxt/devtools',
-    '@nuxtjs/eslint-module',
-    '@stefanobartoletti/nuxt-social-share',
-    '@vueuse/nuxt',
+   '@bootstrap-vue-next/nuxt',
+   '@nuxtjs/color-mode',
+   '@nuxtjs/device',
+   '@nuxt/eslint',
+   '@nuxt/icon',
+   '@nuxtjs/seo',
+   '@nuxtjs/stylelint-module',
+   '@stefanobartoletti/nuxt-social-share',
+   '@vueuse/nuxt',
+   'nuxt-icons',
+   'nuxt-graphql-client',
+   'nuxt-typed-router',
   ],
 
-  css: ['bootstrap/dist/css/bootstrap.css', '~/assets/scss/main.scss'],
-
-  // isDarkModeEnabled
   colorMode: {
     // default value of $colorMode.preference
     preference: isDarkModeEnabled ? 'system' : 'light',
@@ -207,9 +218,20 @@ export default defineNuxtConfig({
     refreshOnResize: true,
   },
 
-  eslint: {
-    lintOnStart: false,
+  eslint: {},
+
+  site: {
+    indexable: !isDev,
+    url: siteUrl,
+    name: 'Garnele-Online.de',
   },
 
-  extends: ['nuxt-seo-kit'],
-})
+  socialShare: {
+    baseUrl: siteUrl,
+    styled: false,
+  },
+
+  stylelint: {
+    failOnError: false,
+  },
+});

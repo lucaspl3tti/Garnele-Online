@@ -1,0 +1,49 @@
+.wp-block-media-text {
+  display: grid;
+  grid-template-rows: auto;
+  grid-template-columns: 50% 1fr;
+  box-sizing: border-box;
+  margin: spacing(6) 0;
+  direction: ltr;
+
+  .wp-block-media-text__media {
+    grid-row: 1;
+    grid-column: 1;
+    align-self: center;
+    margin: 0;
+
+    img {
+      width: 100%;
+      max-width: unset;
+      height: auto;
+      vertical-align: middle;
+    }
+  }
+
+  .wp-block-media-text__content {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: center;
+    padding: 0 8%;
+    direction: ltr;
+    word-break: break-word;
+  }
+}
+
+@include phone-only {
+  .wp-block-media-text {
+    &.is-stacked-on-mobile {
+      grid-template-columns: 100% !important;
+
+      .wp-block-media-text__media {
+        grid-row: 1;
+        grid-column: 1;
+      }
+
+      .wp-block-media-text__content {
+        grid-row: 2;
+        grid-column: 1;
+      }
+    }
+  }
+}
