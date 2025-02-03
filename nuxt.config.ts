@@ -202,7 +202,6 @@ export default defineNuxtConfig({
    '@stefanobartoletti/nuxt-social-share',
    '@vueuse/nuxt',
    'nuxt-icons',
-   'nuxt-graphql-middleware',
    'nuxt-typed-router',
   ],
 
@@ -224,10 +223,6 @@ export default defineNuxtConfig({
   },
 
   eslint: {},
-
-  graphqlMiddleware: {
-    graphqlEndpoint: graphqlUrl,
-  },
 
   site: {
     indexable: !isDev,
