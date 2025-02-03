@@ -59,7 +59,12 @@ export default defineNuxtConfig({
   devtools: { enabled: isDev },
   debug: isDebugEnabled,
   devServer: {
+    host: 'garnele-online-2025.internal.jls',
     port: Number(devServerPort) || 3000,
+    https: {
+      key: './ssl/localhost-key.pem',
+      cert: './ssl/localhost.pem',
+    },
   },
 
   srcDir: resolve(__dirname, './src'),
@@ -197,7 +202,7 @@ export default defineNuxtConfig({
    '@stefanobartoletti/nuxt-social-share',
    '@vueuse/nuxt',
    'nuxt-icons',
-   'nuxt-graphql-client',
+   'nuxt-graphql-middleware',
    'nuxt-typed-router',
   ],
 
@@ -219,6 +224,10 @@ export default defineNuxtConfig({
   },
 
   eslint: {},
+
+  graphqlMiddleware: {
+    graphqlEndpoint: graphqlUrl,
+  },
 
   site: {
     indexable: !isDev,

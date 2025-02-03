@@ -18,6 +18,8 @@ coverage
 .cache
 .output
 .env
+ssl
+**/*.pem
 
 # Editor directories and files
 .vscode/*
@@ -28,6 +30,7 @@ coverage
 *.njsproj
 *.sln
 *.sw?
+.stylelintcache
 
 # custom entries
 serverMiddleware/nuxtRoutes.txt
