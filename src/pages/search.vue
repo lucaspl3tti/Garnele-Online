@@ -32,16 +32,17 @@
 </template>
 
 <script setup lang="ts">
-import type { SearchWpPostsQuery } from '#gql';
-import type { GraphQLArticlesQueryFormatted } from '@/interfaces/api/graphql.interface'; // eslint-disable-line max-len
+import type { WpArticle } from '@/interfaces/api/api.interface';
 import type { FormattedArticle } from '@/interfaces/app/articles.interface';
 import type { LocationQueryValue } from 'vue-router';
 
 import { ArrayAccess } from '@helper/array-access.helper';
 
+const { apiBase } = useRuntimeConfig().public;
 const route = useRoute();
 const mainElement = ref();
 const searchTerm: Ref<string|LocationQueryValue[]> = ref('');
+const searchTermFormatted = ref('');
 const results: Ref<FormattedArticle[]> = ref([]);
 const error = ref(false);
 const isLoading = ref(true);
@@ -65,10 +66,13 @@ onMounted(async () => {
   }
 
   searchTerm.value = searchParam;
+  searchTermFormatted.value = decodeURIComponent(searchTerm.value)
+    .split('+')
+    .join(' ');
 
-  const resultsData = await GqlSearchWpPosts({
-    searchValue: searchTerm.value,
-  });
+  let searchRoute = `${apiBase}/wp/v2/posts?search=${searchTerm.value}`;
+  searchRoute += `&per_page=100&categories_exclude=22`;
+  const resultsData: WpArticle[] = await $fetch(searchRoute);
 
   await handleResultsResponse(resultsData);
   isLoading.value = false;
@@ -89,10 +93,7 @@ useHead({
   ],
 });
 
-function handleResultsResponse(response: SearchWpPostsQuery) {
-  const data: GraphQLArticlesQueryFormatted = transformGraphQLResponse(response); // eslint-disable-line max-len
-  const { posts } = data;
-
+function handleResultsResponse(posts: WpArticle[]) {
   if (!posts || posts.length === 0) {
     error.value = true;
     return;
@@ -101,7 +102,7 @@ function handleResultsResponse(response: SearchWpPostsQuery) {
   error.value = false;
 
   const foundArticles: FormattedArticle[] = [];
-  const articles = handleArticlesGqlData(posts);
+  const articles = handleArticlesData(posts);
   articles.forEach((article) => foundArticles.push(article));
 
   results.value = [...foundArticles];

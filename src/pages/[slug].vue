@@ -19,16 +19,16 @@
 </template>
 
 <script setup lang="ts">
-import type { GetWpPageQuery } from '#gql';
+import type { WpPage } from '@/interfaces/api/api.interface';
 import type { BreadcrumbItem } from '@/interfaces/components/misc.interface';
 import type { Meta } from '@unhead/vue';
 
+const { apiBase } = useRuntimeConfig().public;
 const route = useRoute();
 const { slug } = route.params as { slug: string };
 const mainElement = ref();
 const title = ref('');
 const excerpt = ref('');
-const type = ref('');
 const html = ref('');
 const lastModified = ref('');
 
@@ -44,7 +44,7 @@ if (slug === 'legal' || slug === 'privacy') {
 }
 
 const isServerFetch = !import.meta.client;
-const fetchData = await GqlGetWpPage({ slug: slug });
+const fetchData: WpPage = await $fetch(`${apiBase}/wuxt/v1/slug/${slug}`);
 const siteMeta: Meta[] = await getSeoData(fetchData);
 await handleResponseData(fetchData);
 
@@ -70,17 +70,15 @@ useHead({
   meta: [...siteMeta],
 });
 
-function getSeoData(response: GetWpPageQuery): Meta[] {
-  const data = response.pageBy;
-
+function getSeoData(data: WpPage): Meta[] {
   if (!data) {
     error.value = true;
     return [];
   }
 
-  if (data.title) {
-    title.value = removeHtmlTags(data.title);
-  }
+  title.value = isServerFetch
+    ? removeHtmlTags(data.title.rendered)
+    : decodeEntities(data.title.rendered);
 
   if (isLegalPage.value) {
     if (slug === 'legal') {
@@ -89,9 +87,9 @@ function getSeoData(response: GetWpPageQuery): Meta[] {
       excerpt.value = 'Datenschutzerklärung - Privacy Policy';
     }
   } else {
-    if (data.excerpt) {
-      excerpt.value = removeHtmlTags(data.excerpt);
-    }
+    excerpt.value = isServerFetch
+      ? removeHtmlTags(data.excerpt.rendered)
+      : decodeEntities(data.excerpt.rendered);
   }
 
 
@@ -107,9 +105,7 @@ function getSeoData(response: GetWpPageQuery): Meta[] {
   ];
 }
 
-function handleResponseData(response: GetWpPageQuery) {
-  const data = response.pageBy;
-
+function handleResponseData(data: WpPage) {
   if (!data) {
     error.value = true;
     return;
@@ -117,27 +113,17 @@ function handleResponseData(response: GetWpPageQuery) {
 
   error.value = false;
 
-  if (data.title) {
-    title.value = isServerFetch
-      ? removeHtmlTags(data.title)
-      : decodeEntities(data.title);
-  }
+  title.value = isServerFetch
+    ? removeHtmlTags(data.title.rendered)
+    : decodeEntities(data.title.rendered);
+  excerpt.value = isServerFetch
+    ? removeHtmlTags(data.excerpt.rendered)
+    : decodeEntities(data.excerpt.rendered);
+  html.value = data.content.rendered;
+  lastModified.value = data.modified;
 
-  if (data.excerpt) {
-    excerpt.value = isServerFetch
-      ? removeHtmlTags(data.excerpt)
-      : decodeEntities(data.excerpt);
+  if (!isServerFetch) {
+    isLoading.value = false;
   }
-
-  if (data.content) {
-    html.value = data.content;
-  }
-
-  if (data.modified) {
-    lastModified.value = data.modified;
-  }
-
-  type.value = data.contentTypeName;
-  isLoading.value = false;
 }
 </script>

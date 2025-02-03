@@ -20,9 +20,10 @@
 </template>
 
 <script setup lang="ts">
-import type { GetWpPageQuery } from '#gql';
+import type { WpPage } from '@/interfaces/api/api.interface';
 import type { BreadcrumbItem } from '@/interfaces/components/misc.interface';
 
+const { apiBase } = useRuntimeConfig().public;
 const mainElement = ref();
 const title = ref('');
 const excerpt = ref('');
@@ -35,7 +36,7 @@ const isLegalPage = ref(false);
 const emit = defineEmits(['page-loaded']);
 
 const isServerFetch = !import.meta.client;
-const fetchData = await GqlGetWpPage({ slug: 'privacy' });
+const fetchData: WpPage = await $fetch(`${apiBase}/wuxt/v1/slug/privacy`);
 await handleResponseData(fetchData);
 
 const breadcrumbItems: Ref<BreadcrumbItem[]> = ref([
@@ -64,9 +65,7 @@ useHead({
   ],
 });
 
-function handleResponseData(response: GetWpPageQuery) {
-  const data = response.pageBy;
-
+function handleResponseData(data: WpPage) {
   if (!data) {
     error.value = true;
     return;
@@ -75,25 +74,14 @@ function handleResponseData(response: GetWpPageQuery) {
   isLegalPage.value = true;
   error.value = false;
 
-  if (data.title) {
-    title.value = isServerFetch
-      ? removeHtmlTags(data.title)
-      : decodeEntities(data.title);
-  }
-
-  if (data.excerpt) {
-    excerpt.value = isServerFetch
-      ? removeHtmlTags(data.excerpt)
-      : decodeEntities(data.excerpt);
-  }
-
-  if (data.content) {
-    html.value = data.content;
-  }
-
-  if (data.modified) {
-    lastModified.value = data.modified;
-  }
+  title.value = isServerFetch
+    ? removeHtmlTags(data.title.rendered)
+    : decodeEntities(data.title.rendered);
+  excerpt.value = isServerFetch
+    ? removeHtmlTags(data.excerpt.rendered)
+    : decodeEntities(data.excerpt.rendered);
+  html.value = data.content.rendered;
+  lastModified.value = data.modified;
 
   if (!isServerFetch) {
     isLoading.value = false;

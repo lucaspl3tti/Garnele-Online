@@ -12,8 +12,10 @@
 </template>
 
 <script setup lang="ts">
+import type { WpCategory } from '@/interfaces/api/api.interface';
 import type { BreadcrumbItem } from '@/interfaces/components/misc.interface';
 
+const { apiBase } = useRuntimeConfig().public;
 const route = useRoute();
 const { id } = route.params as { id: string|number };
 const title = ref('');
@@ -22,8 +24,7 @@ const breadcrumbItems: Ref<BreadcrumbItem[]> = ref([]);
 
 const emit = defineEmits(['page-loaded']);
 
-const categoryData = await GqlGetWpCategory({ id: id.toString() });
-const { category } = categoryData;
+const category: WpCategory = await $fetch(`${apiBase}/wp/v2/categories/${id}`);
 
 if (!category || !category.name) {
   throw createError({

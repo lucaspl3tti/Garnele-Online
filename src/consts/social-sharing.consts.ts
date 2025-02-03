@@ -26,15 +26,35 @@ export const sharingNetworks: SharingSocialNetwork[] = [
     },
   },
   {
-    key: 'x',
-    value: 'X / Twitter',
+    key: 'pinterest',
+    value: 'Pinterest',
     icon: {
       pack: 'logos',
-      name: 'x',
+      name: 'pinterest',
     },
     iconDropdown: {
       pack: 'bi',
-      name: 'twitter-x',
+      name: 'pinterest',
+    },
+  },
+  {
+    key: 'reddit',
+    value: 'Reddit',
+    icon: {
+      pack: 'logos',
+      name: 'reddit-icon',
+    },
+    iconDropdown: {
+      pack: 'bi',
+      name: 'reddit',
+    },
+  },
+  {
+    key: 'threads',
+    value: 'Threads',
+    icon: {
+      pack: 'bi',
+      name: 'threads',
     },
   },
   {
@@ -47,14 +67,6 @@ export const sharingNetworks: SharingSocialNetwork[] = [
     iconDropdown: {
       pack: 'bi',
       name: 'whatsapp',
-    },
-  },
-  {
-    key: 'threads',
-    value: 'Threads',
-    icon: {
-      pack: 'bi',
-      name: 'threads',
     },
   },
   {

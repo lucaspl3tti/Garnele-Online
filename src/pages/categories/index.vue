@@ -59,15 +59,15 @@
 </template>
 
 <script setup lang="ts">
-import type { GetWpCategoriesQuery } from '#gql';
+import type { WpCategory } from '@/interfaces/api/api.interface';
 import type { BreadcrumbItem } from '@/interfaces/components/misc.interface';
-import type { GraphQLCategoriesQueryFormatted } from '@/interfaces/api/graphql.interface'; // eslint-disable-line max-len
 import type { Category } from '@/interfaces/pages/general.interface';
 
 import { ArrayAccess } from '@helper/array-access.helper';
 import { ObjectAccess } from '@helper/object-access.helper';
 import { Utilities } from '@helper/utilities.helper';
 
+const { apiBase } = useRuntimeConfig().public;
 const categories: Ref<Category[]> = ref([]);
 const breadcrumbItems: Ref<BreadcrumbItem[]> = ref([]);
 const error = ref(false);
@@ -85,7 +85,8 @@ const descriptionTexts = ($title: string) => {
   ];
 };
 
-const categoriesData = await GqlGetWpCategories();
+const categoriesRoute = `${apiBase}/wp/v2/categories?per_page=100&exclude=22`;
+const categoriesData: WpCategory[] = await $fetch(categoriesRoute);
 await handleCategoriesResponse(categoriesData);
 
 breadcrumbItems.value = [
@@ -111,10 +112,8 @@ useHead({
   ],
 });
 
-function handleCategoriesResponse(response: GetWpCategoriesQuery) {
-  const data: GraphQLCategoriesQueryFormatted = transformGraphQLResponse(response); // eslint-disable-line max-len
-
-  if (!data.categories || data.categories.length === 0) {
+function handleCategoriesResponse(categoriesData: WpCategory[]) {
+ if (!categoriesData || categoriesData.length === 0) {
     error.value = true;
     return;
   }
@@ -122,8 +121,8 @@ function handleCategoriesResponse(response: GetWpCategoriesQuery) {
   error.value = false;
   const items: Category[] = [];
 
-  Utilities.iterate(data.categories, (category) => {
-    const { databaseId: id, name, slug, description } = category;
+  Utilities.iterate(categoriesData, (category) => {
+    const { id, name, slug, description } = category;
     const link = `/categories/${id}`;
     let descriptionText;
 

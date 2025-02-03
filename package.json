@@ -39,7 +39,6 @@
     "html-entities": "^2.5.2",
     "ipx": "^3.0.1",
     "nuxt": "^3.14.1592",
-    "nuxt-graphql-client": "^0.2.43",
     "nuxt-typed-router": "^3.7.2",
     "vue": "latest",
     "vue-router": "latest"

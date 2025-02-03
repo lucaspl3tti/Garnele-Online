@@ -1,6 +1,0 @@
-# Retrieve all categories
-query GetWpTag($id: ID!) {
-  tag(id: $id, idType: DATABASE_ID) {
-    ...tagFields
-  }
-}

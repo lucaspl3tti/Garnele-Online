@@ -12,8 +12,10 @@
 </template>
 
 <script setup lang="ts">
+import type { WpTag } from '@/interfaces/api/api.interface';
 import type { BreadcrumbItem } from '@/interfaces/components/misc.interface';
 
+const { apiBase } = useRuntimeConfig().public;
 const route = useRoute();
 const { id } = route.params as { id: string|number };
 const title = ref('');
@@ -22,9 +24,7 @@ const breadcrumbItems: Ref<BreadcrumbItem[]> = ref([]);
 
 const emit = defineEmits(['page-loaded']);
 
-const tagData = await GqlGetWpTag({ id: id.toString() });
-
-const { tag } = tagData;
+const tag: WpTag = await $fetch(`${apiBase}/wp/v2/tags/${id}`);
 
 if (!tag || !tag.name) {
   throw createError({

@@ -23,13 +23,13 @@
       :is-all-articles-page="isAllArticlesPage"
     />
 
-    <div v-if="hasNextPage" class="load-more-articles mt-5">
+    <div v-if="responseLength === maxArticles" class="load-more-articles mt-5">
       <div v-if="isLoadingMore && !isLoading" class="loading">
         <go-loader-dots variant="spinning" theme="dark" size="md" />
       </div>
 
       <go-button
-        v-if="!isLoadingMore && hasNextPage"
+        v-if="!isLoadingMore && responseLength === maxArticles"
         variant="primary"
         @click="onClickLoadMoreArticles"
       >
@@ -61,15 +61,11 @@
 
 <script setup lang="ts">
 import type {
-  GetWpPostsByCategoryQuery,
-  GetWpPostsByTagQuery,
-} from '#gql';
-import type {
   DropdownItem,
   PageContentOverviewProperties,
 } from '@/interfaces/components/misc.interface';
 import type { FormattedArticle } from '@/interfaces/app/articles.interface';
-import type { GraphQLArticlesQueryFormatted } from '@/interfaces/api/graphql.interface'; // eslint-disable-line max-len
+import type { WpArticle } from '@/interfaces/api/api.interface';
 import type { ShallowRef } from 'vue';
 
 import { filterOptionsGeneral } from '@/consts/filter-options.consts';
@@ -85,6 +81,7 @@ const properties = withDefaults(defineProps<PageContentOverviewProperties>(), {
   showArticleCount: false,
   isAllArticlesPage: false,
   isHomePage: false,
+  additionalRequestOptions: undefined,
 });
 
 checkComponentPropertyValidity(properties.heading, 'heading', 'page-content-overview', true); // eslint-disable-line max-len
@@ -92,8 +89,9 @@ checkComponentPropertyValidity(properties.heading, 'heading', 'page-content-over
 const runtimeConfig = useRuntimeConfig();
 const pageContent = ref();
 
-const { maxArticlesCount } = runtimeConfig.public;
+const { apiBase, maxArticlesCount } = runtimeConfig.public;
 const isServerFetch = !import.meta.client;
+const fetchUrl = ref('');
 const isLoading = ref(true);
 const isLoadingMore = ref(false);
 const successfullLoadMore = ref(false);
@@ -104,27 +102,49 @@ const filterOptions: DropdownItem[] = filterOptionsGeneral;
 const activeFilter: Ref<DropdownItem> = ref(filterOptions[0]);
 const currentPage = ref(1);
 const maxArticles = ref(Number(properties.articlesPerRequest));
-const hasNextPage = ref(false);
-const currentLastArticleId: Ref<string|null> = ref(null);
+const responseLength = ref(0);
 
 onMounted(async () => {
-  let articlesData: GetWpPostsByCategoryQuery|GetWpPostsByTagQuery|null = null;
+  let defaultFetchUrl = `${apiBase}/wp/v2/posts?per_page=${maxArticles.value}`;
+  defaultFetchUrl += `&categories_exclude=22`;
 
   if (properties.category) {
-    articlesData = await GqlGetWpPostsByCategory({
-      categoryId: Number(properties.category),
-      amount: Number(maxArticles.value),
-    });
+    fetchUrl.value =
+      (
+        typeof properties.category === 'string'
+        && properties.category.length > 0
+      ) ||
+      (typeof properties.category === 'number' && properties.category > 0)
+        ? `${defaultFetchUrl}&categories=${properties.category}`
+        : defaultFetchUrl;
   } else if (properties.tag) {
-    articlesData = await GqlGetWpPostsByTag({
-      tagId: properties.tag.toString(),
-      amount: Number(maxArticles.value),
-    });
+    fetchUrl.value =
+      (
+        typeof properties.tag === 'string'
+        && properties.tag.length > 0
+      ) ||
+      (typeof properties.tag === 'number' && properties.tag > 0)
+        ? `${defaultFetchUrl}&tags=${properties.tag}`
+        : defaultFetchUrl;
   } else if (properties.isAllArticlesPage) {
-    articlesData = await GqlGetWpPosts({
-      amount: Number(maxArticles.value),
-    });
+    fetchUrl.value = defaultFetchUrl;
   }
+
+  if (
+    properties.additionalRequestOptions &&
+    properties.additionalRequestOptions.length > 0
+  ) {
+    if (Array.isArray(properties.additionalRequestOptions)) {
+      properties.additionalRequestOptions.forEach((option) => {
+        fetchUrl.value += `&${option}`;
+      });
+    } else {
+      fetchUrl.value += `&${properties.additionalRequestOptions}`;
+    }
+  }
+
+  const articlesData: WpArticle[] = await $fetch(fetchUrl.value);
+  responseLength.value = articlesData.length;
 
   if (articlesData) {
     handleResponseData(articlesData);
@@ -137,23 +157,17 @@ watch(() => activeFilter.value, async () => {
 });
 
 function handleResponseData(
-  response: GetWpPostsByCategoryQuery|GetWpPostsByTagQuery,
+  posts: WpArticle[],
   isLoadMore = false,
 ): void {
-  const data: GraphQLArticlesQueryFormatted = transformGraphQLResponse(response); // eslint-disable-line max-len
-  const { posts, pageInfo } = data;
-
   if (!posts || posts.length === 0) {
     isLoading.value = false;
     error.value = true;
     return;
   }
 
-  hasNextPage.value = pageInfo?.hasNextPage || false;
-  currentLastArticleId.value = pageInfo?.endCursor || null;
-
   const news: FormattedArticle[] = [];
-  const foundArticles: FormattedArticle[] = handleArticlesGqlData(
+  const foundArticles: FormattedArticle[] = handleArticlesData(
     posts,
     isServerFetch,
   );
@@ -293,31 +307,12 @@ async function onClickLoadMoreArticles(): Promise<void> {
   isLoadingMore.value = true;
   ++currentPage.value;
 
-  let articlesData: GetWpPostsByCategoryQuery|GetWpPostsByTagQuery|null = null;
+  const fetchMoreUrl = `${fetchUrl.value}&page=${currentPage.value}`;
+  const articlesData: WpArticle[] = await $fetch(fetchMoreUrl);
+  responseLength.value = articlesData.length;
 
-  if (properties.category) {
-    articlesData = await GqlGetWpPostsByCategory({
-      categoryId: Number(properties.category),
-      amount: Number(maxArticles.value),
-      after: currentLastArticleId.value,
-    });
-  } else if (properties.tag) {
-    articlesData = await GqlGetWpPostsByTag({
-      tagId: properties.tag.toString(),
-      amount: Number(maxArticles.value),
-      after: currentLastArticleId.value,
-    });
-  } else if (properties.isAllArticlesPage) {
-    articlesData = await GqlGetWpPosts({
-      amount: Number(maxArticles.value),
-      after: currentLastArticleId.value,
-    });
-  }
-
-  if (articlesData) {
-    handleResponseData(articlesData, true);
-    filterArticles(activeFilter.value);
-  }
+  handleResponseData(articlesData, true);
+  filterArticles(activeFilter.value);
 }
 </script>
 

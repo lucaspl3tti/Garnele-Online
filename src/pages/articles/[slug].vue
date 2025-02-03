@@ -87,11 +87,11 @@
             <div class="more-on-topic__topics">
               <go-badge
                 v-for="keyword in keywords"
-                :key="keyword.databaseId!"
+                :key="keyword.id!"
                 pill
                 size="sm"
                 :title="keyword.name"
-                :to="`/tags/${keyword.databaseId}`"
+                :to="`/tags/${keyword.id}`"
                 variant="secondary"
               >
                 {{ keyword.name }}
@@ -123,13 +123,12 @@
 </template>
 
 <script setup lang="ts">
-import type { GetWpPostQuery } from '#gql';
 import type {
-  GraphQLArticle,
-  GraphQLArticleQueryFormatted,
-  GraphQLCategory,
-  GraphQLTag,
-} from '@/interfaces/api/graphql.interface';
+  WpArticle,
+  WpCategory,
+  WpTag,
+} from '@/interfaces/api/api.interface';
+import type { Category } from '@/interfaces/pages/general.interface';
 import type {
   BreadcrumbItem,
   TocLoadedHeadingsEvent,
@@ -140,8 +139,8 @@ import type { RouteLocationNormalizedGeneric } from 'vue-router';
 import { sharingNetworks } from '@/consts/social-sharing.consts';
 
 import { ObjectAccess } from '@helper/object-access.helper';
-import { Utilities } from '@helper/utilities.helper';
 
+const { apiBase } = useRuntimeConfig().public;
 const route = useRoute();
 const router = useRouter();
 const { slug } = route.params as { slug: string };
@@ -157,16 +156,16 @@ const title = ref('');
 const excerpt = ref('');
 const featuredImage = ref('');
 const author = ref('');
-const tags: Ref<GraphQLTag[]> = ref([]);
-const keywords: Ref<GraphQLTag[]> = ref([]);
+const tags: Ref<number[]> = ref([]);
+const keywords: Ref<WpTag[]> = ref([]);
 const html = ref('');
 const text = ref('');
 const publishedDate = ref('');
 const lastModified = ref('');
 const lastModifiedTime = ref('');
 const readTime: Ref<string|number> = ref('');
-const categories: Ref<GraphQLCategory[]> = ref([]);
-const mainCategory: Ref<GraphQLCategory|undefined> = ref();
+const categories: Ref<number[]> = ref([]);
+const mainCategory: Ref<Category|undefined> = ref();
 
 const breadcrumbItems: Ref<BreadcrumbItem[]> = ref([]);
 const error = ref(false);
@@ -178,8 +177,8 @@ const tocElement = ref();
 const emit = defineEmits(['page-loaded']);
 
 const isServerFetch = !import.meta.client;
-const articleData = await GqlGetWpPost({ slug: slug });
-if (articleData?.post?.contentTypeName === 'page') {
+const articleData: WpArticle = await $fetch(`${apiBase}/wuxt/v1/slug/${slug}`);
+if (articleData.type === 'page') {
   console.error('Trying to fetch data from normal page as article. Please check your configuration.'); // eslint-disable-line no-console, max-len
 }
 
@@ -189,7 +188,7 @@ await calculateLastModifiedTime();
 await getBreadcrumbData();
 
 onMounted(async () => {
-  if (articleData?.post?.contentTypeName === 'page') {
+  if (articleData.type === 'page') {
     return navigateTo(`/${slug}`);
   }
 
@@ -218,26 +217,15 @@ useHead({
   meta: [...siteMeta],
 });
 
-async function getSeoData(response: GetWpPostQuery): Promise<Meta[]> {
-  const data: GraphQLArticleQueryFormatted = transformGraphQLResponse(response); // eslint-disable-line max-len
-  const { post } = data;
-
+async function getSeoData(post: WpArticle): Promise<Meta[]> {
   if (!post || ObjectAccess.length(post) === 0) {
     error.value = true;
     return [];
   }
 
-  if (post.title) {
-    title.value = removeHtmlTags(post.title);
-  }
-
-  if (post.excerpt) {
-    excerpt.value = removeHtmlTags(post.excerpt);
-  }
-
-  if (post.featuredImage && post.featuredImage.sourceUrl) {
-    featuredImage.value = post.featuredImage.sourceUrl;
-  }
+  title.value = removeHtmlTags(post.title.rendered);
+  excerpt.value = removeHtmlTags(post.excerpt.rendered);
+  featuredImage.value = post.featured_img;
 
   await getPostKeywords(post);
 
@@ -279,29 +267,25 @@ async function getSeoData(response: GetWpPostQuery): Promise<Meta[]> {
   return metaData;
 }
 
-async function getPostKeywords(data: GraphQLArticle): Promise<void> {
-  const { tags } = data;
-  const foundTags: GraphQLTag[] = [];
+async function getPostKeywords(post: WpArticle): Promise<void> {
+  const { tags } = post;
+  const foundTags: WpTag[] = [];
 
   if (!tags || tags.length === 0) {
     return;
   }
 
-  Utilities.iterate(tags, (tag) => {
-    if (tag.name) {
-      foundTags.push(tag);
-    }
-  });
+  for (const tagId of tags) {
+    const tag: WpTag = await $fetch(`${apiBase}/wp/v2/tags/${tagId}`);
+    foundTags.push(tag);
+  }
 
   keywords.value = [...foundTags];
 }
 
 async function handleResponseData(
-  response: GetWpPostQuery,
+  post: WpArticle,
 ): Promise<void> {
-  const data: GraphQLArticleQueryFormatted = transformGraphQLResponse(response); // eslint-disable-line max-len
-  const { post } = data;
-
   if (!post || ObjectAccess.length(post) === 0) {
     error.value = true;
     return;
@@ -309,45 +293,23 @@ async function handleResponseData(
 
   error.value = false;
 
-  if (post.title) {
-    title.value = isServerFetch
-      ? removeHtmlTags(post.title)
-      : decodeEntities(post.title);
-  }
-
-  if (post.excerpt) {
-    excerpt.value = isServerFetch
-      ? removeHtmlTags(post.excerpt)
-      : decodeEntities(post.excerpt);
-  }
-
-  if (post.author && post.author.name) {
-    author.value = post.author.name;
-  }
-
-  if (post.content) {
-    html.value = post.content;
-  }
-
-  if (post.publishedDate) {
-    publishedDate.value = formatDate(post.publishedDate);
-  }
-
-  if (post.modified) {
-    lastModified.value = post.modified;
-  }
-
-  if (post.categories) {
-    categories.value = post.categories;
-    mainCategory.value = categories.value[0];
-  }
-
-  if (post.tags) {
-    tags.value = post.tags;
-  }
+  title.value = isServerFetch
+    ? removeHtmlTags(post.title.rendered)
+    : decodeEntities(post.title.rendered);
+  excerpt.value = isServerFetch
+    ? removeHtmlTags(post.excerpt.rendered)
+    : decodeEntities(post.excerpt.rendered);
+  author.value = post.author_meta.display_name;
+  html.value = post.content.rendered;
+  publishedDate.value = formatDate(post.published_date);
+  lastModified.value = post.modified;
+  categories.value = post.categories;
+  tags.value = post.tags;
 }
 
 async function getBreadcrumbData(): Promise<void> {
+  await getMainArticleCategory();
+
   if (!mainCategory.value) {
     return console.error('No main category found'); // eslint-disable-line no-console, max-len
   }
@@ -358,12 +320,26 @@ async function getBreadcrumbData(): Promise<void> {
     {
       id: 'category',
       text: mainCategory.value.name || '',
-      href: `/categories/${mainCategory.value.databaseId}`,
+      href: `/categories/${mainCategory.value.id}`,
     },
     { id: 'article', text: title.value, href: route.path },
   ];
 
   breadcrumbItems.value = [...items];
+}
+
+async function getMainArticleCategory() {
+  const firstCategory = categories.value[0];
+
+  const categoryData: WpCategory = await $fetch(`${apiBase}/wp/v2/categories/${firstCategory.toString()}`); // eslint-disable-line max-len
+  const { id, name, slug } = categoryData;
+
+  mainCategory.value = {
+    id,
+    name,
+    slug,
+    meta: categoryData,
+  };
 }
 
 function calculateLastModifiedTime(): void {

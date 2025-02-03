@@ -64,6 +64,13 @@ const socialMediaAccounts: AppSocialItem[] = [
   },
 
   {
+    name: 'pinterest',
+    target: 'https://de.pinterest.com/garneleonline/',
+    icon: 'pinterest',
+    text: 'Pinterest',
+  },
+
+  {
     name: 'threads',
     target: 'https://www.threads.net/@garnele_online',
     icon: 'threads',

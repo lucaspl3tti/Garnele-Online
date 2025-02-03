@@ -132,7 +132,8 @@ export interface PageContentOverviewProperties {
   articlesPerRequest?: string|number
   showArticleCount?: boolean
   isAllArticlesPage?: boolean
-  isHomePage?: boolean
+  isHomePage?: boolean,
+  additionalRequestOptions?: string|string[]
 }
 
 // social share component
