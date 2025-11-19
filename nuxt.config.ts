@@ -39,6 +39,7 @@ const environment = env.APP_ENV;
 const enableDebug = env.ENABLE_DEBUG;
 const enableDarkTheme = env.ENABLE_DARK_THEME;
 const devServerPort = env.APP_DEV_SERVER_PORT;
+const enableSsr = env.ENABLE_SSR;
 
 /**
  * Config data
@@ -46,6 +47,7 @@ const devServerPort = env.APP_DEV_SERVER_PORT;
 const isDev = environment === 'dev';
 const isDebugEnabled = enableDebug == '1';
 const isDarkModeEnabled = enableDarkTheme == '1';
+const isSsrEnabled = enableSsr == '1';
 
 const siteTitle = 'Garnele-Online.de';
 const siteDescription = 'Das Online-Magazin für alle Bereiche der Süßwasser Aquaristik mit Fokus auf den Wirbellosen.'; // eslint-disable-line max-len
@@ -79,8 +81,8 @@ export default defineNuxtConfig({
   // nitro config
   nitro: {
     prerender: {
-      crawlLinks: true,
-      routes: [...nuxtRoutes],
+      crawlLinks: !isSsrEnabled,
+      routes: !isSsrEnabled ? [...nuxtRoutes] : undefined,
       ignore: ['/development/**'],
     },
   },
@@ -92,6 +94,13 @@ export default defineNuxtConfig({
         scss: {
           additionalData: '@use "sass:map"; @use "sass:color"; @use "sass:meta"; @use "sass:list"; @import "@/assets/scss/abstracts/variables.scss";', // eslint-disable-line max-len
           quietDeps: true,
+          silenceDeprecations: [
+            'color-functions',
+            'global-builtin',
+            'import',
+            'mixed-decls',
+            'legacy-js-api',
+          ],
         },
       },
     },
