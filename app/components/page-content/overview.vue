@@ -99,7 +99,7 @@ const loadMoreNotification = ref('');
 const error = ref(false);
 const newsArticles: ShallowRef<FormattedArticle[]> = shallowRef([]);
 const filterOptions: DropdownItem[] = filterOptionsGeneral;
-const activeFilter: Ref<DropdownItem> = ref(filterOptions[0]);
+const activeFilter: Ref<DropdownItem|undefined> = ref(filterOptions[0]);
 const currentPage = ref(1);
 const maxArticles = ref(Number(properties.articlesPerRequest));
 const responseLength = ref(0);
@@ -148,11 +148,18 @@ onMounted(async () => {
 
   if (articlesData) {
     handleResponseData(articlesData);
-    filterArticles(activeFilter.value);
+
+    if (activeFilter.value) {
+      filterArticles(activeFilter.value);
+    }
   }
 });
 
 watch(() => activeFilter.value, async () => {
+  if (!activeFilter.value) {
+    return;
+  }
+
   filterArticles(activeFilter.value);
 });
 
@@ -175,11 +182,18 @@ function handleResponseData(
 
   if (!isLoadMore) {
     newsArticles.value = [...news];
-    filterArticleByDate(activeFilter.value.value);
+
+    if (activeFilter.value) {
+      filterArticleByDate(activeFilter.value.value);
+    }
+
     isLoading.value = false;
   } else {
     newsArticles.value = [...newsArticles.value, ...news];
-    filterArticleByDate(activeFilter.value.value);
+
+    if (activeFilter.value) {
+      filterArticleByDate(activeFilter.value.value);
+    }
 
     // eslint-disable-next-line max-len
     loadMoreNotification.value = `Es wurden erfolgreich weitere ${news.length} Beiträge geladen.`;
@@ -312,7 +326,10 @@ async function onClickLoadMoreArticles(): Promise<void> {
   responseLength.value = articlesData.length;
 
   handleResponseData(articlesData, true);
-  filterArticles(activeFilter.value);
+
+  if (activeFilter.value) {
+    filterArticles(activeFilter.value);
+  }
 }
 </script>
 
