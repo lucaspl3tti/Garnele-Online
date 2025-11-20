@@ -26,7 +26,10 @@
     "alpha-value-notation": "number",
     "selector-not-notation": "simple",
     "property-no-vendor-prefix": null,
+    "declaration-property-value-no-unknown": null,
     "order/properties-alphabetical-order": null,
+    "declaration-property-value-keyword-no-deprecated": null,
+    "color-function-alias-notation": null,
     "order/properties-order": [
       "appearance",
       "content",

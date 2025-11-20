@@ -2,31 +2,7 @@
  * import modules
  */
 import { resolve } from 'path';
-import fs from 'fs';
-const filesystem = fs;
-
-/**
- * get nuxt routes
- */
-const routesFilepath = __dirname + '/serverMiddleware/nuxtRoutes.txt';
-let nuxtRoutes: Array<string> = [];
-
-// check if routes file exists
-const routesFileExists = filesystem.existsSync(routesFilepath) ? true : false;
-
-let articleRouteCount = 0;
-
-if (routesFileExists) {
-  const foundRoutes = filesystem
-    .readFileSync(routesFilepath)
-    .toString()
-    .split('\n');
-  nuxtRoutes = foundRoutes.filter((route: string) => route != '');
-
-  articleRouteCount = [...nuxtRoutes].filter((route: string): boolean => {
-    return route.includes('/articles/');
-  }).length;
-}
+import filesystem from 'fs';
 
 /**
  * .env data
@@ -39,6 +15,7 @@ const environment = env.APP_ENV;
 const enableDebug = env.ENABLE_DEBUG;
 const enableDarkTheme = env.ENABLE_DARK_THEME;
 const devServerPort = env.APP_DEV_SERVER_PORT;
+const enableSsr = env.ENABLE_SSR;
 
 /**
  * Config data
@@ -46,16 +23,40 @@ const devServerPort = env.APP_DEV_SERVER_PORT;
 const isDev = environment === 'dev';
 const isDebugEnabled = enableDebug == '1';
 const isDarkModeEnabled = enableDarkTheme == '1';
+const isSsrEnabled = enableSsr == '1';
 
 const siteTitle = 'Garnele-Online.de';
 const siteDescription = 'Das Online-Magazin für alle Bereiche der Süßwasser Aquaristik mit Fokus auf den Wirbellosen.'; // eslint-disable-line max-len
 const siteDefaultLanguage = 'de-DE';
 const appColor = '#064635';
 
+/**
+ * get nuxt routes
+ */
+const routesFilepath = __dirname + '/serverMiddleware/nuxtRoutes.txt';
+let nuxtRoutes: Array<string> = [];
+
+// check if routes file exists
+const routesFileExists = filesystem.existsSync(routesFilepath) ? true : false;
+
+let articleRouteCount = 0;
+
+// count article routes
+if (routesFileExists) {
+  const foundRoutes = filesystem
+    .readFileSync(routesFilepath)
+    .toString()
+    .split('\n');
+  nuxtRoutes = foundRoutes.filter((route: string) => route != '');
+
+  articleRouteCount = [...nuxtRoutes].filter((route: string): boolean => {
+    return route.includes('/articles/');
+  }).length;
+}
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  // nuxt general config
-  compatibilityDate: '2024-11-01',
+  compatibilityDate: '2025-07-15',
   devtools: { enabled: isDev },
   debug: isDebugEnabled,
   devServer: {
@@ -67,20 +68,16 @@ export default defineNuxtConfig({
     },
   },
 
-  srcDir: resolve(__dirname, './src'),
-  serverDir: resolve(__dirname, './server'),
-
   alias: {
     '~': resolve(__dirname, './'),
-    '@': resolve(__dirname, './src'),
-    '@helper': resolve(__dirname, './src/helpers/helper'),
+    '@helper': resolve(__dirname, './app/helpers/helper'),
   },
 
   // nitro config
   nitro: {
     prerender: {
-      crawlLinks: true,
-      routes: [...nuxtRoutes],
+      crawlLinks: !isSsrEnabled,
+      routes: !isSsrEnabled ? [...nuxtRoutes] : undefined,
       ignore: ['/development/**'],
     },
   },
@@ -92,6 +89,13 @@ export default defineNuxtConfig({
         scss: {
           additionalData: '@use "sass:map"; @use "sass:color"; @use "sass:meta"; @use "sass:list"; @import "@/assets/scss/abstracts/variables.scss";', // eslint-disable-line max-len
           quietDeps: true,
+          silenceDeprecations: [
+            'color-functions',
+            'global-builtin',
+            'import',
+            // 'mixed-decls',
+            'legacy-js-api',
+          ],
         },
       },
     },
@@ -238,4 +242,4 @@ export default defineNuxtConfig({
   stylelint: {
     failOnError: false,
   },
-});
+})

@@ -2,7 +2,7 @@
  * Module to get all routes from wordpress backend
  */
 const axios = require('axios');
-const filesystem = require('fs');
+const filesystem = require('fs').promises;
 
 const apiBase = 'https://backend.garnele-online.de/wp-json';
 
@@ -45,17 +45,22 @@ module.exports = async () => {
   const routesFilename = 'nuxtRoutes.txt';
   const routesFilepath = `serverMiddleware/${routesFilename}`;
 
-  if (filesystem.existsSync(routesFilepath)) {
-    filesystem.unlink(routesFilepath, (error) => {
-      if (error) {throw error;}
+  try {
+    // Prüfen & löschen, falls da
+    try {
+      await filesystem.access(routesFilepath); // Datei existiert?
+      await filesystem.unlink(routesFilepath); // Dann löschen
       console.log('Old Routes File deleted!');
-    });
-  }
+    } catch (error) { // eslint-disable-line no-unused-vars
+      console.error('Old Routes File not found! File could not be deleted!');
+    }
 
-  filesystem.appendFile(routesFilepath, fileTxtContent, (error) => {
-    if (error) {throw error;}
+    // Schreiben (überschreibt, falls wieder da)
+    await filesystem.writeFile(routesFilepath, fileTxtContent);
     console.log('New Routes File Saved!');
-  });
+  } catch (error) {
+    console.error('Error when writing routes file:', error);
+  }
 };
 
 async function getAllWpPosts(maxCountPerPage) {
