@@ -60,6 +60,7 @@
     "bootstrap-vue-next": "^0.40.8",
     "eslint": "^9.39.1",
     "globals": "^16.5.0",
+    "nuxt-graphql-client": "^0.2.46",
     "nuxt-icons": "^4.0.0",
     "sass": "^1.83.0",
     "shariff": "^3.3.0",

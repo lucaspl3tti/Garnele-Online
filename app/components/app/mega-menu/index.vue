@@ -20,10 +20,12 @@
 </template>
 
 <script setup lang="ts">
+import type { GetWpMenuQuery } from '#gql';
 import type { MegaMenuNavItem } from '@/interfaces/app/general.interface';
-import type { NavItem } from '@/interfaces/api/api.interface';
+import type { GraphQLMenuItem } from '@/interfaces/api/graphql.interface';
 
-import { Utilities } from '/helpers/helper//utilities.helper';
+import { ObjectAccess } from '@helper/object-access.helper';
+import { Utilities } from '@/helpers/helper/utilities.helper';
 
 const emit = defineEmits(['menu-item-clicked']);
 
@@ -33,90 +35,83 @@ const items: MegaMenuNavItem[] = [];
 const menuItems: Ref<MegaMenuNavItem[]> = ref([]);
 const error = ref(false);
 
-const menuData: NavItem[] = await $fetch(`${apiBase}/custom/wp-menu/5`);
+const menuData = await GqlGetWpMenu({ id: '5' });
 await handleResponseData(menuData);
 
-function handleResponseData(data: NavItem[]): void {
-  if (!data || data.length === 0) {
+function handleResponseData(response: GetWpMenuQuery): void {
+  const data = transformGraphQLResponse(response);
+  const { menu } = data;
+
+  if (!menu || ObjectAccess.length(menu) === 0) {
     error.value = true;
     return;
   }
 
   error.value = false;
 
-  Utilities.iterate(data, (menuItem: NavItem) => {
-    handleMenuItemData(menuItem);
+  Utilities.iterate(menu?.menuItems, (menuItem: GraphQLMenuItem) => {
+    const item = handleMenuItemData(menuItem);
+
+    if (item) {
+      items.push(item);
+    }
   });
 
   menuItems.value = [...items];
 }
 
-function handleMenuItemData(menuItem: NavItem): void {
-  const { ID, menu_item_parent, menu_order, title, url } = menuItem;
-  let path = url.replace('https://backend.garnele-online.de', '');
+function handleMenuItemData(menuItem: GraphQLMenuItem): MegaMenuNavItem|null {
+  const {
+    databaseId: id,
+    parentDatabaseId: parent,
+    order,
+    label,
+    path,
+    title,
+  } = menuItem;
 
   if (Utilities.isEmpty(path)) {
-    console.error(`Path of menu item with ID "${ID}" is empty, so it can not be added it to the menu.`); // eslint-disable-line no-console, max-len
-    return;
+    console.error(`Path of menu item with ID "${id}" is empty, so it can not be added it to the menu.`); // eslint-disable-line no-console, max-len
+    return null;
   }
 
-  if (path === '/home/') {
-    path = '/';
+  // format slug
+  let slug = path!.replace('https://backend.garnele-online.de', '');
+
+  if (slug === '/home/') {
+    slug = '/';
   }
 
   // check if slug contains category
-  const containsCategorySlug = path.match(/\/category\//);
+  const containsCategorySlug = slug.match(/\/category\//);
   if (containsCategorySlug) {
-    return;
+    return null;
   }
 
-  const item = {
-    id: ID,
-    parent: menu_item_parent,
-    order: menu_order,
-    title,
-    slug: path,
-    childs: [],
+  // handle child data
+  const childs: MegaMenuNavItem[] = [];
+
+  if (menuItem.childItems && menuItem.childItems.length > 0) {
+    Utilities.iterate(menuItem.childItems, (child: GraphQLMenuItem) => {
+      const childItem = handleMenuItemData(child);
+
+      if (childItem) {
+        childs.push(childItem);
+      }
+    });
+  }
+
+  const item: MegaMenuNavItem = {
+    id: id || '',
+    parent: parent || 0,
+    order: order || 0,
+    title: title ? title : (label || ''),
+    slug,
+    childs,
     meta: { ...menuItem },
   };
 
-  if (item.parent != '0') {
-    return addItemToParent(item);
-  }
-
-  addItemToList(item);
-}
-
-function addItemToList(item: MegaMenuNavItem): void {
-  items.push(item);
-}
-
-function addItemToParent(item: MegaMenuNavItem): void {
-  let parentId = null;
-
-  items.forEach((menuItem, index) => {
-    if (menuItem.id != item.parent) {
-      return;
-    }
-
-    parentId = index;
-  });
-
-  if (!parentId) {
-    items.forEach((menuItem) => {
-      menuItem.childs.forEach((child) => {
-        if (child.id != item.parent) {
-          return;
-        }
-
-        child.childs = [...child.childs, item];
-      });
-    });
-
-    return;
-  }
-
-  items[parentId].childs = [...items[parentId].childs, item];
+  return item;
 }
 
 function onClickNavLink(): void {

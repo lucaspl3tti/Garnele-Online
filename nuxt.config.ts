@@ -99,6 +99,16 @@ export default defineNuxtConfig({
         },
       },
     },
+
+    server: {
+      watch: {
+        ignored: [
+          '**/public/**',
+          '**/static/**',
+          '**/.git/**',
+        ]
+      }
+    }
   },
 
   // config of the app
@@ -205,6 +215,7 @@ export default defineNuxtConfig({
    '@nuxtjs/stylelint-module',
    '@stefanobartoletti/nuxt-social-share',
    '@vueuse/nuxt',
+   'nuxt-graphql-client',
    'nuxt-icons',
    'nuxt-typed-router',
   ],

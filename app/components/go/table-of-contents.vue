@@ -11,8 +11,8 @@ import type {
   TocLoadedHeadingsEvent,
 } from '@/interfaces/components/misc.interface';
 
-import { Dom } from '/helpers/helper//dom.helper';
-import { Utilities } from '/helpers/helper//utilities.helper';
+import { Dom } from '@/helpers/helper/dom.helper';
+import { Utilities } from '@/helpers/helper/utilities.helper';
 import { slugifyWithCounter } from '@sindresorhus/slugify';
 const slugify = slugifyWithCounter();
 
@@ -69,6 +69,10 @@ function getGroupedHeadings(): TableOfContentsHeading[] {
 
   for (let index = headingItems.length - 1; index >= 0; index--) {
     const currentHeading = headingItems[index];
+
+    if (!currentHeading) {
+      continue;
+    }
 
     const parentHeading = headingItems.findLast((heading, headingIndex) => {
       return heading.level < currentHeading.level && headingIndex < index;

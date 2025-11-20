@@ -49,7 +49,7 @@ import type {
   MegaMenuItemChildToggleEventDetails,
 } from '@/interfaces/app/general.interface';
 
-import { NativeEventEmitter } from '/helpers/helper//event-emitter.helper';
+import { NativeEventEmitter } from '@/helpers/helper/event-emitter.helper';
 
 const properties = withDefaults(defineProps<MegaMenuItemProperties>(), {
   id: undefined,

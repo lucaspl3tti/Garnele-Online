@@ -33,7 +33,7 @@
 
 <script setup lang="ts">
 import type { AppSearchProperties } from '@/interfaces/app/general.interface';
-import { Dom } from '/helpers/helper//dom.helper';
+import { Dom } from '@/helpers/helper/dom.helper';
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const properties = withDefaults(defineProps<AppSearchProperties>(), {

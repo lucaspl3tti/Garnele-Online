@@ -1,0 +1,91 @@
+# Define Fragments
+fragment postFields on Post {
+  author {
+    node {
+      ...authorFields
+    }
+  }
+  categories {
+    nodes {
+      ...categoryFields
+    }
+  }
+  content
+  contentTypeName
+  databaseId
+  date
+  dateGmt
+  excerpt
+  featuredImage {
+    node {
+      ...imageFields
+    }
+  }
+  guid
+  link
+  modified
+  modifiedGmt
+  publishedDate
+  publishingDate
+  slug
+  status
+  tags {
+    nodes {
+      ...tagFields
+    }
+  }
+  terms {
+    nodes {
+      ...termFields
+    }
+  }
+  title
+  uri
+}
+
+fragment authorFields on User {
+  name
+  nickname
+  username
+}
+
+fragment categoryFields on Category {
+  count
+  databaseId
+  description
+  name
+  slug
+}
+
+fragment imageFields on MediaItem {
+  caption
+  mimeType
+  sizes
+  srcSet
+  sourceUrl
+  title
+}
+
+fragment tagFields on Tag {
+  count
+  databaseId
+  description
+  name
+  slug
+}
+
+fragment termFields on TermNode {
+  name
+}
+
+fragment MenuItemFields on MenuItem {
+  databaseId
+  description
+  label
+  order
+  parentDatabaseId
+  path
+  target
+  title
+  uri
+}

@@ -10,7 +10,7 @@
 </template>
 
 <script setup lang="ts">
-import { Dom } from '/helpers/helper//dom.helper';
+import { Dom } from '@/helpers/helper/dom.helper';
 
 const scrolled = ref(false);
 

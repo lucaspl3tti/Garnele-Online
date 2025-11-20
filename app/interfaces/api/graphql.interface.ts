@@ -1,4 +1,11 @@
 // GraphQL general interfaces
+export interface GraphQLRequestConfig {
+  amount: number
+  categoryId: number|undefined
+  tagId: string|undefined
+  after: string|undefined
+}
+
 export interface GraphQlResponse {
   data: {
     [key: string]: any
