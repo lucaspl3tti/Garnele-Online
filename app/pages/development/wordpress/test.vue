@@ -19,19 +19,18 @@
 
 <script setup lang="ts">
 /* eslint-disable */
-import type { WpPage } from '@/interfaces/api/api.interface';
+import type { GetWpPageQuery } from '#gql';
 
 import * as helpers from '@/helpers';
 
 const mainElement = ref();
 const runtimeConfig = useRuntimeConfig();
-const { apiBase } = runtimeConfig.public;
 const wpHtml = ref();
 const isLoading = ref(true);
 
 const emit = defineEmits(['page-loaded']);
 
-const wpTestData: WpPage = await $fetch(`${apiBase}/wuxt/v1/slug/black-demon`);
+const wpTestData = await GqlGetWpPage({ slug: 'black-demon' });
 handleWpTestData(wpTestData);
 
 onMounted(() => {
@@ -47,8 +46,13 @@ definePageMeta({
   middleware: ['dev-pages-client'],
 });
 
-function handleWpTestData(data: WpPage) {
-  wpHtml.value = data.content.rendered;
+function handleWpTestData(response: GetWpPageQuery) {
+  const data = response.pageBy;
+
+  if (data && data.content) {
+    wpHtml.value = data.content;
+  }
+
   isLoading.value = false;
 }
 /* eslint-enable */

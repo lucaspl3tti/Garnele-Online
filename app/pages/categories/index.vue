@@ -59,15 +59,15 @@
 </template>
 
 <script setup lang="ts">
-import type { WpCategory } from '@/interfaces/api/api.interface';
+import type { GetWpCategoriesQuery } from '#gql';
 import type { BreadcrumbItem } from '@/interfaces/components/misc.interface';
+import type { GraphQLCategoriesQueryFormatted } from '@/interfaces/api/graphql.interface';
 import type { Category } from '@/interfaces/pages/general.interface';
 
 import { ArrayAccess } from '@helper/array-access.helper';
 import { ObjectAccess } from '@helper/object-access.helper';
 import { Utilities } from '@helper/utilities.helper';
 
-const { apiBase } = useRuntimeConfig().public;
 const categories: Ref<Category[]> = ref([]);
 const breadcrumbItems: Ref<BreadcrumbItem[]> = ref([]);
 const error = ref(false);
@@ -85,8 +85,7 @@ const descriptionTexts = ($title: string) => {
   ];
 };
 
-const categoriesRoute = `${apiBase}/wp/v2/categories?per_page=100&exclude=22`;
-const categoriesData: WpCategory[] = await $fetch(categoriesRoute);
+const categoriesData = await GqlGetWpCategories();
 await handleCategoriesResponse(categoriesData);
 
 breadcrumbItems.value = [
@@ -112,8 +111,10 @@ useHead({
   ],
 });
 
-function handleCategoriesResponse(categoriesData: WpCategory[]) {
- if (!categoriesData || categoriesData.length === 0) {
+function handleCategoriesResponse(response: GetWpCategoriesQuery) {
+  const data: GraphQLCategoriesQueryFormatted = transformGraphQLResponse(response);
+
+  if (!data.categories || data.categories.length === 0) {
     error.value = true;
     return;
   }
@@ -121,8 +122,8 @@ function handleCategoriesResponse(categoriesData: WpCategory[]) {
   error.value = false;
   const items: Category[] = [];
 
-  Utilities.iterate(categoriesData, (category) => {
-    const { id, name, slug, description } = category;
+  Utilities.iterate(data.categories, (category) => {
+    const { databaseId: id, name, slug, description } = category;
     const link = `/categories/${id}`;
     let descriptionText;
 

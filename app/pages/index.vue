@@ -51,10 +51,10 @@
 </template>
 
 <script setup lang="ts">
-import type { WpArticle, WpPage } from '@/interfaces/api/api.interface';
+import type { GetWpPageQuery, GetWpPostsQuery } from '#gql';
+import type { GraphQLArticlesQueryFormatted } from '@/interfaces/api/graphql.interface';
 import type { FormattedArticle } from '@/interfaces/app/articles.interface';
 
-const { apiBase } = useRuntimeConfig().public;
 const homepage = ref();
 const title = ref('');
 const html = ref('');
@@ -66,8 +66,8 @@ const isLoading = ref(true);
 const emit = defineEmits(['page-loaded']);
 
 const isServerFetch = !import.meta.client;
-const homepageData: WpPage = await $fetch(`${apiBase}/wuxt/v1/slug/home`);
-const articlesData: WpArticle[] = await $fetch(`${apiBase}/wp/v2/posts?per_page=50`); // eslint-disable-line max-len
+const homepageData = await GqlGetWpPage({ slug: 'home' });
+const articlesData = await GqlGetWpPosts();
 await handleHomepageResponse(homepageData);
 await handleArticlesResponse(articlesData);
 
@@ -90,7 +90,9 @@ useHead({
   ],
 });
 
-function handleHomepageResponse(data: WpPage) {
+function handleHomepageResponse(response: GetWpPageQuery) {
+  const data = response.pageBy;
+
   if (!data) {
     errorHomepage.value = true;
     return;
@@ -98,13 +100,21 @@ function handleHomepageResponse(data: WpPage) {
 
   errorHomepage.value = false;
 
-  title.value = isServerFetch
-    ? removeHtmlTags(data.title.rendered)
-    : decodeEntities(data.title.rendered);
-  html.value = data.content.rendered;
+  if (data.title) {
+    title.value = isServerFetch
+      ? removeHtmlTags(data.title)
+      : decodeEntities(data.title);
+  }
+
+  if (data.content) {
+    html.value = data.content;
+  }
 }
 
-function handleArticlesResponse(posts: WpArticle[]) {
+function handleArticlesResponse(response: GetWpPostsQuery) {
+  const data: GraphQLArticlesQueryFormatted = transformGraphQLResponse(response);
+  const { posts } = data;
+
   if (!posts || posts.length === 0) {
     errorArticles.value = true;
     return;
@@ -113,7 +123,7 @@ function handleArticlesResponse(posts: WpArticle[]) {
   errorArticles.value = false;
 
   const shownArticles: FormattedArticle[] = [];
-  const articles = handleArticlesData(posts, isServerFetch);
+  const articles = handleArticlesGqlData(posts, isServerFetch);
   const latestArticles: FormattedArticle[] = articles.slice(0, 6);
   latestArticles.forEach((article) => shownArticles.push(article));
 
