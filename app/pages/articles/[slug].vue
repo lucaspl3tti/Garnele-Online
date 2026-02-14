@@ -399,10 +399,11 @@ function calculateLastModifiedTime(): void {
 }
 
 function onLoadedHeadings(event: TocLoadedHeadingsEvent): void {
-  if (event.count <= 2) {
+  if (event.count < 1) {
     hasToc.value = false;
     return;
   }
+
   tocElement.value = event.el;
 }
 

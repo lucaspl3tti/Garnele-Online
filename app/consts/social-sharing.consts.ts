@@ -61,8 +61,8 @@ export const sharingNetworks: SharingSocialNetwork[] = [
     key: 'whatsapp',
     value: 'WhatsApp',
     icon: {
-      pack: 'logos',
-      name: 'whatsapp-icon',
+      pack: 'go',
+      name: 'whatsapp',
     },
     iconDropdown: {
       pack: 'bi',

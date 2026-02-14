@@ -10,7 +10,7 @@
           trim
         />
 
-        <go-button type="submit" variant="secondary">
+        <go-button tag="button" type="submit" variant="secondary">
           <span class="btn-text">Suchen</span>
           <go-icon name="search" pack="bi" size="20" />
         </go-button>
@@ -51,7 +51,7 @@ const searchText = ref('');
 const toggled = ref(false);
 
 onMounted(() => {
-  onClickOutside(search, (event) => handleClickOutside(event));
+  onClickOutside(search, (event: PointerEvent) => handleClickOutside(event));
 });
 
 function onSubmitSearch() {
@@ -119,6 +119,10 @@ async function handleClickOutside(event: PointerEvent) {
       width: auto;
       height: 50px;
     }
+
+    .go-button.btn {
+      gap: spacing(3.5);
+    }
   }
 
   &__toggle {
@@ -130,7 +134,7 @@ async function handleClickOutside(event: PointerEvent) {
 @include tablet-down {
   .go-search {
     &__form {
-      .btn {
+      .go-button.btn {
         width: 50px;
         min-width: 0;
         height: 50px;
@@ -138,11 +142,6 @@ async function handleClickOutside(event: PointerEvent) {
 
         .btn-text {
           display: none;
-        }
-
-        .nuxt-icon,
-        .nuxt-icon svg {
-          margin-left: 0;
         }
       }
     }
@@ -159,9 +158,8 @@ async function handleClickOutside(event: PointerEvent) {
         width: 500px;
       }
 
-      .btn {
+      .go-button.btn {
         .nuxt-icon {
-          margin-left: spacing(2);
           transform: scale(1);
 
           svg {

@@ -208,8 +208,20 @@ async function onCopyLinkClick(): Promise<void> {
       height: 28px;
       color: $color-black;
 
+      .nuxt-icon {
+        & > svg {
+          top: -0.15em;
+        }
+      }
+
       &:hover {
         cursor: pointer;
+
+        .nuxt-icon {
+          & > svg {
+            transform: none;
+          }
+        }
       }
     }
   }

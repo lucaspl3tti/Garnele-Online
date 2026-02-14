@@ -24,13 +24,14 @@ import type { GetWpPageQuery } from '#gql';
 import * as helpers from '@/helpers';
 
 const mainElement = ref();
-const runtimeConfig = useRuntimeConfig();
+// const runtimeConfig = useRuntimeConfig();
 const wpHtml = ref();
 const isLoading = ref(true);
 
 const emit = defineEmits(['page-loaded']);
 
-const wpTestData = await GqlGetWpPage({ slug: 'black-demon' });
+const wpTestData = await GqlGetWpPage({ slug: 'sample-page' });
+console.log('wpTestData', wpTestData);
 handleWpTestData(wpTestData);
 
 onMounted(() => {

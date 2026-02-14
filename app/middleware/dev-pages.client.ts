@@ -3,15 +3,15 @@ export default defineNuxtRouteMiddleware(() => {
     return;
   }
 
-  const instance = window.__NUXT__;
+  const runtimeConfig = useRuntimeConfig();
 
-  if (!instance) {
+  if (!runtimeConfig) {
     // eslint-disable-next-line no-console
-    console.error('No nuxt instance found!');
+    console.error('No nuxt runtimeConfig found!');
     return;
   }
 
-  const { isDev } = instance.config.public;
+  const { isDev } = runtimeConfig.public;
 
   if (!isDev) {
     // eslint-disable-next-line no-console
