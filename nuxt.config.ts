@@ -9,6 +9,7 @@ import filesystem from 'fs';
  */
 const { env } = process;
 const apiBase = env.API_URL;
+const wordpressUrl = env.WORDPRESS_URL;
 const graphqlUrl = env.GRAPHQL_URL;
 const siteUrl = env.APP_URL;
 const environment = env.APP_ENV;
@@ -116,6 +117,7 @@ export default defineNuxtConfig({
     // Keys within public, will be also exposed to the client-side
     public: {
       apiBase,
+      wordpressUrl,
       graphqlUrl,
       GQL_HOST: graphqlUrl,
       siteUrl,

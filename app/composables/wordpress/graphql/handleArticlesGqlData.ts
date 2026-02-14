@@ -54,7 +54,7 @@ export default function (
     let slug = '';
 
     if (link) {
-      slug = link.replace('https://backend.garnele-online.de', '/articles');
+      slug = link.replace('https://backend.garnele-online.spletti-pixels.de', '/articles');
     }
 
     // get article dates
