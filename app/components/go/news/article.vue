@@ -107,7 +107,7 @@ function checkIfArticleIsNew() {
 
   .go-card {
     height: 100%;
-    box-shadow: 0 2px 6px 0 rgba($color: $color-black, $alpha: 0.35);
+    box-shadow: 0 0 6px 0 rgba($color: $color-black, $alpha: 0.20);
     border: 0 solid $color-gray-400;
     border-radius: 0;
     background-color: $color-white;
