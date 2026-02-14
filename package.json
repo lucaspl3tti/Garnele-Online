@@ -1,6 +1,6 @@
 {
   "name": "garnele-online",
-  "version": "4.0.0_alpha-0.1",
+  "version": "4.0.0",
   "description": "The official repo of the Garnele-Online project, the german online magazine for all topics of freshwater aquarium keeping.",
   "homepage": "https://garnele-online.de",
   "contributors": [
@@ -12,6 +12,7 @@
   ],
   "private": true,
   "scripts": {
+    "prepare": "nuxt prepare",
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",

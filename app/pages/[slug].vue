@@ -19,7 +19,7 @@
 </template>
 
 <script setup lang="ts">
-import type { GetWpPageQuery } from '#gql';
+import type { GetWpPageQuery, GetWpPostQuery } from '#gql';
 import type { BreadcrumbItem } from '@/interfaces/components/misc.interface';
 import type { Meta } from '@unhead/vue';
 
@@ -31,6 +31,7 @@ const excerpt = ref('');
 const type = ref('');
 const html = ref('');
 const lastModified = ref('');
+const isPage = ref(true);
 
 const breadcrumbItems: Ref<BreadcrumbItem[]> = ref([]);
 const error = ref(false);
@@ -44,7 +45,19 @@ if (slug === 'legal' || slug === 'privacy') {
 }
 
 const isServerFetch = !import.meta.client;
-const fetchData = await GqlGetWpPage({ slug: slug });
+let fetchData: GetWpPageQuery|GetWpPostQuery = null;
+
+fetchData = await GqlGetWpPage({ slug: slug });
+
+if (!fetchData || !fetchData.pageBy) {
+  fetchData = await GqlGetWpPost({ slug: slug });
+  isPage.value = false;
+}
+
+if (!fetchData || (isPage.value && !fetchData.pageBy) || (!isPage.value && !fetchData.post)) {
+  throw createError({ status: 404, statusText: 'Page or Article not Found' });
+}
+
 const siteMeta: Meta[] = await getSeoData(fetchData);
 await handleResponseData(fetchData);
 
@@ -71,7 +84,7 @@ useHead({
 });
 
 function getSeoData(response: GetWpPageQuery): Meta[] {
-  const data = response.pageBy;
+  const data = isPage.value ? response.pageBy : response.post;
 
   if (!data) {
     error.value = true;
@@ -108,7 +121,7 @@ function getSeoData(response: GetWpPageQuery): Meta[] {
 }
 
 function handleResponseData(response: GetWpPageQuery) {
-  const data = response.pageBy;
+  const data = isPage.value ? response.pageBy : response.post;
 
   if (!data) {
     error.value = true;
