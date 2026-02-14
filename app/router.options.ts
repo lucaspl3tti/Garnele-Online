@@ -1,4 +1,10 @@
-import type { RouterConfig } from '@nuxt/schema'
+import type { RouterConfig } from '@nuxt/schema';
+
+import {
+  defaultScrollBehavior,
+  defaultScrollOffset,
+  scrollToAnchorOffset,
+} from '@/consts/scroll-options.consts';
 
 // https://router.vuejs.org/api/interfaces/routeroptions.html
 export default <RouterConfig>{
@@ -6,12 +12,11 @@ export default <RouterConfig>{
     if (to.hash) {
       return {
         el: to.hash,
-        behavior: 'smooth'
-      }
+        top: scrollToAnchorOffset,
+        behavior: defaultScrollBehavior,
+      };
     }
 
-    return {
-      behavior: 'smooth'
-    }
+    return { top: defaultScrollOffset, behavior: defaultScrollBehavior };
   },
-}
+};

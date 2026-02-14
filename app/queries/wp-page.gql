@@ -1,0 +1,15 @@
+query GetWpPage($slug: String!) {
+  pageBy(uri: $slug) {
+    id
+    slug
+    title
+    excerpt
+    content
+    date
+    modified
+    contentTypeName
+    parentId
+    menuOrder
+    status
+  }
+}

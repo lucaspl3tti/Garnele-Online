@@ -1,0 +1,148 @@
+/**
+* ##### Media Query Mixins #####
+*/
+// resposive behavior
+@mixin phone-only {
+  @media (max-width: ($breakpoint-sm - 1px)) {
+    @content;
+  }
+}
+
+@mixin phone-portrait-up {
+  @media (min-width: $breakpoint-sm) {
+    @content;
+  }
+}
+
+@mixin phone-portrait-down {
+  @media (max-width: ($breakpoint-sm - 1px)) {
+    @content;
+  }
+}
+
+@mixin tablet-up {
+  @media (min-width: $breakpoint-md) {
+    @content;
+  }
+}
+
+@mixin tablet-down {
+  @media (max-width: ($breakpoint-md - 1px)) {
+    @content;
+  }
+}
+
+
+@mixin tablet-only {
+  @media (min-width: $breakpoint-md) and (max-width: $breakpoint-lg) {
+    @content;
+  }
+}
+
+@mixin tablet-portrait-up {
+  @media (min-width: $breakpoint-lg) {
+    @content;
+  }
+}
+
+@mixin tablet-portrait-down {
+  @media (max-width: ($breakpoint-lg - 1px)) {
+    @content;
+  }
+}
+
+@mixin tablet-portrait-only {
+  @media (min-width: $breakpoint-lg) and (max-width: $breakpoint-xl) {
+    @content;
+  }
+}
+
+@mixin between-tablet-and-desktop {
+  @media (min-width: $breakpoint-md) and (max-width: $breakpoint-xl) {
+    @content;
+  }
+}
+
+@mixin desktop-up {
+  @media (min-width: $breakpoint-xl) {
+    @content;
+  }
+}
+
+@mixin desktop-down {
+  @media (max-width: ($breakpoint-xl - 1px)) {
+    @content;
+  }
+}
+
+@mixin desktop-only {
+  @media (min-width: $breakpoint-xl) and (max-width: $breakpoint-xxl) {
+    @content;
+  }
+}
+
+@mixin desktop-medium-up {
+  @media (min-width: $breakpoint-xxl) {
+    @content;
+  }
+}
+
+@mixin desktop-medium-down {
+  @media (max-width: ($breakpoint-xxl - 1px)) {
+    @content;
+  }
+}
+
+@mixin desktop-medium-only {
+  @media (min-width: $breakpoint-xxl) and (max-width: $breakpoint-3xl) {
+    @content;
+  }
+}
+
+@mixin desktop-large-up {
+  @media (min-width: $breakpoint-3xl) {
+    @content;
+  }
+}
+
+@mixin desktop-large-down {
+  @media (max-width: ($breakpoint-3xl - 1px)) {
+    @content;
+  }
+}
+
+@mixin desktop-large-only {
+  @media (min-width: $breakpoint-3xl) and (max-width: $breakpoint-4xl) {
+    @content;
+  }
+}
+
+@mixin desktop-xlarge-up {
+  @media (min-width: $breakpoint-4xl) {
+    @content;
+  }
+}
+
+@mixin desktop-xlarge-down {
+  @media (max-width: ($breakpoint-4xl - 1px)) {
+    @content;
+  }
+}
+
+@mixin desktop-xlarge-only {
+  @media (min-width: $breakpoint-4xl) and (max-width: $breakpoint-4k) {
+    @content;
+  }
+}
+
+@mixin desktop-4k-up {
+  @media (min-width: $breakpoint-4k) {
+    @content;
+  }
+}
+
+@mixin desktop-4k-down {
+  @media (max-width: ($breakpoint-4k - 1px)) {
+    @content;
+  }
+}

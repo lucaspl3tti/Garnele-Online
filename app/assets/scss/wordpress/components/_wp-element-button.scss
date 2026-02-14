@@ -1,0 +1,69 @@
+.wp-block-button {
+  &__width-25 {
+    width: 25%;
+  }
+
+  &__width-50 {
+    width: 50%;
+  }
+
+  &__width-75 {
+    width: 75%;
+  }
+
+  &__width-100 {
+    width: 100%;
+  }
+}
+
+.wp-element-button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 150px;
+  height: 50px;
+  border: 1px solid $color-secondary;
+  border-radius: 40px;
+  background-color: $color-secondary;
+  padding: spacing(3);
+  overflow: hidden;
+  outline: 0;
+  color: $color-white;
+  font-weight: $font-weight-medium;
+  text-align: center;
+  text-decoration: none;
+  transition: color $animation-speed,
+    background-color $animation-speed,
+    border-color $animation-speed;
+
+  .bi {
+    margin-left: spacing(1);
+    transition: transform 0.25s ease-in;
+  }
+
+  &:hover {
+    border-color: $color-secondary-700;
+    background-color: $color-secondary-700;
+    color: $color-white;
+    text-decoration: none;
+
+    .bi {
+      transform: translateX(spacing(2));
+    }
+  }
+
+  &:active {
+    border-color: $color-secondary-300 !important;
+    background-color: $color-secondary-300 !important;
+    color: $color-black !important;
+  }
+
+  &:focus {
+    box-shadow: none;
+    border-color: $color-secondary-400;
+    background-color: $color-secondary-400;
+    color: $color-white;
+  }
+}

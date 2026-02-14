@@ -1,2 +1,2 @@
-const getRoutes = require('./modules/getRoutesModule')
-getRoutes()
+const getRoutes = require('./modules/getRoutesModule');
+getRoutes();

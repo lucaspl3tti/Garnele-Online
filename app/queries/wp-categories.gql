@@ -1,0 +1,15 @@
+# Retrieve all categories
+query GetWpCategories($exclude: [ID] = "22") {
+  categories(where: {exclude: $exclude}) {
+    nodes {
+      ...categoryFields
+    }
+  }
+}
+
+# Retrieve category by ID
+query GetWpCategory($id: ID!) {
+  category(idType: DATABASE_ID, id: $id) {
+    ...categoryFields
+  }
+}
