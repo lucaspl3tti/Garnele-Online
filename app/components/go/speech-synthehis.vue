@@ -4,28 +4,32 @@
     class="go-speech-synthehis"
   >
     <transition>
-      <div
-        v-show="speech.isPlaying.value || isInitiallyStarted"
-        v-b-tooltip.hover.bottom="'Stoppen'"
-        class="go-speech-synthehis__btn go-speech-synthehis__cancel"
-        @click="onClickSpeechCancel"
-      >
-        <go-icon name="stop-circle" pack="bi" size="32" />
+      <div class="go-speech-synthehis__cancel-wrapper">
+        <div
+          v-show="speech.isPlaying.value || isInitiallyStarted"
+          v-b-tooltip.hover.bottom="'Stoppen'"
+          class="go-speech-synthehis__btn go-speech-synthehis__cancel"
+          @click="onClickSpeechCancel"
+        >
+          <go-icon name="stop-circle" pack="bi" size="32" />
+        </div>
       </div>
     </transition>
 
-    <div
-      v-b-tooltip.hover.bottom="toggleTooltipText"
-      :class="[
-        'go-speech-synthehis__btn',
-        'go-speech-synthehis__toggle',
-        { 'go-speech-synthehis__btn--load': isLoading },
-      ]"
-      @click="onClickSpeechToggle"
-    >
-      <go-icon v-if="!isLoading" :name="icon" pack="bi" size="32" />
+    <div class="go-speech-synthehis__toggle-wrapper">
+      <div
+        v-b-tooltip.hover.bottom="toggleTooltipText"
+        :class="[
+          'go-speech-synthehis__btn',
+          'go-speech-synthehis__toggle',
+          { 'go-speech-synthehis__btn--load': isLoading },
+        ]"
+        @click="onClickSpeechToggle"
+      >
+        <go-icon v-if="!isLoading" :name="icon" pack="bi" size="32" />
 
-      <b-spinner v-else label="Spinning" />
+        <b-spinner v-else label="Spinning" />
+      </div>
     </div>
   </div>
 </template>

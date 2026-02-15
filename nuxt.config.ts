@@ -229,6 +229,13 @@ export default defineNuxtConfig({
     'nuxt-typed-router',
   ],
 
+  bootstrapVueNext: {
+    composables: {
+      useColorMode: false,
+      all: true,
+    },
+  },
+
   colorMode: {
     // default value of $colorMode.preference
     preference: isDarkModeEnabled ? 'system' : 'light',
@@ -242,9 +249,7 @@ export default defineNuxtConfig({
     storageKey: 'nuxt-color-mode',
   },
 
-  device: {
-    refreshOnResize: true,
-  },
+  device: {},
 
   eslint: {},
 
@@ -252,6 +257,8 @@ export default defineNuxtConfig({
     indexable: !isDev,
     url: siteUrl,
     name: 'Garnele-Online.de',
+    description: siteDescription,
+    defaultLocale: siteDefaultLanguage,
   },
 
   socialShare: {

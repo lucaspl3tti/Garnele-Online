@@ -24,15 +24,16 @@ $color-theme-dark-primary-light: #084837;
 // secondary color variants
 $color-secondary: #8e6d33;
 
+$color-secondary-800: #403013;
 $color-secondary-700: #61481C;
 $color-secondary-600: $color-secondary;
 $color-secondary-500: #BF9742;
 $color-secondary-400: #E6B325;
 $color-secondary-300: #F3C892;
 
-$color-theme-dark-secondary-dark: #403013;
-$color-theme-dark-secondary: #61481C;
-$color-theme-dark-secondary-light: #8e6d33;
+$color-theme-dark-secondary-dark: $color-secondary-800;
+$color-theme-dark-secondary: $color-secondary-700;
+$color-theme-dark-secondary-light: $color-secondary;
 
 $color-theme-dark-secondary-400: #c89814;
 

@@ -29,8 +29,18 @@ const properties = withDefaults(defineProps<BreadcrumbProperties>(), {
   margin-bottom: spacing(8);
 
   &__item {
+    a {
+      color: $color-secondary-700;
+
+      &:not(.active) {
+        &:hover {
+          color: $color-secondary;
+        }
+      }
+    }
+
     &.active {
-      color: $color-primary-400;
+      color: $color-primary-light;
     }
 
     .disabled {

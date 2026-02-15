@@ -1,6 +1,7 @@
 <template>
   <go-button
     :class="['scroll-to-top', scrolled ? 'show' : '']"
+    aria-label="Gehe zum Seitenanfang"
     variant="secondary"
     is-icon-btn
     @click="onClickScrollToTop"

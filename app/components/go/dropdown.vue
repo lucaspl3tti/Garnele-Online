@@ -10,6 +10,7 @@
         { show: isOpen },
         ...buttonClasses,
       ]"
+      :aria-label="buttonText"
       @click="onDropdownToggleClick"
     >
       <slot name="button-text">

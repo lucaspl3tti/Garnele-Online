@@ -23,10 +23,15 @@ p {
   }
 }
 
-a {
-  color: $color-secondary;
+a,
+.btn-link {
+  color: $color-secondary-700;
   text-decoration: none;
-  transition: color 0.2s;
+  transition: color $animation-speed;
+
+  &:hover {
+    color: $color-secondary;
+  }
 
   .nuxt-icon {
     position: relative;
@@ -96,7 +101,6 @@ img {
 
   a {
     &:hover {
-      color: $color-secondary-700;
       text-decoration: none;
 
       .nuxt-icon svg {

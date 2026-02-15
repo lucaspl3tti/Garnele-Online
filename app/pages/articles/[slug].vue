@@ -137,6 +137,8 @@ import { sharingNetworks } from '@/consts/social-sharing.consts';
 import { ObjectAccess } from '@helper/object-access.helper';
 import { Utilities } from '@helper/utilities.helper';
 
+const runtimeConfig = useRuntimeConfig();
+const { siteUrl } = runtimeConfig.public;
 const route = useRoute();
 const router = useRouter();
 const { slug } = route.params as { slug: string };
@@ -212,6 +214,19 @@ useHead({
   title: `${title.value} - Artikel`,
   meta: [...siteMeta],
 });
+
+useSchemaOrg([
+  defineArticle({
+    headline: title.value,
+    description: excerpt.value,
+    datePublished: publishedDate.value,
+    dateModified: formatDate(lastModified.value),
+    author: {
+      name: author.value,
+      url: siteUrl,
+    },
+  }),
+]);
 
 async function getSeoData(response: GetWpPostQuery): Promise<Meta[]> {
   const data: GraphQLArticleQueryFormatted = transformGraphQLResponse(response);

@@ -13,12 +13,12 @@
         { 'go-toc-list__item--sublist': hasSubheadings(heading) },
       ]"
     >
-      <nuxt-link
-        class="hover-underline"
+      <div
+        class="btn btn-link hover-underline"
         @click="onClickTocItem(heading.id)"
       >
         {{ getListItemIndex(index + 1) }} {{ heading.text }}
-      </nuxt-link>
+      </div>
 
       <go-toc-list
         v-if="heading.subheadings.length"
@@ -75,14 +75,8 @@ function onClickTocItem(id: string|number): void {
   padding: 0;
   list-style: none;
 
-  a {
+  .btn-link {
     cursor: pointer;
   }
-
-  // &__item {
-  //   &--sublist {
-  //     margin-bottom: spacing(3);
-  //   }
-  // }
 }
 </style>
