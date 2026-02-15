@@ -88,13 +88,20 @@ export default defineNuxtConfig({
     css: {
       preprocessorOptions: {
         scss: {
-          additionalData: '@use "sass:map"; @use "sass:color"; @use "sass:meta"; @use "sass:list"; @import "@/assets/scss/abstracts/variables.scss";', // eslint-disable-line max-len
+          additionalData: `
+            @use "sass:map";
+            @use "sass:color";
+            @use "sass:meta";
+            @use "sass:list";
+            @use "sass:math";
+            @import "@/assets/scss/abstracts/abstracts";
+            @import "@/assets/scss/vendor/bootstrap/functions";
+          `,
           quietDeps: true,
           silenceDeprecations: [
             'color-functions',
             'global-builtin',
             'import',
-            // 'mixed-decls',
             'legacy-js-api',
           ],
         },
@@ -107,9 +114,9 @@ export default defineNuxtConfig({
           '**/public/**',
           '**/static/**',
           '**/.git/**',
-        ]
-      }
-    }
+        ],
+      },
+    },
   },
 
   // config of the app
@@ -204,22 +211,22 @@ export default defineNuxtConfig({
     dirs: [ 'composables/**' ],
   },
 
-  css: ['bootstrap/dist/css/bootstrap.css', '@/assets/scss/main.scss'],
+  css: ['@/assets/scss/main.scss'],
 
   // modules and module configs
   modules: [
-   '@bootstrap-vue-next/nuxt',
-   '@nuxtjs/color-mode',
-   '@nuxtjs/device',
-   '@nuxt/eslint',
-   '@nuxt/icon',
-   '@nuxtjs/seo',
-   '@nuxtjs/stylelint-module',
-   '@stefanobartoletti/nuxt-social-share',
-   '@vueuse/nuxt',
-   'nuxt-graphql-client',
-   'nuxt-icons',
-   'nuxt-typed-router',
+    '@bootstrap-vue-next/nuxt',
+    '@nuxtjs/color-mode',
+    '@nuxtjs/device',
+    '@nuxt/eslint',
+    '@nuxt/icon',
+    '@nuxtjs/seo',
+    '@nuxtjs/stylelint-module',
+    '@stefanobartoletti/nuxt-social-share',
+    '@vueuse/nuxt',
+    'nuxt-graphql-client',
+    'nuxt-icons',
+    'nuxt-typed-router',
   ],
 
   colorMode: {
@@ -255,4 +262,4 @@ export default defineNuxtConfig({
   stylelint: {
     failOnError: false,
   },
-})
+});

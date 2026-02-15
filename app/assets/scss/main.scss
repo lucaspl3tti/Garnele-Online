@@ -1,5 +1,4 @@
-@import '@/assets/scss/abstracts/variables.scss';
-@import '~/node_modules/bootstrap/scss/bootstrap';
+@import 'bootstrap/scss/bootstrap';
 @import '@/assets/scss/vendor/bootstrap/custom';
 
 // import wordpress styling ---> needs to be here, so it can be overwritten in other scss files
