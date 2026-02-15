@@ -8,7 +8,13 @@
 
         <div class="footer-main__logo">
           <nuxt-link to="/">
-            <img src="@/public/img/GO1Kopie.jpg" alt="Garnele-Online Original Logo" />
+            <img
+              src="@/public/img/GO1Kopie.jpg"
+              width="400"
+              height="80"
+              loading="lazy"
+              alt="Garnele-Online Original Logo"
+            />
           </nuxt-link>
         </div>
       </div>

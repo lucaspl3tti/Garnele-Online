@@ -25,11 +25,10 @@
               <div class="article-meta__other">
                 <p class="meta-info">
                   <span class="create-date">{{ publishedDate }}</span>
-                  <client-only>
-                    <span class="read-time">
-                      | {{ readTime }}min Lesezeit
-                    </span>
-                  </client-only>
+                  <span class="read-time">
+                    | {{ readTime }}min Lesezeit
+                  </span>
+
                   <span class="last-modified">
                     <br />{{ lastModifiedTime }}
                   </span>
@@ -38,15 +37,13 @@
             </div>
 
             <div v-if="hasToc" class="article-toc">
-              <client-only>
-                <p
-                  :class="['article-toc__toggle', { show: isOpenToc }]"
-                  @click="onClickTocToggle"
-                >
-                  Inhaltsverzeichnis
-                  <go-icon name="chevron-down" pack="bi" size="20" />
-                </p>
-              </client-only>
+              <p
+                :class="['article-toc__toggle', { show: isOpenToc }]"
+                @click="onClickTocToggle"
+              >
+                Inhaltsverzeichnis
+                <go-icon name="chevron-down" pack="bi" size="20" />
+              </p>
             </div>
 
             <div class="social-sharing">
@@ -59,16 +56,14 @@
           </div>
 
           <div class="article-header__toc">
-            <client-only>
-              <transition>
-                <go-table-of-contents
-                  v-show="isOpenToc"
-                  content-selector="#articleContent"
-                  @loaded-headings="onLoadedHeadings"
-                  @clicked-item="onClickTocItem"
-                />
-              </transition>
-            </client-only>
+            <transition>
+              <go-table-of-contents
+                v-show="isOpenToc"
+                content-selector="#articleContent"
+                @loaded-headings="onLoadedHeadings"
+                @clicked-item="onClickTocItem"
+              />
+            </transition>
           </div>
         </header>
 
@@ -170,7 +165,7 @@ const mainCategory: Ref<GraphQLCategory|undefined> = ref();
 
 const breadcrumbItems: Ref<BreadcrumbItem[]> = ref([]);
 const error = ref(false);
-const isLoading = ref(true);
+const isLoading = ref(false);
 const hasToc = ref(true);
 const isOpenToc = ref(false);
 const tocElement = ref();
@@ -187,6 +182,11 @@ const siteMeta: Meta[] = await getSeoData(articleData);
 await handleResponseData(articleData);
 await calculateLastModifiedTime();
 await getBreadcrumbData();
+readTime.value = calculateReadtime(removeHtmlTags(html.value));
+text.value = `
+  ${removeHtmlTags(title.value)}
+  ${removeHtmlTags(excerpt.value)}
+`;
 
 onMounted(async () => {
   if (articleData?.post?.contentTypeName === 'page') {
@@ -196,11 +196,6 @@ onMounted(async () => {
   replaceWpBtns(mainElement.value);
   addLinkStyling(mainElement.value);
 
-  text.value = `
-    ${removeHtmlTags(title.value)}
-    ${removeHtmlTags(excerpt.value)}
-  `;
-
   if (articleElement.value) {
     text.value = `
       ${text.value}
@@ -208,7 +203,7 @@ onMounted(async () => {
     `;
   }
 
-  readTime.value = calculateReadtime(html.value);
+  // readTime.value = calculateReadtime(html.value);
   isLoading.value = false;
   emit('page-loaded');
 });

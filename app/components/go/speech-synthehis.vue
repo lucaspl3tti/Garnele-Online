@@ -1,35 +1,33 @@
 <template>
-  <client-only>
-    <div
-      v-if="speech.isSupported && text.length !== 0"
-      class="go-speech-synthehis"
-    >
-      <transition>
-        <div
-          v-show="speech.isPlaying.value || isInitiallyStarted"
-          v-b-tooltip.hover.bottom="'Stoppen'"
-          class="go-speech-synthehis__btn go-speech-synthehis__cancel"
-          @click="onClickSpeechCancel"
-        >
-          <go-icon name="stop-circle" pack="bi" size="32" />
-        </div>
-      </transition>
-
+  <div
+    v-if="text.length !== 0"
+    class="go-speech-synthehis"
+  >
+    <transition>
       <div
-        v-b-tooltip.hover.bottom="toggleTooltipText"
-        :class="[
-          'go-speech-synthehis__btn',
-          'go-speech-synthehis__toggle',
-          { 'go-speech-synthehis__btn--load': isLoading },
-        ]"
-        @click="onClickSpeechToggle"
+        v-show="speech.isPlaying.value || isInitiallyStarted"
+        v-b-tooltip.hover.bottom="'Stoppen'"
+        class="go-speech-synthehis__btn go-speech-synthehis__cancel"
+        @click="onClickSpeechCancel"
       >
-        <go-icon v-if="!isLoading" :name="icon" pack="bi" size="32" />
-
-        <b-spinner v-else label="Spinning" />
+        <go-icon name="stop-circle" pack="bi" size="32" />
       </div>
+    </transition>
+
+    <div
+      v-b-tooltip.hover.bottom="toggleTooltipText"
+      :class="[
+        'go-speech-synthehis__btn',
+        'go-speech-synthehis__toggle',
+        { 'go-speech-synthehis__btn--load': isLoading },
+      ]"
+      @click="onClickSpeechToggle"
+    >
+      <go-icon v-if="!isLoading" :name="icon" pack="bi" size="32" />
+
+      <b-spinner v-else label="Spinning" />
     </div>
-  </client-only>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -63,7 +61,7 @@ onMounted(() => {
       synth.value = window.speechSynthesis;
 
       if (!synth.value) {
-        return console.error('SpeechSynthesis is not supported'); // eslint-disable-line no-console, max-len
+        return console.error('SpeechSynthesis is not supported');
       }
 
       getVoice();
@@ -74,10 +72,16 @@ onMounted(() => {
 watch(speech.isPlaying, async () => {
   isLoading.value = false;
 
-  if (!isInitiallyStarted.value) {isInitiallyStarted.value = true;}
+  if (!isInitiallyStarted.value) {
+    isInitiallyStarted.value = true;
+  }
 });
 
 async function onClickSpeechToggle() {
+  if (!speech.isSupported) {
+    console.error('SpeechSynthesis is not supported on your device!');
+  }
+
   isReading.value = !isReading.value;
   if (!voice.value) {await getVoice();}
 
@@ -101,10 +105,13 @@ function getVoice() {
 
   voice.value = voices.value.find((voice) => voice.name === 'Martin');
 
-  if (!voice.value)
-    {voice.value = voices.value.find((voice) => voice.name === 'Anna');}
+  if (!voice.value) {
+    voice.value = voices.value.find((voice) => voice.name === 'Anna');
+  }
 
-  if (!voice.value) {voice.value = voices.value[0];}
+  if (!voice.value) {
+    voice.value = voices.value[0];
+  }
 }
 
 async function play() {

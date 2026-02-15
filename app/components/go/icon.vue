@@ -11,19 +11,18 @@
       :style="`width: ${size}px; height: ${size}px; color: ${color};`"
     />
 
-    <client-only v-else>
-      <span
-        :class="iconClasses"
+    <span
+      v-else
+      :class="iconClasses"
+      :style="`width: ${size}px; height: ${size}px;`"
+    >
+      <icon
+        :name="`${pack}:${name}`"
+        :size="size"
+        :color="color"
         :style="`width: ${size}px; height: ${size}px;`"
-      >
-        <icon
-          :name="`${pack}:${name}`"
-          :size="size"
-          :color="color"
-          :style="`width: ${size}px; height: ${size}px;`"
-        />
-      </span>
-    </client-only>
+      />
+    </span>
   </span>
 </template>
 
