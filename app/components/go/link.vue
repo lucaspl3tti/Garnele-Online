@@ -9,6 +9,7 @@
       v-if="!isExternal"
       :to="to"
       :title="title"
+      class="go-link__link"
     >
       <span :class="[{ 'hover-underline': !noUnderline }]"><slot /></span>
       <slot name="append" />
@@ -20,6 +21,7 @@
       :target="target"
       :rel="rel"
       :title="title"
+      class="go-link__link"
     >
       <span :class="[{ 'hover-underline': !noUnderline }]"><slot /></span>
       <slot name="append" />

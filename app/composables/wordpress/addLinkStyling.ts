@@ -12,6 +12,7 @@ export default function (element: HTMLElement, isLegalPage = false): void {
     const hasWpBtnClass = link.classList.contains('wp-element-button');
     const hasBtnClass = link.classList.contains('btn');
     const hasTagClass = link.classList.contains('keyword');
+    const hasGoLinkClass = link.classList.contains('go-link__link');
     let isBreadcrumbItem = false;
     let isTocItem = false;
     const { parentElement } = link;
@@ -42,7 +43,8 @@ export default function (element: HTMLElement, isLegalPage = false): void {
       hasBtnClass ||
       hasTagClass ||
       isBreadcrumbItem ||
-      isTocItem
+      isTocItem ||
+      hasGoLinkClass
     ) {
       return;
     }
