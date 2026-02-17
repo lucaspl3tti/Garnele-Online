@@ -31,7 +31,6 @@ $space-base: 4px;
   $inline: false,
 ) {
   $display: if($inline, inline-flex, flex);
-
   display: $display;
   flex-flow: $flow;
 
@@ -56,7 +55,6 @@ $space-base: 4px;
   $inline: false,
 ) {
   $display: if($inline, inline-grid, grid);
-
   display: $display;
 
   @if $gap {
@@ -75,7 +73,6 @@ $space-base: 4px;
 // box model
 @mixin border($width: 1px, $style: solid, $color: $color-black, $radius: 0) {
   $border: if($width == 0, $width, $width $style $color);
-
   border: $border;
   border-radius: $radius;
 }
@@ -85,6 +82,7 @@ $space-base: 4px;
   height: $height;
 }
 
+// stylelint-disable-next-line scss/at-mixin-pattern
 @mixin paddingY(
   $paddingTop,
   $paddingBottom: $paddingTop,
@@ -93,6 +91,7 @@ $space-base: 4px;
   padding-bottom: $paddingBottom;
 }
 
+// stylelint-disable-next-line scss/at-mixin-pattern
 @mixin paddingX(
   $paddingLeft,
   $paddingRight: $paddingLeft,
@@ -101,6 +100,7 @@ $space-base: 4px;
   padding-right: $paddingRight;
 }
 
+// stylelint-disable-next-line scss/at-mixin-pattern
 @mixin marginY(
   $marginTop,
   $marginBottom: $marginTop,
@@ -109,6 +109,7 @@ $space-base: 4px;
   margin-bottom: $marginBottom;
 }
 
+// stylelint-disable-next-line scss/at-mixin-pattern
 @mixin marginX(
   $marginLeft,
   $marginRight: $marginLeft,

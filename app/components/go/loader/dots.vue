@@ -223,7 +223,7 @@ $loader-dots-border-radius: 50%;
   &.dots-spinning {
     --dots-size: 3rem;
     --dots-speed: .9s;
-    --dots-shadow-color: rgb(#{$color-secondary} / 0.6);
+    --dots-shadow-color: rgb(#{$color-secondary} / 60%);
 
     .go-loader-dots__wrapper {
       position: relative;

@@ -110,7 +110,7 @@ const footerMenuItems: FooterMenuItem[] = [
 .footer-main {
   width: 100vw;
   max-width: 100%;
-  box-shadow: inset 0 2px 6px 0 rgba($color: $color-black, $alpha: 0.5);
+  box-shadow: inset 0 2px 6px 0 rgba($color: $color-black, $alpha: 50%);
   background: $gradient-primary-reversed;
   padding: spacing(12) 0;
   color: $color-white;

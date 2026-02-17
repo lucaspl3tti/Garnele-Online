@@ -16,7 +16,7 @@
 </template>
 
 <script setup lang="ts">
-import type { BreadcrumbProperties, BreadcrumbItem } from '@/interfaces/components/misc.interface'; // eslint-disable-line max-len
+import type { BreadcrumbProperties } from '@/interfaces/components/misc.interface';
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const properties = withDefaults(defineProps<BreadcrumbProperties>(), {

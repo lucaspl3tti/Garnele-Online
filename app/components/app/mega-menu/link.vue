@@ -22,10 +22,8 @@ const properties = withDefaults(defineProps<MegaMenuLink>(), {
   title: undefined,
 });
 
-/* eslint-disable max-len */
 checkComponentPropertyValidity(properties.target, 'target', 'app-mgea-menu-link', true);
 checkComponentPropertyValidity(properties.title, 'title', 'app-mgea-menu-link', true);
-/* eslint-enable max-len */
 
 const emit = defineEmits(['link-click']);
 

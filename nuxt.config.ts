@@ -16,7 +16,8 @@ const environment = env.APP_ENV;
 const enableDebug = env.ENABLE_DEBUG;
 const enableDarkTheme = env.ENABLE_DARK_THEME;
 const devServerPort = env.APP_DEV_SERVER_PORT;
-const enableSsr = env.ENABLE_SSR;
+const enableLocalSsl = env.ENABLE_LOCAL_SSL;
+const localDevUrl = env.LOCAL_DEV_SSL_URL;
 
 /**
  * Config data
@@ -24,36 +25,12 @@ const enableSsr = env.ENABLE_SSR;
 const isDev = environment === 'dev';
 const isDebugEnabled = enableDebug == '1';
 const isDarkModeEnabled = enableDarkTheme == '1';
-const isSsrEnabled = enableSsr == '1';
+const isLocalSslEnabled = enableLocalSsl == '1';
 
 const siteTitle = 'Garnele-Online.de';
 const siteDescription = 'Das Online-Magazin für alle Bereiche der Süßwasser Aquaristik mit Fokus auf den Wirbellosen.'; // eslint-disable-line max-len
 const siteDefaultLanguage = 'de-DE';
 const appColor = '#064635';
-
-/**
- * get nuxt routes
- */
-const routesFilepath = __dirname + '/serverMiddleware/nuxtRoutes.txt';
-let nuxtRoutes: Array<string> = [];
-
-// check if routes file exists
-const routesFileExists = filesystem.existsSync(routesFilepath) ? true : false;
-
-let articleRouteCount = 0;
-
-// count article routes
-if (routesFileExists) {
-  const foundRoutes = filesystem
-    .readFileSync(routesFilepath)
-    .toString()
-    .split('\n');
-  nuxtRoutes = foundRoutes.filter((route: string) => route != '');
-
-  articleRouteCount = [...nuxtRoutes].filter((route: string): boolean => {
-    return route.includes('/articles/');
-  }).length;
-}
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -61,26 +38,17 @@ export default defineNuxtConfig({
   devtools: { enabled: isDev },
   debug: isDebugEnabled,
   devServer: {
-    host: 'garnele-online-2025.internal.jls',
+    host: isLocalSslEnabled ? localDevUrl : 'localhost',
     port: Number(devServerPort) || 3000,
-    https: {
+    https: isLocalSslEnabled ? {
       key: './ssl/localhost-key.pem',
       cert: './ssl/localhost.pem',
-    },
+    } : undefined,
   },
 
   alias: {
     '~': resolve(__dirname, './'),
     '@helper': resolve(__dirname, './app/helpers/helper'),
-  },
-
-  // nitro config
-  nitro: {
-    prerender: {
-      crawlLinks: !isSsrEnabled,
-      routes: !isSsrEnabled ? [...nuxtRoutes] : undefined,
-      ignore: ['/development/**'],
-    },
   },
 
   // vite config
@@ -130,7 +98,6 @@ export default defineNuxtConfig({
       siteUrl,
       isDev,
       isDarkModeEnabled,
-      maxArticlesCount: articleRouteCount,
       siteName: siteTitle,
       siteDescription,
       language: siteDefaultLanguage,

@@ -15,11 +15,9 @@ export default function (element: HTMLElement): void {
     const parentContainer = wpBtn.parentElement;
 
     if (parentContainer !== null) {
-      /* eslint-disable max-len */
       const isButtonContainer = parentContainer.classList.contains('wp-block-button');
       const hasBlockBtnClass = parentContainer.classList.contains('has-custom-width');
       const isWidth25Percent = parentContainer.classList.contains('wp-block-button__width-25');
-      /* eslint-enable max-len */
 
       if (isButtonContainer && hasBlockBtnClass && !isWidth25Percent) {
         isBlockBtn = true;

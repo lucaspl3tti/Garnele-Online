@@ -40,12 +40,10 @@ const properties = withDefaults(defineProps<LinkProperties>(), {
   noUnderline: false,
 });
 
-/* eslint-disable max-len */
 checkComponentPropertyValidity(properties.to, 'to', 'link', true);
 checkComponentPropertyValidity(properties.title, 'title', 'link', true);
 checkComponentPropertyValidity(properties.theme, 'theme', 'link', true, colorVariantsBasic);
 checkComponentPropertyValidity(properties.target, 'target', 'link', true, linkTarget);
-/* eslint-enable max-len */
 
 const rel = computed<string>((): string => properties.target === '_blank'
   ? 'noopener noreferrer'

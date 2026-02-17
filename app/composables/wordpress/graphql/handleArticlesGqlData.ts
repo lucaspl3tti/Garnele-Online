@@ -10,6 +10,8 @@ export default function (
   isServerFetch = false,
 ): FormattedArticle[] {
   const foundArticles: FormattedArticle[] = [];
+  const runtimeConfig = useRuntimeConfig();
+  const { wordpressUrl } = runtimeConfig.public;
 
   Utilities.iterate(responseData, (article: GraphQLArticle) => {
     const {
@@ -54,7 +56,7 @@ export default function (
     let slug = '';
 
     if (link) {
-      slug = link.replace('https://backend.garnele-online.spletti-pixels.de', '/articles');
+      slug = link.replace(wordpressUrl, '/articles');
     }
 
     // get article dates
@@ -81,12 +83,10 @@ export default function (
     const postedOnDate = new Date(postedDateUnformatted);
     const currentDate = new Date();
 
-    /* eslint-disable max-len */
     const differenceInMilliseconds = currentDate.getTime() - postedOnDate.getTime();
     const differenceInMinutes = Math.floor(differenceInMilliseconds / (1000 * 60));
     const differenceInHours = Math.floor(differenceInMilliseconds / (1000 * 60 * 60));
     const differenceInDays = Math.floor(differenceInMilliseconds / (1000 * 60 * 60 * 24));
-    /* eslint-enable max-len */
 
     let postedOn = '';
     if (differenceInDays < 14) {
@@ -112,7 +112,7 @@ export default function (
     let featuredImageFormatted = '';
 
     if (!featuredImage || Utilities.isEmpty(featuredImage.sourceUrl)) {
-      featuredImageFormatted = 'https://garnele-online.de/garnele-online-banner.webp'; // eslint-disable-line max-len
+      featuredImageFormatted = 'https://garnele-online.de/garnele-online-banner.webp';
     } else {
       featuredImageFormatted = featuredImage.sourceUrl!;
     }

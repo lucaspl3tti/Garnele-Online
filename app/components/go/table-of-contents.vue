@@ -99,7 +99,7 @@ function onClickTocItem(id: string|number): void {
   max-width: 800px;
   margin: spacing(8) auto 0;
   border-radius: 0;
-  background-color: rgba($color: $color-success, $alpha: 0.25);
+  background-color: rgba($color: $color-success, $alpha: 25%);
   padding: spacing(6) spacing(8);
 }
 </style>

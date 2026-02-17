@@ -114,15 +114,15 @@ function onMenuItemClicked(): void {
     width: 100vw;
     max-width: 100%;
     height: 70px;
-    box-shadow: 0 2px 6px 0 rgba($color: $color-black, $alpha: 0.5);
+    box-shadow: 0 2px 6px 0 rgba($color: $color-black, $alpha: 50%);
     background: $gradient-primary;
     color: $color-white;
 
     .container {
       display: flex;
       flex-flow: row nowrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       height: 100%;
     }
   }
@@ -163,7 +163,7 @@ function onMenuItemClicked(): void {
 
   &.toggled {
     pointer-events: all;
-    box-shadow: -2px 0 6px 0 rgba($color: $color-black, $alpha: 0.5);
+    box-shadow: -2px 0 6px 0 rgba($color: $color-black, $alpha: 50%);
     transform: translateX(0);
   }
 }

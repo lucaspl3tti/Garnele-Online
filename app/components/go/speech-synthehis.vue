@@ -4,9 +4,11 @@
     class="go-speech-synthehis"
   >
     <transition>
-      <div class="go-speech-synthehis__cancel-wrapper">
+      <div
+        v-show="speech.isPlaying.value || isInitiallyStarted"
+        class="go-speech-synthehis__cancel-wrapper"
+      >
         <div
-          v-show="speech.isPlaying.value || isInitiallyStarted"
           v-b-tooltip.hover.bottom="'Stoppen'"
           class="go-speech-synthehis__btn go-speech-synthehis__cancel"
           @click="onClickSpeechCancel"
@@ -148,7 +150,7 @@ async function stop() {
 <style lang="scss">
 .go-speech-synthehis {
   position: relative;
-  @include flex($gap: spacing(2));
+  @include flex($gap: spacing(2)); // stylelint-disable-line at-rule-empty-line-before
 
   &__btn {
     @include flex;

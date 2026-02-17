@@ -134,7 +134,6 @@ function onClickDropdownItem(index: number, key: string): void {
     return;
   }
 
-  // eslint-disable-next-line max-len
   isActiveItem.value = properties.dropdownShowActiveItem && properties.dropdownItems
     ? properties.dropdownItems[index]
     : undefined;
@@ -168,7 +167,7 @@ function onClickDropdownItem(index: number, key: string): void {
 
       &:focus,
       &:focus-visible {
-        box-shadow: 0 0 6px 3px rgba($color: $color-primary, $alpha: 0.8);
+        box-shadow: 0 0 6px 3px rgba($color: $color-primary, $alpha: 80%);
         border-color: $color-primary-500;
         background-color: $color-primary-500;
         color: $color-white;

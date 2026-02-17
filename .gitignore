@@ -18,6 +18,8 @@ logs
 .fleet
 .idea
 .stylelintcache
+ssl/
+serverMiddleware/nuxtRoutes.txt
 
 # Local env files
 .env

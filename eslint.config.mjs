@@ -19,7 +19,7 @@ export default withNuxt([
     },
 
     rules: {
-      'max-len': ['error', { code: 80 }],
+      'max-len': ['error', { code: 100 }],
       indent: ['error', 2, { SwitchCase: 1 }],
 
       semi: ['error', 'always'],
@@ -37,6 +37,7 @@ export default withNuxt([
         array: false,
       }],
 
+      'no-empty-source': 0,
       'no-prototype-builtins': 0,
       'object-curly-spacing': ['error', 'always'],
       'no-console': ['error', { allow: ['warn', 'error'] }],

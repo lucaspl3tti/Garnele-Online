@@ -61,7 +61,7 @@ const html = ref('');
 const newestArticles: Ref<FormattedArticle[]> = ref([]);
 const errorHomepage = ref(false);
 const errorArticles = ref(false);
-const isLoading = ref(true);
+const isLoading = ref(false);
 
 const emit = defineEmits(['page-loaded']);
 

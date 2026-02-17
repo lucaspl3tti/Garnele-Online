@@ -5,7 +5,7 @@ h4,
 h5,
 h6 {
   color: $color-black;
-  word-break: break-word;
+  word-break: break-word; // stylelint-disable-line
   hyphens: auto;
 }
 

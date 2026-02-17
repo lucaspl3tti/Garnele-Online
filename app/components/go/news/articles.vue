@@ -26,10 +26,7 @@
 </template>
 
 <script setup lang="ts">
-import type { NewsArticlesProperties } from '@/interfaces/components/news.interface'; // eslint-disable-line max-len
-
-const runtimeConfig = useRuntimeConfig();
-const { maxArticlesCount } = runtimeConfig.public;
+import type { NewsArticlesProperties } from '@/interfaces/components/news.interface';
 
 const properties = withDefaults(defineProps<NewsArticlesProperties>(), {
   articles: undefined,
@@ -43,21 +40,16 @@ const properties = withDefaults(defineProps<NewsArticlesProperties>(), {
   isSearchPage: false,
 });
 
-/* eslint-disable max-len */
 checkComponentPropertyValidity(properties.articles, 'articles', 'news-articles', true);
 checkComponentPropertyValidity(properties.titleTag, 'title-tag', 'news-articles', true);
 checkComponentPropertyValidity(properties.errorWording, 'error-wording', 'news-articles', true);
-/* eslint-enable max-len */
 
 const description = computed(() => {
   const articlesCount = properties.articles.length;
-  const maxArticles = maxArticlesCount;
   const wording = properties.articles.length === 1 ? 'Beitrag' : 'Beiträge';
   let text;
 
-  if (properties.isAllArticlesPage) {
-    text = `${articlesCount} ${wording} von ${maxArticles} Beiträgen geladen`;
-  } else if (properties.isSearchPage) {
+  if (properties.isSearchPage) {
     text = `${articlesCount} ${wording} gefunden`;
   } else {
     text = `${articlesCount} ${wording} geladen`;

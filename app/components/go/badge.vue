@@ -30,14 +30,12 @@ const properties = withDefaults(defineProps<BadgeProperties>(), {
   size: 'xs',
 });
 
-/* eslint-disable max-len */
 checkComponentPropertyValidity(properties.size, 'size', 'badge', true, sizesExtra);
 checkComponentPropertyValidity(properties.variant, 'variant', 'badge', true, colorVariants);
-/* eslint-enable max-len */
 </script>
 
 <style lang="scss">
-@mixin badgeVariant($bg-color, $text-color: null, $border-color: $bg-color) {
+@mixin badge-variant($bg-color, $text-color: null, $border-color: $bg-color) {
   border-color: $bg-color;
   background-color: $bg-color;
 
@@ -53,49 +51,49 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'badge', true, col
   transition: color $animation-speed, background-color $animation-speed;
 
   &--primary {
-    @include badgeVariant(
+    @include badge-variant(
       $color-primary-700 !important,
       $color-white !important,
     );
   }
 
   &--secondary {
-    @include badgeVariant(
+    @include badge-variant(
       $color-secondary !important,
       $color-white !important,
     );
   }
 
   &--success {
-    @include badgeVariant(
+    @include badge-variant(
       $color-success-dark !important,
       $color-white !important,
     );
   }
 
   &--danger {
-    @include badgeVariant(
+    @include badge-variant(
       $color-danger !important,
       $color-white !important,
     );
   }
 
   &--warning {
-    @include badgeVariant(
+    @include badge-variant(
       $color-warning !important,
       $color-black !important,
     );
   }
 
   &--info {
-    @include badgeVariant(
+    @include badge-variant(
       $color-info !important,
       $color-black !important,
     );
   }
 
   &--light {
-    @include badgeVariant(
+    @include badge-variant(
       $color-white !important,
       $color-black !important,
       $color-black !important,
@@ -103,7 +101,7 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'badge', true, col
   }
 
   &--dark {
-    @include badgeVariant(
+    @include badge-variant(
       $color-black !important,
       $color-white !important,
     );
@@ -140,7 +138,7 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'badge', true, col
   &.go-badge {
     &--primary {
       &:hover {
-        @include badgeVariant(
+        @include badge-variant(
           color.adjust($color-primary-700, $lightness: 10%) !important,
         );
       }
@@ -148,7 +146,7 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'badge', true, col
 
     &--secondary {
       &:hover {
-        @include badgeVariant(
+        @include badge-variant(
           color.adjust($color-secondary, $lightness: -10%) !important,
         );
       }
@@ -156,7 +154,7 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'badge', true, col
 
     &--success {
       &:hover {
-        @include badgeVariant(
+        @include badge-variant(
           color.adjust($color-success-dark, $lightness: -10%) !important,
         );
       }
@@ -164,7 +162,7 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'badge', true, col
 
     &--danger {
       &:hover {
-        @include badgeVariant(
+        @include badge-variant(
           color.adjust($color-danger, $lightness: -10%) !important,
         );
       }
@@ -172,7 +170,7 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'badge', true, col
 
     &--warning {
       &:hover {
-        @include badgeVariant(
+        @include badge-variant(
           color.adjust($color-warning, $lightness: 10%) !important,
         );
       }
@@ -180,7 +178,7 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'badge', true, col
 
     &--info {
       &:hover {
-        @include badgeVariant(
+        @include badge-variant(
           color.adjust($color-info, $lightness: 10%) !important,
         );
       }
@@ -194,7 +192,7 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'badge', true, col
 
     &--dark {
       &:hover {
-        @include badgeVariant(
+        @include badge-variant(
           color.adjust($color-black, $lightness: 10%) !important,
         );
       }

@@ -2,7 +2,7 @@
 @import '@/assets/scss/vendor/bootstrap/custom';
 
 // import wordpress styling ---> needs to be here, so it can be overwritten in other scss files
-@import '@/assets/scss/wordpress/wordpress.scss';
+@import '@/assets/scss/wordpress/wordpress';
 
 // Import base styling
 @import '@/assets/scss/base/base';

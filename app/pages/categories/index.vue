@@ -175,8 +175,8 @@ function handleCategoriesResponse(response: GetWpCategoriesQuery) {
   .category {
     .card {
       height: 100%;
-      box-shadow: 0 0 6px 0 rgba($color: $color-black, $alpha: 0.35);
-      @include border(0, $color: $color-gray-400, $radius: 0);
+      box-shadow: 0 0 6px 0 rgba($color: $color-black, $alpha: 35%);
+      @include border(0, $color: $color-gray-400, $radius: 0); // stylelint-disable-line at-rule-empty-line-before
       background-color: $color-white;
 
       &-footer {

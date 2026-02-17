@@ -1,4 +1,4 @@
-@mixin buttonVariant($bg-color, $text-color) {
+@mixin button-variant($bg-color, $text-color) {
   border-color: $bg-color;
   background-color: $bg-color;
   color: $text-color;
@@ -55,49 +55,49 @@
   }
 
   &.btn-primary {
-    @include buttonVariant($color-primary, $color-white);
+    @include button-variant($color-primary, $color-white);
     transition: color $animation-speed,
       background-color $animation-speed,
       border-color $animation-speed;
 
     &:hover {
-      @include buttonVariant($color-primary-400, $color-white);
+      @include button-variant($color-primary-400, $color-white);
     }
 
     &:active {
-      @include buttonVariant($color-primary-700 !important, $color-white);
+      @include button-variant($color-primary-700 !important, $color-white);
     }
 
     &:focus,
     &:focus-visible {
-      box-shadow: 0 0 6px 3px rgba($color: $color-primary, $alpha: 0.8);
-      @include buttonVariant($color-primary-500, $color-white);
+      box-shadow: 0 0 6px 3px rgba($color: $color-primary, $alpha: 80%);
+      @include button-variant($color-primary-500, $color-white);
     }
   }
 
   &.btn-secondary {
-    @include buttonVariant($color-secondary, $color-white);
+    @include button-variant($color-secondary, $color-white);
     transition: color $animation-speed,
       background-color $animation-speed,
       border-color $animation-speed;
 
     &:hover {
-      @include buttonVariant($color-secondary-700, $color-white);
+      @include button-variant($color-secondary-700, $color-white);
     }
 
     &:active {
-      @include buttonVariant($color-secondary-400 !important, $color-white);
+      @include button-variant($color-secondary-400 !important, $color-white);
     }
 
     &:focus,
     &:focus-visible {
-      box-shadow: 0 0 6px 3px rgba($color: $color-secondary-700, $alpha: 0.8);
-      @include buttonVariant($color-secondary-500, $color-white);
+      box-shadow: 0 0 6px 3px rgba($color: $color-secondary-700, $alpha: 80%);
+      @include button-variant($color-secondary-500, $color-white);
     }
   }
 
   &.btn-light {
-    @include buttonVariant($color-white, $color-black);
+    @include button-variant($color-white, $color-black);
   }
 
   &.btn-sm {

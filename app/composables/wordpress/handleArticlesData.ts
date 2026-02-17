@@ -8,6 +8,8 @@ export default function (
   isServerFetching = false,
 ): FormattedArticle[] {
   const foundArticles: FormattedArticle[] = [];
+  const runtimeConfig = useRuntimeConfig();
+  const { wordpressUrl } = runtimeConfig.public;
 
   Utilities.iterate(responseData, (article: WpArticle) => {
     const {
@@ -41,7 +43,7 @@ export default function (
     }
 
     // get article slug
-    const slug = link.replace('https://backend.garnele-online.spletti-pixels.de', '/articles');
+    const slug = link.replace(wordpressUrl, '/articles');
 
     // get article dates
     const createDate = formatDate(date);

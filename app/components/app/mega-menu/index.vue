@@ -29,7 +29,8 @@ import { Utilities } from '@/helpers/helper/utilities.helper';
 
 const emit = defineEmits(['menu-item-clicked']);
 
-const { apiBase } = useRuntimeConfig().public;
+const runtimeConfig = useRuntimeConfig();
+const { wordpressUrl } = runtimeConfig.public;
 const menu = ref();
 const items: MegaMenuNavItem[] = [];
 const menuItems: Ref<MegaMenuNavItem[]> = ref([]);
@@ -71,12 +72,12 @@ function handleMenuItemData(menuItem: GraphQLMenuItem): MegaMenuNavItem|null {
   } = menuItem;
 
   if (Utilities.isEmpty(path)) {
-    console.error(`Path of menu item with ID "${id}" is empty, so it can not be added it to the menu.`); // eslint-disable-line no-console, max-len
+    console.error(`Path of menu item with ID "${id}" is empty, so it can not be added it to the menu.`); // eslint-disable-line max-len
     return null;
   }
 
   // format slug
-  let slug = path!.replace('https://backend.garnele-online.de', '');
+  let slug = path!.replace(wordpressUrl, '');
 
   if (slug === '/home/') {
     slug = '/';

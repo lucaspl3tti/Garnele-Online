@@ -2,7 +2,7 @@
   <div ref="pageContent" class="page-content">
     <h1>{{ heading }}</h1>
 
-    <h2 v-if="subheading.length > 0" class="subheading">
+    <h2 v-if="subheading && subheading.length > 0" class="subheading">
       {{ subheading }}
     </h2>
 
@@ -69,7 +69,7 @@ import type {
   PageContentOverviewProperties,
 } from '@/interfaces/components/misc.interface';
 import type { FormattedArticle } from '@/interfaces/app/articles.interface';
-import type { GraphQLArticlesQueryFormatted } from '@/interfaces/api/graphql.interface'; // eslint-disable-line max-len
+import type { GraphQLArticlesQueryFormatted } from '@/interfaces/api/graphql.interface';
 import type { ShallowRef } from 'vue';
 
 import { filterOptionsGeneral } from '@/consts/filter-options.consts';
@@ -87,12 +87,8 @@ const properties = withDefaults(defineProps<PageContentOverviewProperties>(), {
   isHomePage: false,
 });
 
-checkComponentPropertyValidity(properties.heading, 'heading', 'page-content-overview', true); // eslint-disable-line max-len
+checkComponentPropertyValidity(properties.heading, 'heading', 'page-content-overview', true);
 
-const runtimeConfig = useRuntimeConfig();
-const pageContent = ref();
-
-const { maxArticlesCount } = runtimeConfig.public;
 const isServerFetch = !import.meta.client;
 const isLoading = ref(true);
 const isLoadingMore = ref(false);
@@ -131,7 +127,7 @@ function handleResponseData(
   response: GetWpPostsByCategoryQuery|GetWpPostsByTagQuery,
   isLoadMore = false,
 ): void {
-  const data: GraphQLArticlesQueryFormatted = transformGraphQLResponse(response); // eslint-disable-line max-len
+  const data: GraphQLArticlesQueryFormatted = transformGraphQLResponse(response);
   const { posts, pageInfo } = data;
 
   if (!posts || posts.length === 0) {
@@ -165,22 +161,10 @@ function handleResponseData(
       filterArticleByDate(activeFilter.value.value);
     }
 
-    // eslint-disable-next-line max-len
-    loadMoreNotification.value = `Es wurden erfolgreich weitere ${news.length} Beiträge geladen.`;
+    loadMoreNotification.value = `Es wurden weitere ${news.length} Beiträge geladen.`;
 
-    if (properties.isAllArticlesPage) {
-      if (newsArticles.value.length !== maxArticlesCount) {
-        // eslint-disable-next-line max-len
-        loadMoreNotification.value += ` Bisher wurden ${newsArticles.value.length} von ${maxArticlesCount} Beiträgen geladen.`;
-      } else {
-        // eslint-disable-next-line max-len
-        loadMoreNotification.value += ` Es wurden alle ${maxArticlesCount} Beiträge erfolgreich geladen!`;
-      }
-    } else {
-      if (posts.length < maxArticles.value) {
-        // eslint-disable-next-line max-len
-        loadMoreNotification.value += ' Es wurden alle Beiträge erfolgreich geladen!';
-      }
+    if (!hasNextPage.value) {
+      loadMoreNotification.value = 'Keine weiteren Beiträge vorhanden!';
     }
 
     isLoadingMore.value = false;
@@ -291,6 +275,7 @@ async function onClickLoadMoreArticles(): Promise<void> {
   isLoadingMore.value = true;
   ++currentPage.value;
 
+  // eslint-disable-next-line max-len
   const articlesData: GetWpPostsByCategoryQuery|GetWpPostsByTagQuery|null = await getArticlesData(true);
 
   if (articlesData) {
@@ -303,6 +288,7 @@ async function onClickLoadMoreArticles(): Promise<void> {
 
 }
 
+// eslint-disable-next-line max-len
 async function getArticlesData(setAfter: boolean = false): Promise<GetWpPostsByCategoryQuery|GetWpPostsByTagQuery|null> {
   let articlesData: GetWpPostsByCategoryQuery|GetWpPostsByTagQuery|null = null;
 

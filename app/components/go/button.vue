@@ -25,7 +25,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ButtonProperties } from '@/interfaces/components/misc.interface'; // eslint-disable-line max-len
+import type { ButtonProperties } from '@/interfaces/components/misc.interface';
 import { buttonTypes, colorVariants, sizes } from '@/consts/misc.consts';
 
 const properties = withDefaults(defineProps<ButtonProperties>(), {
@@ -44,16 +44,14 @@ const properties = withDefaults(defineProps<ButtonProperties>(), {
   variant: 'primary',
 });
 
-/* eslint-disable max-len */
 checkComponentPropertyValidity(properties.size, 'size', 'button', true, sizes);
 checkComponentPropertyValidity(properties.tag, 'tag', 'button', true);
 checkComponentPropertyValidity(properties.type, 'type', 'button', true, buttonTypes);
 checkComponentPropertyValidity(properties.variant, 'variant', 'button', true, colorVariants);
-/* eslint-enable max-len */
 </script>
 
 <style lang="scss">
-@mixin buttonVariant($bg-color, $text-color) {
+@mixin button-variant($bg-color, $text-color) {
   border-color: $bg-color;
   background-color: $bg-color;
   color: $text-color;
@@ -69,7 +67,7 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'button', true, co
     );
     min-width: 150px;
     height: 50px;
-    @include border($color: $color-black, $radius: 40px);
+    @include border($color: $color-black, $radius: 40px); // stylelint-disable-line at-rule-empty-line-before
     background-color: $color-black;
     padding: spacing(3) spacing(5);
     outline: 0;
@@ -89,16 +87,16 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'button', true, co
       text-decoration: none;
 
       .nuxt-icon {
+        svg,
+        span {
+          transform: scale(1.2);
+        }
+
         &.bi-icon-arrow-right {
           svg,
           span {
             transform: translateX(spacing(2));
           }
-        }
-
-        svg,
-        span {
-          transform: scale(1.2);
         }
       }
     }
@@ -110,49 +108,49 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'button', true, co
   }
 
   &.btn-primary {
-    @include buttonVariant($color-primary, $color-white);
+    @include button-variant($color-primary, $color-white);
     transition: color $animation-speed,
       background-color $animation-speed,
       border-color $animation-speed;
 
     &:hover {
-      @include buttonVariant($color-primary-400, $color-white);
+      @include button-variant($color-primary-400, $color-white);
     }
 
     &:active {
-      @include buttonVariant($color-primary-700 !important, $color-white);
+      @include button-variant($color-primary-700 !important, $color-white);
     }
 
     &:focus,
     &:focus-visible {
-      box-shadow: 0 0 6px 3px rgba($color: $color-primary, $alpha: 0.8);
-      @include buttonVariant($color-primary-500, $color-white);
+      box-shadow: 0 0 6px 3px rgba($color: $color-primary, $alpha: 80%);
+      @include button-variant($color-primary-500, $color-white); // stylelint-disable-line at-rule-empty-line-before
     }
   }
 
   &.btn-secondary {
-    @include buttonVariant($color-secondary, $color-white);
+    @include button-variant($color-secondary, $color-white);
     transition: color $animation-speed,
       background-color $animation-speed,
       border-color $animation-speed;
 
     &:hover {
-      @include buttonVariant($color-secondary-700, $color-white);
+      @include button-variant($color-secondary-700, $color-white);
     }
 
     &:active {
-      @include buttonVariant($color-secondary-400 !important, $color-white);
+      @include button-variant($color-secondary-400 !important, $color-white);
     }
 
     &:focus,
     &:focus-visible {
-      box-shadow: 0 0 6px 3px rgba($color: $color-secondary-700, $alpha: 0.8);
-      @include buttonVariant($color-secondary-500, $color-white);
+      box-shadow: 0 0 6px 3px rgba($color: $color-secondary-700, $alpha: 80%);
+      @include button-variant($color-secondary-500, $color-white); // stylelint-disable-line at-rule-empty-line-before
     }
   }
 
   &.btn-light {
-    @include buttonVariant($color-white, $color-black);
+    @include button-variant($color-white, $color-black);
   }
 
   &.btn-sm {

@@ -17,17 +17,15 @@
       </form>
     </transition>
 
-    <client-only>
-      <div
-        id="searchToggle"
-        ref="searchToggle"
-        v-b-tooltip.hover.bottom="'Suchen'"
-        class="go-search__toggle"
-        @click="onClickSearchToggle"
-      >
-        <go-icon name="search" pack="bi" size="24" has-no-margin />
-      </div>
-    </client-only>
+    <div
+      id="searchToggle"
+      ref="searchToggle"
+      v-b-tooltip.hover.bottom="'Suchen'"
+      class="go-search__toggle"
+      @click="onClickSearchToggle"
+    >
+      <go-icon name="search" pack="bi" size="24" has-no-margin />
+    </div>
   </div>
 </template>
 
@@ -107,8 +105,8 @@ async function handleClickOutside(event: PointerEvent) {
     align-items: center;
     gap: spacing(3);
     width: 100%;
-    box-shadow: 0 2px 6px 0 rgba($color: $color-black, $alpha: 0.5),
-      inset 0 7px 9px -7px rgba($color: $color-black, $alpha: 0.65);
+    box-shadow: 0 2px 6px 0 rgba($color: $color-black, $alpha: 50%),
+      inset 0 7px 9px -7px rgba($color: $color-black, $alpha: 65%);
     border-radius: 0 0 32px 32px;
     background-color: $color-primary;
     padding: spacing(5) spacing(6);

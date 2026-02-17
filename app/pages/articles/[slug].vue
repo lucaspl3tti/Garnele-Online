@@ -177,7 +177,7 @@ const emit = defineEmits(['page-loaded']);
 const isServerFetch = !import.meta.client;
 const articleData = await GqlGetWpPost({ slug: slug });
 if (articleData?.post?.contentTypeName === 'page') {
-  console.error('Trying to fetch data from normal page as article. Please check your configuration.'); // eslint-disable-line no-console, max-len
+  console.error('Trying to fetch data from normal page as article. Please check your configuration.'); // eslint-disable-line max-len
 }
 
 const siteMeta: Meta[] = await getSeoData(articleData);
@@ -225,6 +225,15 @@ useSchemaOrg([
       name: author.value,
       url: siteUrl,
     },
+  }),
+  defineBreadcrumb({
+    itemListElement: () => breadcrumbItems.value.map((breadcrumbItem, index) => {
+      return {
+        name: breadcrumbItem.text,
+        item: breadcrumbItem.href,
+        position: index + 1,
+      };
+    }),
   }),
 ]);
 
@@ -309,7 +318,7 @@ async function getPostKeywords(data: GraphQLArticle): Promise<void> {
 async function handleResponseData(
   response: GetWpPostQuery,
 ): Promise<void> {
-  const data: GraphQLArticleQueryFormatted = transformGraphQLResponse(response); // eslint-disable-line max-len
+  const data: GraphQLArticleQueryFormatted = transformGraphQLResponse(response);
   const { post } = data;
 
   if (!post || ObjectAccess.length(post) === 0) {
@@ -359,7 +368,7 @@ async function handleResponseData(
 
 async function getBreadcrumbData(): Promise<void> {
   if (!mainCategory.value) {
-    return console.error('No main category found'); // eslint-disable-line no-console, max-len
+    return console.error('No main category found');
   }
 
   const items: BreadcrumbItem[] = [
@@ -380,12 +389,10 @@ function calculateLastModifiedTime(): void {
   const lastModifiedDate = new Date(lastModified.value);
   const currentDate = new Date();
 
-  /* eslint-disable max-len */
   const differenceInMilliseconds = currentDate.getTime() - lastModifiedDate.getTime();
   const differenceInMinutes = Math.floor(differenceInMilliseconds / (1000 * 60));
   const differenceInHours = Math.floor(differenceInMilliseconds / (1000 * 60 * 60));
   const differenceInDays = Math.floor(differenceInMilliseconds / (1000 * 60 * 60 * 24));
-  /* eslint-enable max-len */
 
   if (differenceInDays < 14) {
     let label = 'vor ';
@@ -403,7 +410,6 @@ function calculateLastModifiedTime(): void {
 
     lastModifiedTime.value = `Zuletzt ${label} aktualisiert`;
   } else {
-    // eslint-disable-next-line max-len
     lastModifiedTime.value = `Zuletzt am ${formatDate(lastModifiedDate)} aktualisiert`;
   }
 }
@@ -552,7 +558,7 @@ function getRouterOptions(
 
     .keyword {
       margin: 0;
-      @include border($color: $color-secondary, $radius: 50px);
+      @include border($color: $color-secondary, $radius: 50px); // stylelint-disable-line at-rule-empty-line-before
       background-color: $color-secondary;
       padding: spacing(1) spacing(4);
       color: $color-white;

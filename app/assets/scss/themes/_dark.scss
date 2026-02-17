@@ -20,7 +20,7 @@
   }
 
   a {
-    &:not(.btn):not(.keyword) {
+    &:not(.btn, .keyword) {
       color: $color-secondary-500;
 
       &:hover {
@@ -107,7 +107,7 @@
 
   .news-article {
     .card {
-      box-shadow: 0 0 8px 0 rgba($color: $color-white, $alpha: 0.25);
+      box-shadow: 0 0 8px 0 rgba($color: $color-white, $alpha: 25%);
     }
 
     .card,

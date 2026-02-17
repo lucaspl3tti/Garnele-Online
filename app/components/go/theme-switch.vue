@@ -53,12 +53,12 @@ function onChangeTheme(currentTheme: ColorMode): void {
 
   &__toggle {
     position: relative;
-    @include flex($align: center);
+    @include flex($align: center); // stylelint-disable-line at-rule-empty-line-before
     @include size(56px, 28px);
     box-shadow:
-      inset 0 8px 40px rgba($color: $color-black, $alpha: 0.1),
-      inset 0 8px 8px rgba($color: $color-black, $alpha: 0.1),
-      inset 0 -4px 4px rgba($color: $color-black, $alpha: 0.1);
+      inset 0 8px 40px rgba($color: $color-black, $alpha: 10%),
+      inset 0 8px 8px rgba($color: $color-black, $alpha: 10%),
+      inset 0 -4px 4px rgba($color: $color-black, $alpha: 10%);
     border-radius: 50px;
     background-color: $color-white;
     padding: 0 spacing(2);
@@ -67,9 +67,9 @@ function onChangeTheme(currentTheme: ColorMode): void {
 
   &__toggle-indicator{
     position: absolute;
-    @include flex($justify: center, $align: center);
+    @include flex($justify: center, $align: center); // stylelint-disable-line at-rule-empty-line-before
     @include size(22px);
-    box-shadow: 0 8px 20px rgba($color: $color-black, $alpha: 0.2);
+    box-shadow: 0 8px 20px rgba($color: $color-black, $alpha: 20%);
     border-radius: 50%;
     background-color: $color-white;
     transition: transform .3s ease;
@@ -95,13 +95,13 @@ function onChangeTheme(currentTheme: ColorMode): void {
   &--switched {
     .go-theme-switch__toggle {
       box-shadow:
-        inset 0 8px 40px rgba($color: $color-black, $alpha: 0.2),
-        inset 8px 0 8px rgba($color: $color-black, $alpha: 0.2),
-        inset 0 -4px 4px rgba($color: $color-black, $alpha: 0.2);
+        inset 0 8px 40px rgba($color: $color-black, $alpha: 20%),
+        inset 8px 0 8px rgba($color: $color-black, $alpha: 20%),
+        inset 0 -4px 4px rgba($color: $color-black, $alpha: 20%);
     }
 
     .go-theme-switch__toggle-indicator {
-      box-shadow: 0 8px 40px rgba($color-black, $alpha: .3);
+      box-shadow: 0 8px 40px rgba($color-black, $alpha: 30%);
       background-color: var(--theme-switch-color-dark);
       transform: translateX(calc(100% - 4px));
     }
