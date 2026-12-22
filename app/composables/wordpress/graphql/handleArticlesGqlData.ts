@@ -56,7 +56,7 @@ export default function (
     let slug = '';
 
     if (link) {
-      slug = link.replace(wordpressUrl, '/articles');
+      slug = link.replace(wordpressUrl, '/beitraege');
     }
 
     // get article dates
@@ -112,7 +112,7 @@ export default function (
     let featuredImageFormatted = '';
 
     if (!featuredImage || Utilities.isEmpty(featuredImage.sourceUrl)) {
-      featuredImageFormatted = 'https://garnele-online.de/garnele-online-banner.webp';
+      featuredImageFormatted = '/garnele-online-banner.webp';
     } else {
       featuredImageFormatted = featuredImage.sourceUrl!;
     }
@@ -126,7 +126,7 @@ export default function (
 
     // get article read time
     let readTime = 0;
-    if (!isServerFetch && content) {
+    if (content) {
       readTime = calculateReadtime(content);
     }
 
@@ -139,9 +139,13 @@ export default function (
       createDate: postedDate,
       createDateUnformatted: postedDateUnformatted,
       featuredImage: featuredImageFormatted,
+      featuredImageSizes: featuredImage?.mediaDetails?.sizes,
       author: authorName,
       content: content ? content : '',
       readTime: readTime,
+      category: categories
+        ?.filter(c => c.databaseId !== 22)
+        ?.[0]?.name ?? undefined,
       meta: {
         ...article,
       },

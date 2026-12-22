@@ -43,7 +43,7 @@ export default function (
     }
 
     // get article slug
-    const slug = link.replace(wordpressUrl, '/articles');
+    const slug = link.replace(wordpressUrl, '/beitraege');
 
     // get article dates
     const createDate = formatDate(date);

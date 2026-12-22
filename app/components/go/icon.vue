@@ -69,7 +69,7 @@ const iconClasses = computed(() => {
 
 <style lang="scss">
 .go-icon-wrapper {
-  display: inline-block;
+  display: inline-flex;
 }
 
 svg.nuxt-icon {
@@ -87,7 +87,7 @@ svg.nuxt-icon {
 }
 
 span.nuxt-icon {
-  display: inline-block;
+  display: inline-flex;
 
   .iconify {
     display: inherit !important;

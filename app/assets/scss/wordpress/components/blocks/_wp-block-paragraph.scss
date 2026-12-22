@@ -1,0 +1,11 @@
+.wp-block-paragraph {
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: spacing(1);
+
+    .nuxt-icon svg {
+      margin: 0;
+    }
+  }
+}

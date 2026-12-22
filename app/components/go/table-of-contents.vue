@@ -1,6 +1,6 @@
 <template>
   <div ref="tocElement" class="go-table-of-contents">
-    <go-toc-list :headings="headings" @clicked-item="onClickTocItem" />
+    <go-toc-list :headings="headings" :active-id="activeHeadingId" @clicked-item="onClickTocItem" />
   </div>
 </template>
 
@@ -26,6 +26,8 @@ const emit = defineEmits(['loaded-headings', 'clicked-item']);
 
 const tocElement = ref();
 const headings: Ref<TableOfContentsHeading[]> = ref([]);
+const activeHeadingId = ref<string | null>(null);
+let scrollSpyObserver: IntersectionObserver | null = null;
 
 onMounted(() => {
   const content = Dom.get(document, properties.contentSelector);
@@ -62,7 +64,30 @@ onMounted(() => {
   };
 
   emit('loaded-headings', eventData);
+  setupScrollSpy(contentHeadings);
 });
+
+onUnmounted(() => {
+  scrollSpyObserver?.disconnect();
+});
+
+function setupScrollSpy(headingElements: NodeListOf<Element>): void {
+  scrollSpyObserver = new IntersectionObserver(
+    (entries) => {
+      const intersecting = entries
+        .filter(e => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+      const topEntry = intersecting[0];
+      if (topEntry) {
+        activeHeadingId.value = topEntry.target.id;
+      }
+    },
+    { rootMargin: '-80px 0px -75% 0px', threshold: 0 },
+  );
+
+  headingElements.forEach(el => scrollSpyObserver!.observe(el));
+}
 
 function getGroupedHeadings(): TableOfContentsHeading[] {
   const headingItems = [...headings.value];
@@ -97,9 +122,9 @@ function onClickTocItem(id: string|number): void {
 <style lang="scss">
 .go-table-of-contents {
   max-width: 800px;
-  margin: spacing(8) auto 0;
+  margin: 0 auto;
   border-radius: 0;
-  background-color: rgba($color: $color-success, $alpha: 25%);
-  padding: spacing(6) spacing(8);
+  font-family: $font-code;
+  font-size: 14px;
 }
 </style>

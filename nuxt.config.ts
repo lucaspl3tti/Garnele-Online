@@ -2,7 +2,7 @@
  * import modules
  */
 import { resolve } from 'path';
-import filesystem from 'fs';
+import filesystem from 'fs'; // eslint-disable-line @typescript-eslint/no-unused-vars
 
 /**
  * .env data
@@ -44,6 +44,15 @@ export default defineNuxtConfig({
       key: './ssl/localhost-key.pem',
       cert: './ssl/localhost.pem',
     } : undefined,
+  },
+
+  routeRules: {
+    '/articles/**': { redirect: { to: '/beitraege/**', statusCode: 301 } },
+    '/categories/**': { redirect: { to: '/themen/**', statusCode: 301 } },
+    '/garnelen': { redirect: { to: '/themen/garnelen', statusCode: 301 } },
+    '/fische': { redirect: { to: '/themen/fische', statusCode: 301 } },
+    '/krebse': { redirect: { to: '/themen/krebse', statusCode: 301 } },
+    '/schnecken': { redirect: { to: '/themen/schnecken', statusCode: 301 } },
   },
 
   alias: {
@@ -167,6 +176,11 @@ export default defineNuxtConfig({
     dirs: [
       '@/components',
       {
+        path: '@/components/blocks',
+        pathPrefix: false,
+        global: true,
+      },
+      {
         path: '~/node_modules/@stefanobartoletti/nuxt-social-share/dist/runtime', // eslint-disable-line max-len
         extensions: ['vue'],
         prefix: 'Nuxt',
@@ -175,7 +189,7 @@ export default defineNuxtConfig({
   },
 
   imports: {
-    dirs: [ 'composables/**' ],
+    dirs: [ 'composables/**/*.ts' ],
   },
 
   css: ['@/assets/scss/main.scss'],
@@ -191,6 +205,10 @@ export default defineNuxtConfig({
     '@nuxtjs/stylelint-module',
     '@stefanobartoletti/nuxt-social-share',
     '@vueuse/nuxt',
+    '@wpnuxt/core',
+    '@wpnuxt/blocks',
+    '~/modules/patch-wpnuxt-page-fragment',
+    'nuxt-ai-ready',
     'nuxt-graphql-client',
     'nuxt-icons',
     'nuxt-typed-router',
@@ -220,12 +238,47 @@ export default defineNuxtConfig({
 
   eslint: {},
 
+  'graphql-client': {
+    codegen: {
+      skipDocumentsValidation: true,
+    },
+  },
+
   site: {
-    indexable: !isDev,
+    // indexable: !isDev,
+    indexable: true,
     url: siteUrl,
     name: 'Garnele-Online.de',
     description: siteDescription,
     defaultLocale: siteDefaultLanguage,
+  },
+
+  sitemap: {
+    sources: ['/api/__sitemap__/urls'],
+    exclude: ['/development/**'],
+  },
+
+  robots: {
+    groups: [
+      {
+        comment: ['AI crawlers — explicitly allowed'],
+        userAgent: [
+          'GPTBot', // OpenAI
+          'ClaudeBot', // Anthropic
+          'PerplexityBot', // Perplexity
+          'Google-Extended', // Google AI (Gemini / AI Overviews)
+          'Amazonbot', // Alexa / Amazon
+          'FacebookBot', // Meta AI
+        ],
+        allow: ['/'],
+      },
+      {
+        comment: ['All crawlers — block dev pages'],
+        userAgent: ['*'],
+        disallow: ['/development/', '/sample-page/'],
+      },
+    ],
+    sitemap: [`${siteUrl}/sitemap.xml`],
   },
 
   socialShare: {

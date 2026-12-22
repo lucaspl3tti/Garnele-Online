@@ -3,6 +3,7 @@
     :id="`dropdown-${id}`"
     variant="primary"
     :dropdown-items="filterOptions"
+    :initial-active-index="initialIndex"
     @dropdown-item-click="onClickDropdownItem"
   >
     <template #button-text>
@@ -17,6 +18,7 @@ import type { FilteringProperties } from '@/interfaces/components/misc.interface
 const properties = withDefaults(defineProps<FilteringProperties>(), {
   id: undefined,
   filterOptions: undefined,
+  initialIndex: 0,
 });
 
 checkComponentPropertyValidity(properties.id, 'id', 'filtering', true);
@@ -24,7 +26,7 @@ checkComponentPropertyValidity(properties.filterOptions, 'filter-options', 'filt
 
 const emit = defineEmits(['filter-change']);
 
-const activeItem = ref(properties.filterOptions[0]);
+const activeItem = ref(properties.filterOptions[properties.initialIndex ?? 0]);
 
 function onClickDropdownItem(index: number) {
   activeItem.value = properties.filterOptions[index];

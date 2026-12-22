@@ -6,6 +6,7 @@ export type ColorMode = 'light' | 'dark';
 export type ColorVariantsMainOnly = 'primary' | 'secondary';
 export type ColorVariantsBasic = 'primary' | 'secondary' | 'light' | 'dark';
 export type LinkTarget = '_blank' | '_self' | '_parent' | '_top';
+export type Numberish = number | string;
 export type SizeExtra = Size | 'xs' | 'xl';
 export type LoaderDotsVariants = 'flashing' | 'elastic' | 'collision' | 'typing' | 'growing' | 'spinning' | 'jumping';
 export type Viewport = 'sm' | 'md' | 'lg' | 'xl' | 'xxl' | '3xl' | '4k';

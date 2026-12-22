@@ -28,7 +28,7 @@
       </slot>
     </go-button>
 
-    <transition>
+    <transition name="dropdown">
       <ul
         v-show="isOpen"
         ref="dropdownMenu"
@@ -90,6 +90,7 @@ const properties = withDefaults(defineProps<DropdownProperties>(), {
   dropdownItems: undefined,
   dropdownShowActiveItem: true,
   dropdownIconSize: '20',
+  initialActiveIndex: 0,
 });
 
 checkComponentPropertyValidity(properties.id, 'id', 'dropdown', true);
@@ -101,7 +102,7 @@ const dropdownMenu = ref();
 const isOpen = ref(false);
 const isActiveItem: Ref<DropdownItem|undefined> = ref(
   properties.dropdownShowActiveItem && properties.dropdownItems
-    ? properties.dropdownItems[0]
+    ? properties.dropdownItems[properties.initialActiveIndex ?? 0]
     : undefined,
 );
 
@@ -157,6 +158,7 @@ function onClickDropdownItem(index: number, key: string): void {
     }
 
     &.show {
+      box-shadow: 0 4px 12px rgba($color: $color-primary, $alpha: 25%);
       border-color: $color-primary-700;
       background-color: $color-primary-700;
 
@@ -184,9 +186,15 @@ function onClickDropdownItem(index: number, key: string): void {
     display: block;
     width: 100%;
     min-width: 0;
-    border-radius: 0;
-    padding: 0;
-    transition: opacity $animation-speed !important;
+    margin-top: spacing(2);
+    box-shadow:
+      0 8px 24px rgba($color: $color-black, $alpha: 10%),
+      0 2px 6px rgba($color: $color-black, $alpha: 6%);
+    border: 1px solid rgba($color-gray-150, 0.7);
+    border-radius: 10px;
+    background-color: $color-white;
+    padding: spacing(2);
+    overflow: hidden;
 
     &--hide-active {
       .dropdown-item {
@@ -197,8 +205,8 @@ function onClickDropdownItem(index: number, key: string): void {
           cursor: pointer;
 
           &:hover {
-            background-color: $color-secondary;
-            color: $color-white;
+            background-color: rgba($color-secondary, 0.1);
+            color: $color-secondary-700;
             cursor: pointer;
           }
         }
@@ -212,29 +220,57 @@ function onClickDropdownItem(index: number, key: string): void {
   }
 
   .dropdown-item {
-    transition: background-color 0.33s, color 0.33s;
+    border-radius: 6px;
+    padding: spacing(2.5) spacing(3);
+    transition: background-color 0.2s ease-out, color 0.2s ease-out;
 
     .nuxt-icon {
       margin-right: spacing(1) !important;
     }
 
     &:hover {
-      background-color: $color-secondary;
-      color: $color-white;
+      background-color: rgba($color-secondary, 0.1);
+      color: $color-secondary-700;
       cursor: pointer;
     }
 
     &:active,
     &.active {
-      background-color: $color-primary-700;
-      color: $color-white;
+      background-color: rgba($color-primary, 0.12);
+      color: $color-primary-700;
       cursor: default;
 
       &:hover {
-        background-color: $color-primary-700;
-        color: $color-white;
+        background-color: rgba($color-primary, 0.12);
+        color: $color-primary-700;
         cursor: default;
       }
+    }
+  }
+
+  .dropdown-enter-active {
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+  }
+
+  .dropdown-leave-active {
+    transition: opacity 0.15s ease-in, transform 0.15s ease-in;
+  }
+
+  .dropdown-enter-from,
+  .dropdown-leave-to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dropdown-enter-active,
+    .dropdown-leave-active {
+      transition: opacity 0.15s ease-out;
+    }
+
+    .dropdown-enter-from,
+    .dropdown-leave-to {
+      transform: none;
     }
   }
 }

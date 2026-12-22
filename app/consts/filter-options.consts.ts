@@ -17,12 +17,12 @@ export const filterOptionsGeneral: DropdownItem[] = [
     key: 'title-z2a',
     value: 'Titel Z-A',
   },
-  {
-    key: 'readTimeDescending',
-    value: 'Lesezeit absteigend',
-  },
-  {
-    key: 'readTimeAscending',
-    value: 'Lesezeit aufsteigend',
-  },
+  // {
+  //   key: 'readTimeDescending',
+  //   value: 'Lesezeit absteigend',
+  // },
+  // {
+  //   key: 'readTimeAscending',
+  //   value: 'Lesezeit aufsteigend',
+  // },
 ];

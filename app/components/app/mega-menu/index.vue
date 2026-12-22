@@ -78,6 +78,7 @@ function handleMenuItemData(menuItem: GraphQLMenuItem): MegaMenuNavItem|null {
 
   // format slug
   let slug = path!.replace(wordpressUrl, '');
+  slug = path!.replace('/articles/', '/beitraege/');
 
   if (slug === '/home/') {
     slug = '/';
@@ -141,21 +142,35 @@ function onClickNavLink(): void {
   }
 
   &__list {
-    gap: spacing(4);
+    gap: spacing(3);
   }
 
   &__child-list {
     gap: spacing(3);
     max-height: 2000px;
+    margin-top: spacing(1);
+    margin-left: spacing(1);
+    border-left: 2px solid rgba($color-white, 0.4);
     padding-top: spacing(1);
-    padding-left: spacing(5);
-    transition: max-height 0.4s ease-in;
+    padding-left: spacing(4);
+    transition:
+      max-height 0.4s ease-in,
+      padding 0.4s ease-in,
+      margin 0.4s ease-in,
+      border-left-color 0.4s ease-in;
 
     &.hidden {
       pointer-events: none;
       max-height: 0;
+      margin-top: 0;
+      border-left-color: transparent;
+      padding-top: 0;
       overflow: hidden;
-      transition: max-height 0.4s ease-out;
+      transition:
+        max-height 0.4s ease-in,
+        padding 0.4s ease-in,
+        margin 0.4s ease-in,
+        border-left-color 0.4s ease-in;
 
       .nav-menu__item--child {
         pointer-events: none;
@@ -172,7 +187,24 @@ function onClickNavLink(): void {
   &__item {
     &--child {
       opacity: 1;
+      font-size: 15px;
       transition: opacity $animation-speed ease-out;
+
+      .nav-menu__link {
+        color: rgba($color-white, 0.72);
+
+        &:hover {
+          color: $color-white;
+        }
+      }
+    }
+  }
+
+  &__link {
+    .go-icon-wrapper {
+      transition:
+        opacity $animation-speed,
+        transform $animation-speed;
     }
   }
 

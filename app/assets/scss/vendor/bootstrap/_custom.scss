@@ -16,13 +16,12 @@
 
 .form-control {
   height: 50px;
-  border: 3px solid $color-secondary;
+  border: 1px solid $color-gray-150;
   border-radius: 40px;
 
   &:focus,
   &:focus-visible {
     box-shadow: 0 0 0 0.25rem rgba($color: $color-white, $alpha: 25%);
-    border-color: $color-secondary;
   }
 }
 

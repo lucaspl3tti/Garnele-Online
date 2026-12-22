@@ -64,6 +64,15 @@ fragment imageFields on MediaItem {
   srcSet
   sourceUrl
   title
+  mediaDetails {
+    sizes {
+      name
+      sourceUrl
+      width
+      height
+      mimeType
+    }
+  }
 }
 
 fragment tagFields on Tag {

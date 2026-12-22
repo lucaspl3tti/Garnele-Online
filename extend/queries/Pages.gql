@@ -1,0 +1,17 @@
+query Pages($limit: Int = 10) {
+  pages(first: $limit) {
+    nodes {
+      ...Page
+    }
+  }
+}
+query PageByUri($uri: ID!) {
+  page(id: $uri, idType: URI) {
+    ...Page
+  }
+}
+query PageById($id: ID!) {
+  page(id: $id, idType: DATABASE_ID) {
+    ...Page
+  }
+}
