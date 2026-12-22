@@ -286,7 +286,7 @@ onMounted(async () => {
 });
 
 useHead({
-  title: `${title.value} - Artikel`,
+  title: title.value,
   meta: [...siteMeta],
 });
 
@@ -294,8 +294,8 @@ useSchemaOrg([
   defineArticle({
     headline: title.value,
     description: excerpt.value,
-    datePublished: publishedDate.value,
-    dateModified: formatDate(lastModified.value),
+    datePublished: post.publishedDate ?? '',
+    dateModified: post.modified ?? '',
     author: [
       {
         name: author.value,
@@ -321,16 +321,40 @@ function buildSeoMeta(): Meta[] {
       content: removeHtmlTags(excerpt.value),
     },
     {
+      property: 'og:type',
+      content: 'article',
+    },
+    {
+      property: 'og:url',
+      content: `${siteUrl}/beitraege/${slug}`,
+    },
+    {
+      property: 'og:locale',
+      content: 'de_DE',
+    },
+    {
       property: 'og:title',
-      content: `${title.value} - Artikel - Garnele-Online.de`,
+      content: `${title.value} - Garnele-Online.de`,
+    },
+    {
+      name: 'twitter:card',
+      content: 'summary_large_image',
+    },
+    {
+      name: 'twitter:title',
+      content: `${title.value} - Garnele-Online.de`,
+    },
+    {
+      name: 'twitter:description',
+      content: removeHtmlTags(excerpt.value),
     },
   ];
 
   if (featuredImage.value) {
-    metaData.push({
-      property: 'og:image',
-      content: featuredImage.value,
-    });
+    metaData.push(
+      { property: 'og:image', content: featuredImage.value },
+      { name: 'twitter:image', content: featuredImage.value },
+    );
   }
 
   if (keywords.value.length > 0) {

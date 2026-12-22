@@ -78,6 +78,7 @@ import { topicImages } from '@/consts/topic-images.consts';
 
 const route = useRoute();
 const { slug } = route.params as { slug: string };
+const { siteUrl } = useRuntimeConfig().public;
 const title = ref('');
 const description = ref('');
 const breadcrumbItems: Ref<BreadcrumbItem[]> = ref([]);
@@ -133,15 +134,31 @@ onMounted(() => {
 });
 
 useHead({
-  title: `${title.value} - Kategorie`,
+  title: title.value,
   meta: [
     {
       name: 'description',
       content: description.value,
     },
     {
+      property: 'og:type',
+      content: 'website',
+    },
+    {
+      property: 'og:url',
+      content: `${siteUrl}/themen/${slug}`,
+    },
+    {
+      property: 'og:locale',
+      content: 'de_DE',
+    },
+    {
       property: 'og:title',
-      content: `${title.value} - Kategorie - Garnele-Online.de`,
+      content: `${title.value} - Garnele-Online.de`,
+    },
+    {
+      property: 'og:image',
+      content: `${siteUrl}/garnele-online-banner.webp`,
     },
   ],
 });

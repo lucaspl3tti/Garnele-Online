@@ -245,8 +245,7 @@ export default defineNuxtConfig({
   },
 
   site: {
-    // indexable: !isDev,
-    indexable: true,
+    indexable: !isDev,
     url: siteUrl,
     name: 'Garnele-Online.de',
     description: siteDescription,

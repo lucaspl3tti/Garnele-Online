@@ -28,6 +28,9 @@ interface PagesResponse {
 
 interface GqlCategory {
   slug: string;
+  posts: {
+    nodes: Array<{ modified: string }>;
+  };
 }
 
 interface CategoriesResponse {
@@ -134,7 +137,12 @@ export default defineEventHandler(async () => {
               where: { exclude: ["22"] }
             ) {
               pageInfo { hasNextPage endCursor }
-              nodes { slug }
+              nodes {
+                slug
+                posts(first: 1, where: { orderby: { field: DATE, order: DESC } }) {
+                  nodes { modified }
+                }
+              }
             }
           }
         `,
@@ -147,7 +155,8 @@ export default defineEventHandler(async () => {
     after = categories.pageInfo.endCursor;
 
     for (const category of categories.nodes) {
-      urls.push({ loc: `/themen/${category.slug}` });
+      const lastmod = category.posts?.nodes?.[0]?.modified ?? undefined;
+      urls.push({ loc: `/themen/${category.slug}`, ...(lastmod ? { lastmod } : {}) });
     }
   }
 
