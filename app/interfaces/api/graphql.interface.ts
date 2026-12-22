@@ -1,9 +1,25 @@
 // GraphQL general interfaces
+export interface PostOrderbyInput {
+  field: 'AUTHOR' |
+    'COMMENT_COUNT' |
+    'DATE' |
+    'IN' |
+    'MENU_ORDER' |
+    'MODIFIED' |
+    'NAME_IN' |
+    'PARENT' |
+    'PUBLISHED_DATE' |
+    'SLUG' |
+    'TITLE'
+  order: 'ASC' | 'DESC'
+}
+
 export interface GraphQLRequestConfig {
   amount: number
   categoryId: number|undefined
   tagId: string|undefined
   after: string|undefined
+  orderBy?: PostOrderbyInput[]
 }
 
 export interface GraphQlResponse {
@@ -87,6 +103,7 @@ export interface GraphQLCategory {
   description?: string|null
   name?: string|null
   slug?: string|null
+  children?: { nodes: GraphQLCategory[] } | null
 }
 
 export interface GraphQLImage {
@@ -96,6 +113,15 @@ export interface GraphQLImage {
   srcSet?: string|null
   sourceUrl?: string|null
   title?: string|null
+  mediaDetails?: {
+    sizes?: {
+      height?: string|null
+      width?: string|null
+      mimeType?: string|null
+      name?: string|null
+      sourceUrl?: string|null
+    }[]
+  }
 }
 
 export interface GraphQLTag {

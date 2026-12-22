@@ -60,58 +60,95 @@
             </template>
           </nuxt-social-share>
         </b-dropdown-item>
+
+        <client-only>
+          <b-dropdown-item
+            v-if="isShareSupported"
+            class="go-social-share__dropdown-item"
+            @click="useNativeShare"
+          >
+            <div class="go-social-share__dropdown-item-link">
+              <go-icon
+                name="share"
+                pack="bi"
+                size="18"
+                has-no-margin
+              />
+
+              Weitere Apps...
+            </div>
+          </b-dropdown-item>
+        </client-only>
       </template>
     </go-dropdown>
 
     <div v-else class="go-social-share__list social-share-list">
-      <client-only>
+      <div
+        :class="[
+          'social-share-list__item',
+          `social-share-list__item--copy-link`,
+        ]"
+        @click="onCopyLinkClick"
+      >
         <div
-          :class="[
-            'social-share-list__item',
-            `social-share-list__item--copy-link`,
-          ]"
-          @click="onCopyLinkClick"
+          v-b-tooltip.hover.top="'Link kopieren'"
+          class="social-share-list__item-inner"
         >
+          <go-icon
+            name="link"
+            pack="bi"
+            size="28"
+            has-no-margin
+          />
+        </div>
+      </div>
+
+      <nuxt-social-share
+        v-for="(network) in networks"
+        :key="network.key"
+        :class="[
+          'social-share-list__item',
+          `social-share-list__item--${network.key}`,
+        ]"
+        :label="false"
+        :network="network.key"
+        :title="network.value"
+        :url="shareUrl"
+      >
+        <template #icon>
           <div
-            v-b-tooltip.hover.top="'Link kopieren'"
+            v-b-tooltip.hover.top="network.value"
             class="social-share-list__item-inner"
           >
             <go-icon
-              name="link"
-              pack="bi"
+              :name="network.icon.name"
+              :pack="network.icon.pack"
               size="28"
               has-no-margin
             />
           </div>
-        </div>
+        </template>
+      </nuxt-social-share>
 
-        <nuxt-social-share
-          v-for="(network) in networks"
-          :key="network.key"
-          :class="[
-            'social-share-list__item',
-            `social-share-list__item--${network.key}`,
-          ]"
-          :label="false"
-          :network="network.key"
-          :title="network.value"
-          :url="shareUrl"
+      <div
+        :class="[
+          'social-share-list__item',
+          `social-share-list__item--copy-link`,
+        ]"
+        @click="useNativeShare"
+      >
+        <div
+          v-b-tooltip.hover.top="'Weitere Apps...'"
+          class="social-share-list__item-inner"
         >
-          <template #icon>
-            <div
-              v-b-tooltip.hover.top="network.value"
-              class="social-share-list__item-inner"
-            >
-              <go-icon
-                :name="network.icon.name"
-                :pack="network.icon.pack"
-                size="28"
-                has-no-margin
-              />
-            </div>
-          </template>
-        </nuxt-social-share>
-      </client-only>
+          <go-icon
+            name="outline-ios-share"
+            pack="ic"
+            size="28"
+            has-no-margin
+          />
+        </div>
+      </div>
     </div>
 
     <client-only>
@@ -132,10 +169,15 @@
 
 <script setup lang="ts">
 import type { SocialShareProperties } from '@/interfaces/components/misc.interface'; // eslint-disable-line max-len
+import { useShare } from '@vueuse/core';
+
+const { share, isSupported: isShareSupported } = useShare();
 
 const properties = withDefaults(defineProps<SocialShareProperties>(), {
   networks: undefined,
   isNoDropdown: false,
+  title: undefined,
+  description: undefined,
 });
 
 checkComponentPropertyValidity(properties.networks, 'networks', 'social-share', true); // eslint-disable-line max-len
@@ -160,6 +202,16 @@ async function onCopyLinkClick(): Promise<void> {
   await copy(url);
 
   copySuccessfull.value = copied.value;
+}
+
+function useNativeShare() {
+  const url = window.location.href;
+
+  share({
+    title: properties.title,
+    text: properties.description,
+    url: url,
+  });
 }
 </script>
 
@@ -191,12 +243,6 @@ async function onCopyLinkClick(): Promise<void> {
         width: 100%;
         color: $color-black;
       }
-
-      &:hover {
-        .go-social-share__dropdown-item-link {
-          color: $color-white;
-        }
-      }
     }
   }
 
@@ -207,12 +253,6 @@ async function onCopyLinkClick(): Promise<void> {
       display: block;
       height: 28px;
       color: $color-black;
-
-      .nuxt-icon {
-        & > svg {
-          top: -0.15em;
-        }
-      }
 
       &:hover {
         cursor: pointer;

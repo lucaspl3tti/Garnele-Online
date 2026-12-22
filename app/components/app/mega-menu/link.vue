@@ -9,7 +9,7 @@
     {{ title }}
 
     <template #append>
-      <go-icon name="arrow-right" pack="bi" size="20" />
+      <go-icon name="arrow-right" pack="bi" size="24" />
     </template>
   </go-link>
 </template>

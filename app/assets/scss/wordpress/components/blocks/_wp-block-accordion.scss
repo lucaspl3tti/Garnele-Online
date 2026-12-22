@@ -1,0 +1,189 @@
+.wp-block-accordion {
+  @include marginY(spacing(8));
+  display: flex;
+  flex-flow: column;
+  gap: spacing(3);
+
+  .wp-block-accordion-item {
+    border: 1px solid $color-gray-100;
+    border-radius: spacing(3);
+    background: $color-secondary-100;
+    overflow: hidden;
+  }
+
+  h3.wp-block-accordion-heading {
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: inherit;
+  }
+
+  .wp-block-accordion-heading__toggle {
+    @include flex(row nowrap, space-between, center, spacing(6));
+    width: 100%;
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    padding: spacing(4);
+    color: $color-black;
+    font-family: $font-editorial;
+    font-size: $font-size-h5;
+    font-weight: $font-weight-bold;
+    text-align: left;
+    transition: color $animation-speed ease;
+    cursor: pointer;
+
+    @include phone-only {
+      padding: spacing(3);
+      font-size: $font-size-h5-mobile;
+    }
+
+    @include hover {
+      &:hover {
+        color: $color-primary;
+
+        .wp-block-accordion-heading__toggle-icon {
+          background: $color-white;
+          color: $color-black;
+        }
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-primary;
+      outline-offset: -2px;
+    }
+  }
+
+  .wp-block-accordion-heading__toggle-title {
+    flex: 1;
+  }
+
+  .wp-block-accordion-heading__toggle-icon {
+    position: relative;
+    @include flex(row nowrap, center, center);
+    @include size(32px);
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: $color-primary;
+    color: $color-white;
+    transition: background $animation-speed ease, color $animation-speed ease;
+    user-select: none;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 1px;
+      background: currentcolor;
+    }
+
+    &::before {
+      width: spacing(3);
+      height: 2px;
+      transform: translate(-50%, -50%);
+    }
+
+    &::after {
+      width: 2px;
+      height: spacing(3);
+      transform: translate(-50%, -50%) scaleY(1);
+      transition: transform $animation-speed ease;
+    }
+  }
+
+  .wp-block-accordion-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows $animation-speed ease;
+  }
+
+  .wp-block-accordion-panel__inner {
+    padding: 0 spacing(4);
+    overflow: hidden;
+    transition: padding $animation-speed ease;
+
+    @include phone-only {
+      padding: 0 spacing(3);
+    }
+  }
+
+  .wp-block-accordion-item.is-open {
+    .wp-block-accordion-heading__toggle-icon {
+      &::after {
+        transform: translate(-50%, -50%) scaleY(0);
+      }
+    }
+
+    .wp-block-accordion-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .wp-block-accordion-panel__inner {
+      padding: 0 spacing(4) spacing(4);
+
+      @include phone-only {
+        padding: 0 spacing(3) spacing(3);
+      }
+    }
+  }
+
+  .go-theme-dark & {
+    .wp-block-accordion-item {
+      border-color: $color-gray-700;
+      background: $color-primary-dark;
+    }
+
+    .wp-block-accordion-heading__toggle {
+      color: $color-white;
+
+      @include hover {
+        &:hover {
+          color: $color-primary-400;
+
+          .wp-block-accordion-heading__toggle-icon {
+            background: $color-primary-400;
+            color: $color-white;
+          }
+        }
+      }
+    }
+
+    .wp-block-accordion-heading__toggle-icon {
+      background: rgba($color: $color-white, $alpha: 15%);
+      color: $color-white;
+    }
+
+    .wp-block-accordion-item.is-open {
+      .wp-block-accordion-heading__toggle {
+        @include hover {
+          &:hover .wp-block-accordion-heading__toggle-icon {
+            background: rgba($color: $color-white, $alpha: 15%);
+            color: $color-white;
+          }
+        }
+      }
+
+      .wp-block-accordion-heading__toggle-icon {
+        background: $color-primary-400;
+        color: $color-white;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-block-accordion {
+    .wp-block-accordion-panel,
+    .wp-block-accordion-panel__inner,
+    .wp-block-accordion-heading__toggle,
+    .wp-block-accordion-heading__toggle-icon,
+    .wp-block-accordion-heading__toggle-icon::after {
+      transition: none;
+    }
+  }
+}

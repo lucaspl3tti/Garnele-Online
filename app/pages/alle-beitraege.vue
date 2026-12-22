@@ -3,7 +3,7 @@
     <go-breadcrumb :items="breadcrumbItems" />
 
     <page-content-overview
-      heading="Garnele-Online - Alle Beiträge"
+      heading="Alle Beiträge"
       subheading="Hier finden Sie alle Beiträge des Magazins."
       show-article-count
       is-all-articles-page

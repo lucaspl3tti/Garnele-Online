@@ -2,7 +2,7 @@
   <ol
     :class="[
       'go-toc-list',
-      { 'go-toc-list--sublist': isSubheadingList, 'ms-4': isSubheadingList },
+      { 'go-toc-list--sublist': isSubheadingList },
     ]"
   >
     <li
@@ -14,7 +14,10 @@
       ]"
     >
       <div
-        class="btn btn-link hover-underline"
+        :class="[
+          'btn btn-link hover-underline',
+          { 'is-active': heading.id === properties.activeId },
+        ]"
         @click="onClickTocItem(heading.id)"
       >
         {{ getListItemIndex(index + 1) }} {{ heading.text }}
@@ -25,6 +28,7 @@
         :headings="heading.subheadings"
         is-subheading-list
         :subitem-parent-index="getSubItemIndex(index)"
+        :active-id="properties.activeId"
         @clicked-item="onClickTocItem"
       />
     </li>
@@ -41,6 +45,7 @@ const properties = withDefaults(defineProps<TableOfContentsListProperties>(), {
   headings: undefined,
   isSubheadingList: false,
   subitemParentIndex: 0,
+  activeId: null,
 });
 
 const emit = defineEmits(['clicked-item']);
@@ -75,8 +80,18 @@ function onClickTocItem(id: string|number): void {
   padding: 0;
   list-style: none;
 
+  &--sublist {
+    margin-left: spacing(3);
+  }
+
   .btn-link {
+    text-align: left;
     cursor: pointer;
+
+    &.is-active {
+      color: $color-primary;
+      font-weight: 600;
+    }
   }
 }
 </style>

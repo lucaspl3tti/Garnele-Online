@@ -30,6 +30,8 @@ $color-secondary-600: $color-secondary;
 $color-secondary-500: #BF9742;
 $color-secondary-400: #E6B325;
 $color-secondary-300: #F3C892;
+$color-secondary-100: #f6efd9;
+$color-secondary-050: #fbfaf7;
 
 $color-theme-dark-secondary-dark: $color-secondary-800;
 $color-theme-dark-secondary: $color-secondary-700;
@@ -47,7 +49,9 @@ $color-tertiary-600: #638865;
 
 // gray color variants
 $color-gray-050: #f6f6f6;
+$color-gray-075: #f2f2f2;
 $color-gray-100: #edebeb;
+$color-gray-150: #e5e5e5;
 $color-gray-200: #dedcdc;
 $color-gray-300: #cbcaca;
 $color-gray-400: #bcbbbb;
@@ -57,6 +61,8 @@ $color-gray-600: #777;
 $color-gray-700: #555;
 $color-gray-800: #333;
 $color-gray-900: #222;
+
+$color-background: #f5f1e8;
 
 // functional colors
 $color-success: #75b798;

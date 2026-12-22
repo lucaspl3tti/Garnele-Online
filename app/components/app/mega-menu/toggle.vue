@@ -50,18 +50,26 @@ function onClickToggle(): void {
   background-color: transparent;
   cursor: pointer;
   padding: 0;
-  transform: scale(1);
-  transition: transform $animation-speed;
+  color: $color-white;
+  transition: color $animation-speed;
 
   &:hover {
-    transform: scale(1.2);
+    color: $color-gray-300;
+  }
+
+  &:focus {
+    color: $color-gray-400;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 10px 2px rgba($color-white, 0.1);
   }
 
   &__line {
     transition: stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
       stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
     fill: none;
-    stroke: $color-white;
+    stroke: currentColor; // stylelint-disable-line value-keyword-case
     stroke-width: 6;
 
     &--line1 {
@@ -104,8 +112,8 @@ function onClickToggle(): void {
 @include desktop-up {
   .mega-menu-toggle {
     & > svg {
-      width: 60px;
-      height: 60px;
+      width: 40px;
+      height: 40px;
     }
   }
 }

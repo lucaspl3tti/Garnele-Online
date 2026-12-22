@@ -3,6 +3,8 @@ import type { GraphQLMenuItem } from '@/interfaces/api/graphql.interface';
 
 export interface AppSocials {
   accounts: AppSocialItem[]
+  size?: string
+  variant?: 'default' | 'circle'
 }
 
 export interface AppSocialItem {
@@ -14,6 +16,13 @@ export interface AppSocialItem {
 
 export interface AppSearchProperties {
   isNotHiddenInitially?: boolean
+}
+
+export interface AppSearchResultCardProperties {
+  featuredImage: string
+  link: string
+  title: string
+  meta?: string[]
 }
 
 export interface FooterMenuItem {
@@ -68,4 +77,13 @@ export interface MegaMenuNavItem {
 export interface MegaMenuLink {
   target: string
   title: string
+}
+
+export interface MegaMenuPanelProperties {
+  items: MegaMenuNavItem[]
+  level: number
+  panelIndex: number
+  parentItem?: MegaMenuNavItem | null
+  activeChildId?: string | null
+  currentMobilePanelIndex: number
 }

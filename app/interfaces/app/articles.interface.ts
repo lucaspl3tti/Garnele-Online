@@ -9,8 +9,16 @@ export interface FormattedArticle {
   createDate: string
   createDateUnformatted: string
   featuredImage: string
+  featuredImageSizes?: {
+    height?: string|null
+    width?: string|null
+    mimeType?: string|null
+    name?: string|null
+    sourceUrl?: string|null
+  }[]
   author: string
   content: string
   readTime: number
+  category?: string
   meta?: WpArticle|GraphQLArticle
 }

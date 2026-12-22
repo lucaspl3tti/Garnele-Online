@@ -7,9 +7,13 @@
       'is-wp-page',
     ]"
   >
-    <go-container v-if="!isLoading">
-      <div class="content" v-html="wpHtml" />
-    </go-container>
+  <go-breadcrumb :items="breadcrumbItems" />
+
+  <div v-if="!isLoading" class="page-content">
+    <h1>{{ title }}</h1>
+
+    <w-p-content v-if="wpTestData" :node="wpTestData" />
+  </div>
 
     <div v-else class="loading">
       <go-loader-dots variant="spinning" theme="dark" size="md" />
@@ -19,39 +23,50 @@
 
 <script setup lang="ts">
 /* eslint-disable */
-import type { GetWpPageQuery } from '#gql';
+import type { WithImagePath } from '#wpnuxt';
+import type { PageFragment } from '#build/graphql-operations';
+import type { BreadcrumbItem } from '@/interfaces/components/misc.interface';
 
-import * as helpers from '@/helpers';
+import { Formatting } from '@helper/formatting.helper';
 
-const mainElement = ref();
-// const runtimeConfig = useRuntimeConfig();
+const isServerFetch = !import.meta.client;
 const wpHtml = ref();
 const isLoading = ref(true);
+const breadcrumbItems: Ref<BreadcrumbItem[]> = ref([]);
+const title = ref('');
 
 const emit = defineEmits(['page-loaded']);
 
-const wpTestData = await GqlGetWpPage({ slug: 'sample-page' });
-console.log('wpTestData', wpTestData);
-handleWpTestData(wpTestData);
+const { data: wpTestData } = await usePageByUri({ uri: 'sample-page' });
+console.log('wpTestData', wpTestData.value);
+handleWpTestData(wpTestData.value);
+
+breadcrumbItems.value = [
+  { id: 'home', text: 'Garnele-Online.de', href: '/' },
+  { id: 'page', text: title.value },
+];
 
 onMounted(() => {
-  replaceWpBtns(mainElement.value);
-  addLinkStyling(mainElement.value);
+  // initWpContent(mainElement.value);
 
   emit('page-loaded');
 
-  console.log('kebab to dash case: ', helpers.Formatting.camelToDashCase('testThis'));
+  console.log('kebab to dash case: ', Formatting.camelToDashCase('testThis'));
 });
 
 definePageMeta({
   middleware: ['dev-pages-client'],
 });
 
-function handleWpTestData(response: GetWpPageQuery) {
-  const data = response.pageBy;
+function handleWpTestData(data: WithImagePath<PageFragment> | undefined) {
+  if (!data) {
+    return;
+  }
 
-  if (data && data.content) {
-    wpHtml.value = data.content;
+  if (data.title) {
+    title.value = isServerFetch
+      ? removeHtmlTags(data.title)
+      : decodeEntities(data.title);
   }
 
   isLoading.value = false;
