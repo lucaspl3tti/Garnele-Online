@@ -1082,100 +1082,6 @@ type AdvgbLoginFormAttributes {
 }
 
 """A block used for editing the site"""
-type AdvgbMap implements EditorBlock & PageEditorBlock & PostEditorBlock {
-  """The API version of the Gutenberg Block"""
-  apiVersion: Int
-
-  """Attributes of the AdvgbMap Block Type"""
-  attributes: AdvgbMapAttributes
-
-  """The name of the category the Block belongs to"""
-  blockEditorCategoryName: String
-
-  """The id of the Block"""
-  clientId: String
-
-  """CSS Classnames to apply to the block"""
-  cssClassNames: [String]
-
-  """The inner blocks of the Block"""
-  innerBlocks: [EditorBlock]
-
-  """Whether the block is Dynamic (server rendered)"""
-  isDynamic: Boolean!
-
-  """The name of the block"""
-  name: String
-
-  """The parent id of the Block"""
-  parentClientId: String
-
-  """The rendered HTML for the block"""
-  renderedHtml: String
-
-  """The (GraphQL) type of the block"""
-  type: String
-}
-
-"""Attributes of the AdvgbMap Block Type"""
-type AdvgbMapAttributes {
-  """
-  The &quot;advgbBlockControls&quot; field on the &quot;AdvgbMapAttributes&quot; block or block attributes
-  """
-  advgbBlockControls: BlockAttributesArray!
-
-  """
-  The &quot;className&quot; field on the &quot;AdvgbMapAttributes&quot; block or block attributes
-  """
-  className: String
-
-  """
-  The &quot;customStyle&quot; field on the &quot;AdvgbMapAttributes&quot; block or block attributes
-  """
-  customStyle: String
-
-  """
-  The &quot;height&quot; field on the &quot;AdvgbMapAttributes&quot; block or block attributes
-  """
-  height: String!
-
-  """
-  The &quot;identifyColor&quot; field on the &quot;AdvgbMapAttributes&quot; block or block attributes
-  """
-  identifyColor: String
-
-  """
-  The &quot;latitude&quot; field on the &quot;AdvgbMapAttributes&quot; block or block attributes
-  """
-  latitude: Float!
-
-  """
-  The &quot;lock&quot; field on the &quot;AdvgbMapAttributes&quot; block or block attributes
-  """
-  lock: BlockAttributesObject
-
-  """
-  The &quot;longitude&quot; field on the &quot;AdvgbMapAttributes&quot; block or block attributes
-  """
-  longitude: Float!
-
-  """
-  The &quot;metadata&quot; field on the &quot;AdvgbMapAttributes&quot; block or block attributes
-  """
-  metadata: BlockAttributesObject
-
-  """
-  The &quot;style&quot; field on the &quot;AdvgbMapAttributes&quot; block or block attributes
-  """
-  style: BlockAttributesObject
-
-  """
-  The &quot;zoom&quot; field on the &quot;AdvgbMapAttributes&quot; block or block attributes
-  """
-  zoom: Float!
-}
-
-"""A block used for editing the site"""
 type AdvgbNewsletter implements EditorBlock & PageEditorBlock & PostEditorBlock {
   """The API version of the Gutenberg Block"""
   apiVersion: Int
@@ -3345,6 +3251,52 @@ type CommentAuthor implements Commenter & DatabaseIdentifier & Node {
 }
 
 """
+A paginated collection of CommentAuthor Nodes, Supports cursor-based pagination and filtering to efficiently retrieve sets of CommentAuthor Nodes
+"""
+interface CommentAuthorConnection implements Connection {
+  """
+  A list of edges (relational context) between RootQuery and connected CommentAuthor Nodes
+  """
+  edges: [CommentAuthorConnectionEdge!]!
+
+  """A list of connected CommentAuthor Nodes"""
+  nodes: [CommentAuthor!]!
+
+  """Information about pagination in a connection."""
+  pageInfo: CommentAuthorConnectionPageInfo!
+}
+
+"""
+Represents a connection to a CommentAuthor. Contains both the CommentAuthor Node and metadata about the relationship.
+"""
+interface CommentAuthorConnectionEdge implements Edge {
+  """
+  Opaque reference to the nodes position in the connection. Value can be used with pagination args.
+  """
+  cursor: String
+
+  """The connected CommentAuthor Node"""
+  node: CommentAuthor!
+}
+
+"""
+Pagination metadata specific to &quot;CommentAuthorConnectionEdge&quot; collections. Provides cursors and flags for navigating through sets of &quot;CommentAuthorConnectionEdge&quot; Nodes.
+"""
+interface CommentAuthorConnectionPageInfo implements PageInfo & WPPageInfo {
+  """When paginating forwards, the cursor to continue."""
+  endCursor: String
+
+  """When paginating forwards, are there more items?"""
+  hasNextPage: Boolean!
+
+  """When paginating backwards, are there more items?"""
+  hasPreviousPage: Boolean!
+
+  """When paginating backwards, the cursor to continue."""
+  startCursor: String
+}
+
+"""
 A paginated collection of Comment Nodes, Supports cursor-based pagination and filtering to efficiently retrieve sets of Comment Nodes
 """
 interface CommentConnection implements Connection {
@@ -3458,7 +3410,9 @@ type CommentToCommentConnectionPageInfo implements CommentConnectionPageInfo & P
 
 """Arguments for filtering the CommentToCommentConnection connection"""
 input CommentToCommentConnectionWhereArgs {
-  """Comment author email address."""
+  """
+  Comment author email address. Only users who can moderate comments can filter by this; for other users it matches no comments.
+  """
   authorEmail: String
 
   """Array of author IDs to include comments for."""
@@ -3478,10 +3432,14 @@ input CommentToCommentConnectionWhereArgs {
   """
   commentNotIn: [ID]
 
-  """Include comments of a given type."""
+  """
+  Include comments of a given type. Notes are only returned to users who can edit them.
+  """
   commentType: String
 
-  """Include comments from a given array of comment types."""
+  """
+  Include comments from a given array of comment types. Notes are only returned to users who can edit them.
+  """
   commentTypeIn: [String]
 
   """Exclude comments from a given array of comment types."""
@@ -3496,10 +3454,14 @@ input CommentToCommentConnectionWhereArgs {
   """Array of author IDs *not* to retrieve comments for."""
   contentAuthorNotIn: [ID]
 
-  """Limit results to those affiliated with a given content object ID."""
+  """
+  Limit results to those affiliated with a given content object ID. For users who cannot moderate comments, content they cannot see matches no comments.
+  """
   contentId: ID
 
-  """Array of content object IDs to include affiliated comments for."""
+  """
+  Array of content object IDs to include affiliated comments for. For users who cannot moderate comments, content they cannot see is ignored.
+  """
   contentIdIn: [ID]
 
   """Array of content object IDs to exclude affiliated comments for."""
@@ -3512,7 +3474,7 @@ input CommentToCommentConnectionWhereArgs {
   contentParent: Int
 
   """
-  Array of content object statuses to retrieve affiliated comments for. Pass 'any' to match any value.
+  Array of content object statuses to retrieve affiliated comments for. Users who cannot moderate comments can only filter by published statuses: other statuses are ignored, and when none remain no comments are returned.
   """
   contentStatus: [PostStatusEnum]
 
@@ -3532,7 +3494,9 @@ input CommentToCommentConnectionWhereArgs {
   """The cardinality of the order of the connection"""
   order: OrderEnum
 
-  """Field to order the comments by."""
+  """
+  Field to order the comments by. Ordering by the author email, the author IP address or the user agent requires permission to moderate comments; for other users, comments are ordered by date instead.
+  """
   orderby: CommentsConnectionOrderbyEnum
 
   """Parent ID of comment to retrieve children of."""
@@ -3544,10 +3508,14 @@ input CommentToCommentConnectionWhereArgs {
   """Array of parent IDs of comments *not* to retrieve children for."""
   parentNotIn: [ID]
 
-  """Search term(s) to retrieve matching comments for."""
+  """
+  Search term(s) to retrieve matching comments for. For users who cannot moderate comments, only the comment content and the author name and URL are searched.
+  """
   search: String
 
-  """One or more Comment Statuses to limit results by"""
+  """
+  One or more Comment Statuses to limit results by. Users who cannot moderate comments can only filter by APPROVE: other statuses are ignored, and when none remain no comments are returned.
+  """
   statusIn: [CommentStatusEnum]
 
   """Include comments for a specific user ID."""
@@ -3603,7 +3571,9 @@ type CommentToParentCommentConnectionEdge implements CommentConnectionEdge & Edg
 Arguments for filtering the CommentToParentCommentConnection connection
 """
 input CommentToParentCommentConnectionWhereArgs {
-  """Comment author email address."""
+  """
+  Comment author email address. Only users who can moderate comments can filter by this; for other users it matches no comments.
+  """
   authorEmail: String
 
   """Array of author IDs to include comments for."""
@@ -3623,10 +3593,14 @@ input CommentToParentCommentConnectionWhereArgs {
   """
   commentNotIn: [ID]
 
-  """Include comments of a given type."""
+  """
+  Include comments of a given type. Notes are only returned to users who can edit them.
+  """
   commentType: String
 
-  """Include comments from a given array of comment types."""
+  """
+  Include comments from a given array of comment types. Notes are only returned to users who can edit them.
+  """
   commentTypeIn: [String]
 
   """Exclude comments from a given array of comment types."""
@@ -3641,10 +3615,14 @@ input CommentToParentCommentConnectionWhereArgs {
   """Array of author IDs *not* to retrieve comments for."""
   contentAuthorNotIn: [ID]
 
-  """Limit results to those affiliated with a given content object ID."""
+  """
+  Limit results to those affiliated with a given content object ID. For users who cannot moderate comments, content they cannot see matches no comments.
+  """
   contentId: ID
 
-  """Array of content object IDs to include affiliated comments for."""
+  """
+  Array of content object IDs to include affiliated comments for. For users who cannot moderate comments, content they cannot see is ignored.
+  """
   contentIdIn: [ID]
 
   """Array of content object IDs to exclude affiliated comments for."""
@@ -3657,7 +3635,7 @@ input CommentToParentCommentConnectionWhereArgs {
   contentParent: Int
 
   """
-  Array of content object statuses to retrieve affiliated comments for. Pass 'any' to match any value.
+  Array of content object statuses to retrieve affiliated comments for. Users who cannot moderate comments can only filter by published statuses: other statuses are ignored, and when none remain no comments are returned.
   """
   contentStatus: [PostStatusEnum]
 
@@ -3677,7 +3655,9 @@ input CommentToParentCommentConnectionWhereArgs {
   """The cardinality of the order of the connection"""
   order: OrderEnum
 
-  """Field to order the comments by."""
+  """
+  Field to order the comments by. Ordering by the author email, the author IP address or the user agent requires permission to moderate comments; for other users, comments are ordered by date instead.
+  """
   orderby: CommentsConnectionOrderbyEnum
 
   """Parent ID of comment to retrieve children of."""
@@ -3689,10 +3669,14 @@ input CommentToParentCommentConnectionWhereArgs {
   """Array of parent IDs of comments *not* to retrieve children for."""
   parentNotIn: [ID]
 
-  """Search term(s) to retrieve matching comments for."""
+  """
+  Search term(s) to retrieve matching comments for. For users who cannot moderate comments, only the comment content and the author name and URL are searched.
+  """
   search: String
 
-  """One or more Comment Statuses to limit results by"""
+  """
+  One or more Comment Statuses to limit results by. Users who cannot moderate comments can only filter by APPROVE: other statuses are ignored, and when none remain no comments are returned.
+  """
   statusIn: [CommentStatusEnum]
 
   """Include comments for a specific user ID."""
@@ -3746,7 +3730,9 @@ interface CommenterConnectionEdge implements Edge {
 Sorting attributes for comment collections. Specifies which comment property determines the order of results.
 """
 enum CommentsConnectionOrderbyEnum {
-  """Order by browser user agent of the commenter."""
+  """
+  Order by browser user agent of the commenter. Requires permission to moderate comments; for other users, comments are ordered by date instead.
+  """
   COMMENT_AGENT
 
   """Order by approval status of the comment."""
@@ -3755,10 +3741,14 @@ enum CommentsConnectionOrderbyEnum {
   """Order by name of the comment author."""
   COMMENT_AUTHOR
 
-  """Order by e-mail of the comment author."""
+  """
+  Order by e-mail of the comment author. Requires permission to moderate comments; for other users, comments are ordered by date instead.
+  """
   COMMENT_AUTHOR_EMAIL
 
-  """Order by IP address of the comment author."""
+  """
+  Order by IP address of the comment author. Requires permission to moderate comments; for other users, comments are ordered by date instead.
+  """
   COMMENT_AUTHOR_IP
 
   """Order by URL address of the comment author."""
@@ -5946,6 +5936,11 @@ type CoreButtonAttributes implements BlockWithSupportsAnchor {
   text: String
 
   """
+  The &quot;textAlign&quot; field on the &quot;CoreButtonAttributes&quot; block or block attributes
+  """
+  textAlign: String
+
+  """
   The &quot;textColor&quot; field on the &quot;CoreButtonAttributes&quot; block or block attributes
   """
   textColor: String
@@ -6900,6 +6895,11 @@ type CoreCommentAuthorNameAttributes implements BlockWithSupportsAnchor {
   style: BlockAttributesObject
 
   """
+  The &quot;textAlign&quot; field on the &quot;CoreCommentAuthorNameAttributes&quot; block or block attributes
+  """
+  textAlign: String
+
+  """
   The &quot;textColor&quot; field on the &quot;CoreCommentAuthorNameAttributes&quot; block or block attributes
   """
   textColor: String
@@ -7010,6 +7010,11 @@ type CoreCommentContentAttributes implements BlockWithSupportsAnchor {
   The &quot;style&quot; field on the &quot;CoreCommentContentAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
+
+  """
+  The &quot;textAlign&quot; field on the &quot;CoreCommentContentAttributes&quot; block or block attributes
+  """
+  textAlign: String
 
   """
   The &quot;textColor&quot; field on the &quot;CoreCommentContentAttributes&quot; block or block attributes
@@ -7134,6 +7139,11 @@ type CoreCommentDateAttributes implements BlockWithSupportsAnchor {
   style: BlockAttributesObject
 
   """
+  The &quot;textAlign&quot; field on the &quot;CoreCommentDateAttributes&quot; block or block attributes
+  """
+  textAlign: String
+
+  """
   The &quot;textColor&quot; field on the &quot;CoreCommentDateAttributes&quot; block or block attributes
   """
   textColor: String
@@ -7249,6 +7259,11 @@ type CoreCommentEditLinkAttributes implements BlockWithSupportsAnchor {
   The &quot;style&quot; field on the &quot;CoreCommentEditLinkAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
+
+  """
+  The &quot;textAlign&quot; field on the &quot;CoreCommentEditLinkAttributes&quot; block or block attributes
+  """
+  textAlign: String
 }
 
 """A block used for editing the site"""
@@ -7356,6 +7371,11 @@ type CoreCommentReplyLinkAttributes implements BlockWithSupportsAnchor {
   The &quot;style&quot; field on the &quot;CoreCommentReplyLinkAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
+
+  """
+  The &quot;textAlign&quot; field on the &quot;CoreCommentReplyLinkAttributes&quot; block or block attributes
+  """
+  textAlign: String
 }
 
 """A block used for editing the site"""
@@ -8170,6 +8190,11 @@ type CoreCommentsTitleAttributes implements BlockWithSupportsAnchor {
   The &quot;style&quot; field on the &quot;CoreCommentsTitleAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
+
+  """
+  The &quot;textAlign&quot; field on the &quot;CoreCommentsTitleAttributes&quot; block or block attributes
+  """
+  textAlign: String
 
   """
   The &quot;textColor&quot; field on the &quot;CoreCommentsTitleAttributes&quot; block or block attributes
@@ -9530,6 +9555,11 @@ type CoreHeadingAttributes implements BlockWithSupportsAnchor {
   The &quot;style&quot; field on the &quot;CoreHeadingAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
+
+  """
+  The &quot;textAlign&quot; field on the &quot;CoreHeadingAttributes&quot; block or block attributes
+  """
+  textAlign: String
 
   """
   The &quot;textColor&quot; field on the &quot;CoreHeadingAttributes&quot; block or block attributes
@@ -12436,6 +12466,11 @@ type CoreParagraphAttributes implements BlockWithSupportsAnchor {
   style: BlockAttributesObject
 
   """
+  The &quot;textAlign&quot; field on the &quot;CoreParagraphAttributes&quot; block or block attributes
+  """
+  textAlign: String
+
+  """
   The &quot;textColor&quot; field on the &quot;CoreParagraphAttributes&quot; block or block attributes
   """
   textColor: String
@@ -13090,6 +13125,11 @@ type CorePostAuthorBiographyAttributes implements BlockWithSupportsAnchor {
   style: BlockAttributesObject
 
   """
+  The &quot;textAlign&quot; field on the &quot;CorePostAuthorBiographyAttributes&quot; block or block attributes
+  """
+  textAlign: String
+
+  """
   The &quot;textColor&quot; field on the &quot;CorePostAuthorBiographyAttributes&quot; block or block attributes
   """
   textColor: String
@@ -13210,6 +13250,11 @@ type CorePostAuthorNameAttributes implements BlockWithSupportsAnchor {
   The &quot;style&quot; field on the &quot;CorePostAuthorNameAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
+
+  """
+  The &quot;textAlign&quot; field on the &quot;CorePostAuthorNameAttributes&quot; block or block attributes
+  """
+  textAlign: String
 
   """
   The &quot;textColor&quot; field on the &quot;CorePostAuthorNameAttributes&quot; block or block attributes
@@ -13428,6 +13473,11 @@ type CorePostCommentsCountAttributes implements BlockWithSupportsAnchor {
   style: BlockAttributesObject
 
   """
+  The &quot;textAlign&quot; field on the &quot;CorePostCommentsCountAttributes&quot; block or block attributes
+  """
+  textAlign: String
+
+  """
   The &quot;textColor&quot; field on the &quot;CorePostCommentsCountAttributes&quot; block or block attributes
   """
   textColor: String
@@ -13540,6 +13590,11 @@ type CorePostCommentsFormAttributes implements BlockWithSupportsAnchor {
   style: BlockAttributesObject
 
   """
+  The &quot;textAlign&quot; field on the &quot;CorePostCommentsFormAttributes&quot; block or block attributes
+  """
+  textAlign: String
+
+  """
   The &quot;textColor&quot; field on the &quot;CorePostCommentsFormAttributes&quot; block or block attributes
   """
   textColor: String
@@ -13645,6 +13700,11 @@ type CorePostCommentsLinkAttributes implements BlockWithSupportsAnchor {
   The &quot;style&quot; field on the &quot;CorePostCommentsLinkAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
+
+  """
+  The &quot;textAlign&quot; field on the &quot;CorePostCommentsLinkAttributes&quot; block or block attributes
+  """
+  textAlign: String
 }
 
 """A block used for editing the site"""
@@ -13774,6 +13834,11 @@ type CorePostContentAttributes implements BlockWithSupportsAnchor {
   tagName: String!
 
   """
+  The &quot;textAlign&quot; field on the &quot;CorePostContentAttributes&quot; block or block attributes
+  """
+  textAlign: String
+
+  """
   The &quot;textColor&quot; field on the &quot;CorePostContentAttributes&quot; block or block attributes
   """
   textColor: String
@@ -13899,6 +13964,11 @@ type CorePostDateAttributes implements BlockWithSupportsAnchor {
   The &quot;style&quot; field on the &quot;CorePostDateAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
+
+  """
+  The &quot;textAlign&quot; field on the &quot;CorePostDateAttributes&quot; block or block attributes
+  """
+  textAlign: String
 
   """
   The &quot;textColor&quot; field on the &quot;CorePostDateAttributes&quot; block or block attributes
@@ -14031,6 +14101,11 @@ type CorePostExcerptAttributes implements BlockWithSupportsAnchor {
   The &quot;style&quot; field on the &quot;CorePostExcerptAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
+
+  """
+  The &quot;textAlign&quot; field on the &quot;CorePostExcerptAttributes&quot; block or block attributes
+  """
+  textAlign: String
 
   """
   The &quot;textColor&quot; field on the &quot;CorePostExcerptAttributes&quot; block or block attributes
@@ -14337,6 +14412,11 @@ type CorePostNavigationLinkAttributes implements BlockWithSupportsAnchor {
   taxonomy: String!
 
   """
+  The &quot;textAlign&quot; field on the &quot;CorePostNavigationLinkAttributes&quot; block or block attributes
+  """
+  textAlign: String
+
+  """
   The &quot;textColor&quot; field on the &quot;CorePostNavigationLinkAttributes&quot; block or block attributes
   """
   textColor: String
@@ -14634,6 +14714,11 @@ type CorePostTermsAttributes implements BlockWithSupportsAnchor {
   term: String
 
   """
+  The &quot;textAlign&quot; field on the &quot;CorePostTermsAttributes&quot; block or block attributes
+  """
+  textAlign: String
+
+  """
   The &quot;textColor&quot; field on the &quot;CorePostTermsAttributes&quot; block or block attributes
   """
   textColor: String
@@ -14815,6 +14900,11 @@ type CorePostTimeToReadAttributes implements BlockWithSupportsAnchor {
   style: BlockAttributesObject
 
   """
+  The &quot;textAlign&quot; field on the &quot;CorePostTimeToReadAttributes&quot; block or block attributes
+  """
+  textAlign: String
+
+  """
   The &quot;textColor&quot; field on the &quot;CorePostTimeToReadAttributes&quot; block or block attributes
   """
   textColor: String
@@ -14965,6 +15055,11 @@ type CorePostTitleAttributes implements BlockWithSupportsAnchor {
   The &quot;style&quot; field on the &quot;CorePostTitleAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
+
+  """
+  The &quot;textAlign&quot; field on the &quot;CorePostTitleAttributes&quot; block or block attributes
+  """
+  textAlign: String
 
   """
   The &quot;textColor&quot; field on the &quot;CorePostTitleAttributes&quot; block or block attributes
@@ -15214,6 +15309,11 @@ type CorePullquoteAttributes implements BlockWithSupportsAnchor {
   The &quot;style&quot; field on the &quot;CorePullquoteAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
+
+  """
+  The &quot;textAlign&quot; field on the &quot;CorePullquoteAttributes&quot; block or block attributes
+  """
+  textAlign: String
 
   """
   The &quot;textColor&quot; field on the &quot;CorePullquoteAttributes&quot; block or block attributes
@@ -16048,6 +16148,11 @@ type CoreQueryTitleAttributes implements BlockWithSupportsAnchor {
   The &quot;style&quot; field on the &quot;CoreQueryTitleAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
+
+  """
+  The &quot;textAlign&quot; field on the &quot;CoreQueryTitleAttributes&quot; block or block attributes
+  """
+  textAlign: String
 
   """
   The &quot;textColor&quot; field on the &quot;CoreQueryTitleAttributes&quot; block or block attributes
@@ -17210,6 +17315,11 @@ type CoreSiteTaglineAttributes implements BlockWithSupportsAnchor {
   style: BlockAttributesObject
 
   """
+  The &quot;textAlign&quot; field on the &quot;CoreSiteTaglineAttributes&quot; block or block attributes
+  """
+  textAlign: String
+
+  """
   The &quot;textColor&quot; field on the &quot;CoreSiteTaglineAttributes&quot; block or block attributes
   """
   textColor: String
@@ -17350,6 +17460,11 @@ type CoreSiteTitleAttributes implements BlockWithSupportsAnchor {
   The &quot;style&quot; field on the &quot;CoreSiteTitleAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
+
+  """
+  The &quot;textAlign&quot; field on the &quot;CoreSiteTitleAttributes&quot; block or block attributes
+  """
+  textAlign: String
 
   """
   The &quot;textColor&quot; field on the &quot;CoreSiteTitleAttributes&quot; block or block attributes
@@ -18200,6 +18315,11 @@ type CoreTableAttributes implements BlockWithSupportsAnchor {
   style: BlockAttributesObject
 
   """
+  The &quot;textAlign&quot; field on the &quot;CoreTableAttributes&quot; block or block attributes
+  """
+  textAlign: String
+
+  """
   The &quot;textColor&quot; field on the &quot;CoreTableAttributes&quot; block or block attributes
   """
   textColor: String
@@ -18820,6 +18940,11 @@ type CoreTermCountAttributes implements BlockWithSupportsAnchor {
   style: BlockAttributesObject
 
   """
+  The &quot;textAlign&quot; field on the &quot;CoreTermCountAttributes&quot; block or block attributes
+  """
+  textAlign: String
+
+  """
   The &quot;textColor&quot; field on the &quot;CoreTermCountAttributes&quot; block or block attributes
   """
   textColor: String
@@ -18935,6 +19060,11 @@ type CoreTermDescriptionAttributes implements BlockWithSupportsAnchor {
   The &quot;style&quot; field on the &quot;CoreTermDescriptionAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
+
+  """
+  The &quot;textAlign&quot; field on the &quot;CoreTermDescriptionAttributes&quot; block or block attributes
+  """
+  textAlign: String
 
   """
   The &quot;textColor&quot; field on the &quot;CoreTermDescriptionAttributes&quot; block or block attributes
@@ -19072,6 +19202,11 @@ type CoreTermNameAttributes implements BlockWithSupportsAnchor {
   The &quot;style&quot; field on the &quot;CoreTermNameAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
+
+  """
+  The &quot;textAlign&quot; field on the &quot;CoreTermNameAttributes&quot; block or block attributes
+  """
+  textAlign: String
 
   """
   The &quot;textColor&quot; field on the &quot;CoreTermNameAttributes&quot; block or block attributes
@@ -19522,6 +19657,11 @@ type CoreVerseAttributes implements BlockWithSupportsAnchor {
   The &quot;style&quot; field on the &quot;CoreVerseAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
+
+  """
+  The &quot;textAlign&quot; field on the &quot;CoreVerseAttributes&quot; block or block attributes
+  """
+  textAlign: String
 
   """
   The &quot;textColor&quot; field on the &quot;CoreVerseAttributes&quot; block or block attributes
@@ -21567,6 +21707,11 @@ type MaxmegamenuLocationAttributes {
   The &quot;advgbBlockControls&quot; field on the &quot;MaxmegamenuLocationAttributes&quot; block or block attributes
   """
   advgbBlockControls: BlockAttributesArray!
+
+  """
+  The &quot;align&quot; field on the &quot;MaxmegamenuLocationAttributes&quot; block or block attributes
+  """
+  align: String
 
   """
   The &quot;className&quot; field on the &quot;MaxmegamenuLocationAttributes&quot; block or block attributes
@@ -25698,6 +25843,17 @@ interface Previewable {
   previewRevisionId: ID
 }
 
+"""
+Content types that can have published content. Unlike ContentTypeEnum, media items are excluded since they are never published.
+"""
+enum PublishableContentTypeEnum {
+  """The Type of Content object"""
+  PAGE
+
+  """The Type of Content object"""
+  POST
+}
+
 """The reading setting type"""
 type ReadingSettings implements Node {
   """The globally unique identifier of the settings group."""
@@ -26087,6 +26243,45 @@ type RootQuery {
     """Type of unique identifier to fetch a comment by. Default is Global ID"""
     idType: CommentNodeIdTypeEnum
   ): Comment
+
+  """
+  The author of a comment left without a user account. Returns null for comments left by a user, and for comments the viewer can&#039;t see.
+  """
+  commentAuthor(
+    """
+    The comment author's global ID, or with idType DATABASE_ID, the database ID of their comment.
+    """
+    id: ID!
+
+    """
+    Type of unique identifier to fetch a comment author by. Default is Global ID.
+    """
+    idType: CommentNodeIdTypeEnum
+  ): CommentAuthor
+
+  """
+  The authors of comments left without a user account, one per comment, so someone who left several comments appears once for each. Only includes comments the viewer can see.
+  """
+  commentAuthors(
+    """
+    Cursor used along with the "first" argument to reference where in the dataset to get data
+    """
+    after: String
+
+    """
+    Cursor used along with the "last" argument to reference where in the dataset to get data
+    """
+    before: String
+
+    """The number of items to return after the referenced "after" cursor"""
+    first: Int
+
+    """The number of items to return before the referenced "before" cursor"""
+    last: Int
+
+    """Arguments for filtering the connection"""
+    where: RootQueryToCommentAuthorConnectionWhereArgs
+  ): RootQueryToCommentAuthorConnection
 
   """Connection between the RootQuery type and the Comment type"""
   comments(
@@ -26838,6 +27033,157 @@ input RootQueryToCategoryConnectionWhereArgs {
   updateTermMetaCache: Boolean
 }
 
+"""Connection between the RootQuery type and the CommentAuthor type"""
+type RootQueryToCommentAuthorConnection implements CommentAuthorConnection & Connection {
+  """Edges for the RootQueryToCommentAuthorConnection connection"""
+  edges: [RootQueryToCommentAuthorConnectionEdge!]!
+
+  """The nodes of the connection, without the edges"""
+  nodes: [CommentAuthor!]!
+
+  """Information about pagination in a connection."""
+  pageInfo: RootQueryToCommentAuthorConnectionPageInfo!
+}
+
+"""An edge in a connection"""
+type RootQueryToCommentAuthorConnectionEdge implements CommentAuthorConnectionEdge & Edge {
+  """A cursor for use in pagination"""
+  cursor: String
+
+  """The item at the end of the edge"""
+  node: CommentAuthor!
+}
+
+"""
+Pagination metadata specific to &quot;RootQueryToCommentAuthorConnection&quot; collections. Provides cursors and flags for navigating through sets of RootQueryToCommentAuthorConnection Nodes.
+"""
+type RootQueryToCommentAuthorConnectionPageInfo implements CommentAuthorConnectionPageInfo & PageInfo & WPPageInfo {
+  """When paginating forwards, the cursor to continue."""
+  endCursor: String
+
+  """When paginating forwards, are there more items?"""
+  hasNextPage: Boolean!
+
+  """When paginating backwards, are there more items?"""
+  hasPreviousPage: Boolean!
+
+  """When paginating backwards, the cursor to continue."""
+  startCursor: String
+}
+
+"""
+Arguments for filtering the RootQueryToCommentAuthorConnection connection
+"""
+input RootQueryToCommentAuthorConnectionWhereArgs {
+  """
+  Comment author email address. Only users who can moderate comments can filter by this; for other users it matches no comments.
+  """
+  authorEmail: String
+
+  """Array of author IDs to include comments for."""
+  authorIn: [ID]
+
+  """Array of author IDs to exclude comments for."""
+  authorNotIn: [ID]
+
+  """Comment author URL."""
+  authorUrl: String
+
+  """Array of comment IDs to include."""
+  commentIn: [ID]
+
+  """
+  Array of IDs of users whose unapproved comments will be returned by the query regardless of status.
+  """
+  commentNotIn: [ID]
+
+  """
+  Include comments of a given type. Notes are only returned to users who can edit them.
+  """
+  commentType: String
+
+  """
+  Include comments from a given array of comment types. Notes are only returned to users who can edit them.
+  """
+  commentTypeIn: [String]
+
+  """Exclude comments from a given array of comment types."""
+  commentTypeNotIn: String
+
+  """Content object author ID to limit results by."""
+  contentAuthor: [ID]
+
+  """Array of author IDs to retrieve comments for."""
+  contentAuthorIn: [ID]
+
+  """Array of author IDs *not* to retrieve comments for."""
+  contentAuthorNotIn: [ID]
+
+  """
+  Limit results to those affiliated with a given content object ID. For users who cannot moderate comments, content they cannot see matches no comments.
+  """
+  contentId: ID
+
+  """
+  Array of content object IDs to include affiliated comments for. For users who cannot moderate comments, content they cannot see is ignored.
+  """
+  contentIdIn: [ID]
+
+  """Array of content object IDs to exclude affiliated comments for."""
+  contentIdNotIn: [ID]
+
+  """Content object name (i.e. slug ) to retrieve affiliated comments for."""
+  contentName: String
+
+  """Content Object parent ID to retrieve affiliated comments for."""
+  contentParent: Int
+
+  """
+  Array of content object statuses to retrieve affiliated comments for. Users who cannot moderate comments can only filter by published statuses: other statuses are ignored, and when none remain no comments are returned.
+  """
+  contentStatus: [PostStatusEnum]
+
+  """
+  Content object type or array of types to retrieve affiliated comments for. Pass 'any' to match any value.
+  """
+  contentType: [ContentTypeEnum]
+
+  """
+  Array of IDs or email addresses of users whose unapproved comments will be returned by the query regardless of $status. Default empty
+  """
+  includeUnapproved: [ID]
+
+  """Karma score to retrieve matching comments for."""
+  karma: Int
+
+  """The cardinality of the order of the connection"""
+  order: OrderEnum
+
+  """
+  Field to order the comments by. Ordering by the author email, the author IP address or the user agent requires permission to moderate comments; for other users, comments are ordered by date instead.
+  """
+  orderby: CommentsConnectionOrderbyEnum
+
+  """Parent ID of comment to retrieve children of."""
+  parent: Int
+
+  """Array of parent IDs of comments to retrieve children for."""
+  parentIn: [ID]
+
+  """Array of parent IDs of comments *not* to retrieve children for."""
+  parentNotIn: [ID]
+
+  """
+  Search term(s) to retrieve matching comments for. For users who cannot moderate comments, only the comment content and the author name and URL are searched.
+  """
+  search: String
+
+  """
+  One or more Comment Statuses to limit results by. Users who cannot moderate comments can only filter by APPROVE: other statuses are ignored, and when none remain no comments are returned.
+  """
+  statusIn: [CommentStatusEnum]
+}
+
 """Connection between the RootQuery type and the Comment type"""
 type RootQueryToCommentConnection implements CommentConnection & Connection {
   """Edges for the RootQueryToCommentConnection connection"""
@@ -26878,7 +27224,9 @@ type RootQueryToCommentConnectionPageInfo implements CommentConnectionPageInfo &
 
 """Arguments for filtering the RootQueryToCommentConnection connection"""
 input RootQueryToCommentConnectionWhereArgs {
-  """Comment author email address."""
+  """
+  Comment author email address. Only users who can moderate comments can filter by this; for other users it matches no comments.
+  """
   authorEmail: String
 
   """Array of author IDs to include comments for."""
@@ -26898,10 +27246,14 @@ input RootQueryToCommentConnectionWhereArgs {
   """
   commentNotIn: [ID]
 
-  """Include comments of a given type."""
+  """
+  Include comments of a given type. Notes are only returned to users who can edit them.
+  """
   commentType: String
 
-  """Include comments from a given array of comment types."""
+  """
+  Include comments from a given array of comment types. Notes are only returned to users who can edit them.
+  """
   commentTypeIn: [String]
 
   """Exclude comments from a given array of comment types."""
@@ -26916,10 +27268,14 @@ input RootQueryToCommentConnectionWhereArgs {
   """Array of author IDs *not* to retrieve comments for."""
   contentAuthorNotIn: [ID]
 
-  """Limit results to those affiliated with a given content object ID."""
+  """
+  Limit results to those affiliated with a given content object ID. For users who cannot moderate comments, content they cannot see matches no comments.
+  """
   contentId: ID
 
-  """Array of content object IDs to include affiliated comments for."""
+  """
+  Array of content object IDs to include affiliated comments for. For users who cannot moderate comments, content they cannot see is ignored.
+  """
   contentIdIn: [ID]
 
   """Array of content object IDs to exclude affiliated comments for."""
@@ -26932,7 +27288,7 @@ input RootQueryToCommentConnectionWhereArgs {
   contentParent: Int
 
   """
-  Array of content object statuses to retrieve affiliated comments for. Pass 'any' to match any value.
+  Array of content object statuses to retrieve affiliated comments for. Users who cannot moderate comments can only filter by published statuses: other statuses are ignored, and when none remain no comments are returned.
   """
   contentStatus: [PostStatusEnum]
 
@@ -26952,7 +27308,9 @@ input RootQueryToCommentConnectionWhereArgs {
   """The cardinality of the order of the connection"""
   order: OrderEnum
 
-  """Field to order the comments by."""
+  """
+  Field to order the comments by. Ordering by the author email, the author IP address or the user agent requires permission to moderate comments; for other users, comments are ordered by date instead.
+  """
   orderby: CommentsConnectionOrderbyEnum
 
   """Parent ID of comment to retrieve children of."""
@@ -26964,10 +27322,14 @@ input RootQueryToCommentConnectionWhereArgs {
   """Array of parent IDs of comments *not* to retrieve children for."""
   parentNotIn: [ID]
 
-  """Search term(s) to retrieve matching comments for."""
+  """
+  Search term(s) to retrieve matching comments for. For users who cannot moderate comments, only the comment content and the author name and URL are searched.
+  """
   search: String
 
-  """One or more Comment Statuses to limit results by"""
+  """
+  One or more Comment Statuses to limit results by. Users who cannot moderate comments can only filter by APPROVE: other statuses are ignored, and when none remain no comments are returned.
+  """
   statusIn: [CommentStatusEnum]
 
   """Include comments for a specific user ID."""
@@ -28363,9 +28725,9 @@ input RootQueryToUserConnectionWhereArgs {
   exclude: [Int]
 
   """
-  Pass an array of post types to filter results to users who have published posts in those post types.
+  Limit results to users who have published content of at least one of the given content types.
   """
-  hasPublishedPosts: [ContentTypeEnum]
+  hasPublishedContent: [PublishableContentTypeEnum]
 
   """Array of userIds to include."""
   include: [Int]
@@ -29144,8 +29506,15 @@ type Taxonomy implements Node {
   """The display name of the taxonomy."""
   name: String
 
-  """Whether the taxonomy is publicly queryable"""
+  """
+  Whether the taxonomy is intended for public use. This is a broad statement of intent rather than a behavior of its own: the more specific settings, such as publiclyQueryable, showUi and showInNavMenus, follow it unless they are given their own value.
+  """
   public: Boolean
+
+  """
+  Whether terms in this taxonomy can be queried from the front end of the site.
+  """
+  publiclyQueryable: Boolean
 
   """
   Name of content type to display in REST API &quot;wp/v2&quot; namespace.
@@ -30784,7 +31153,9 @@ type UserToCommentConnectionPageInfo implements CommentConnectionPageInfo & Page
 
 """Arguments for filtering the UserToCommentConnection connection"""
 input UserToCommentConnectionWhereArgs {
-  """Comment author email address."""
+  """
+  Comment author email address. Only users who can moderate comments can filter by this; for other users it matches no comments.
+  """
   authorEmail: String
 
   """Array of author IDs to include comments for."""
@@ -30804,10 +31175,14 @@ input UserToCommentConnectionWhereArgs {
   """
   commentNotIn: [ID]
 
-  """Include comments of a given type."""
+  """
+  Include comments of a given type. Notes are only returned to users who can edit them.
+  """
   commentType: String
 
-  """Include comments from a given array of comment types."""
+  """
+  Include comments from a given array of comment types. Notes are only returned to users who can edit them.
+  """
   commentTypeIn: [String]
 
   """Exclude comments from a given array of comment types."""
@@ -30822,10 +31197,14 @@ input UserToCommentConnectionWhereArgs {
   """Array of author IDs *not* to retrieve comments for."""
   contentAuthorNotIn: [ID]
 
-  """Limit results to those affiliated with a given content object ID."""
+  """
+  Limit results to those affiliated with a given content object ID. For users who cannot moderate comments, content they cannot see matches no comments.
+  """
   contentId: ID
 
-  """Array of content object IDs to include affiliated comments for."""
+  """
+  Array of content object IDs to include affiliated comments for. For users who cannot moderate comments, content they cannot see is ignored.
+  """
   contentIdIn: [ID]
 
   """Array of content object IDs to exclude affiliated comments for."""
@@ -30838,7 +31217,7 @@ input UserToCommentConnectionWhereArgs {
   contentParent: Int
 
   """
-  Array of content object statuses to retrieve affiliated comments for. Pass 'any' to match any value.
+  Array of content object statuses to retrieve affiliated comments for. Users who cannot moderate comments can only filter by published statuses: other statuses are ignored, and when none remain no comments are returned.
   """
   contentStatus: [PostStatusEnum]
 
@@ -30858,7 +31237,9 @@ input UserToCommentConnectionWhereArgs {
   """The cardinality of the order of the connection"""
   order: OrderEnum
 
-  """Field to order the comments by."""
+  """
+  Field to order the comments by. Ordering by the author email, the author IP address or the user agent requires permission to moderate comments; for other users, comments are ordered by date instead.
+  """
   orderby: CommentsConnectionOrderbyEnum
 
   """Parent ID of comment to retrieve children of."""
@@ -30870,10 +31251,14 @@ input UserToCommentConnectionWhereArgs {
   """Array of parent IDs of comments *not* to retrieve children for."""
   parentNotIn: [ID]
 
-  """Search term(s) to retrieve matching comments for."""
+  """
+  Search term(s) to retrieve matching comments for. For users who cannot moderate comments, only the comment content and the author name and URL are searched.
+  """
   search: String
 
-  """One or more Comment Statuses to limit results by"""
+  """
+  One or more Comment Statuses to limit results by. Users who cannot moderate comments can only filter by APPROVE: other statuses are ignored, and when none remain no comments are returned.
+  """
   statusIn: [CommentStatusEnum]
 
   """Include comments for a specific user ID."""

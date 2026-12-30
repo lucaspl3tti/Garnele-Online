@@ -67,7 +67,8 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'button', true, co
     );
     min-width: 150px;
     height: 50px;
-    @include border($color: $color-black, $radius: 40px); // stylelint-disable-line at-rule-empty-line-before
+    // stylelint-disable-next-line at-rule-empty-line-before
+    @include border($color: $color-black, $radius: 40px);
     background-color: $color-black;
     padding: spacing(3) spacing(5);
     outline: 0;
@@ -124,7 +125,8 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'button', true, co
     &:focus,
     &:focus-visible {
       box-shadow: 0 0 6px 3px rgba($color: $color-primary, $alpha: 80%);
-      @include button-variant($color-primary-500, $color-white); // stylelint-disable-line at-rule-empty-line-before
+      // stylelint-disable-next-line at-rule-empty-line-before
+      @include button-variant($color-primary-500, $color-white);
     }
   }
 
@@ -145,7 +147,8 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'button', true, co
     &:focus,
     &:focus-visible {
       box-shadow: 0 0 6px 3px rgba($color: $color-secondary-700, $alpha: 80%);
-      @include button-variant($color-secondary-500, $color-white); // stylelint-disable-line at-rule-empty-line-before
+      // stylelint-disable-next-line at-rule-empty-line-before
+      @include button-variant($color-secondary-500, $color-white);
     }
   }
 

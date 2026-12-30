@@ -1,8 +1,8 @@
 import type { Options as SplideOptions } from '@splidejs/splide';
 import type { Numberish, ColorVariantsBasic } from '@/types/misc.types';
 
-export interface ClbSliderProperties {
-  items: ClbSliderItem[]
+export interface GoSliderProperties {
+  items: GoSliderItem[]
   ariaLabelSlider: string
   perPage: Numberish
   perPageMobile?: Numberish
@@ -23,7 +23,7 @@ export interface ClbSliderProperties {
   splideOptions?: SplideOptions
 }
 
-export interface ClbSliderItem {
+export interface GoSliderItem {
   image: {
     src: string
     alt?: string
@@ -32,7 +32,7 @@ export interface ClbSliderItem {
   }
 }
 
-export interface ClbSliderControlProperties {
+export interface GoSliderControlProperties {
   type: 'prev' | 'next'
   disabled?: boolean
   variant?: ColorVariantsBasic

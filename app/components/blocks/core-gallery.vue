@@ -16,6 +16,7 @@
             :block="imageBlocks[index]"
             :classes="['img-fluid', 'rounded-lg']"
             has-no-margin
+            no-lightbox
           />
           <div class="gallery-item__overlay">
             <span class="gallery-item__zoom-icon">

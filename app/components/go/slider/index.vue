@@ -1,61 +1,65 @@
 <template>
-  <Splide
-    ref="splide"
+  <div
     :class="[
-      'clb-slider',
-      { 'clb-slider--arrows-always-visible': controlsAlwaysVisible },
-      { 'clb-slider--pagination-below': properties.paginationBelow },
+      'go-slider',
+      { 'go-slider--arrows-always-visible': controlsAlwaysVisible },
+      { 'go-slider--pagination-below': properties.paginationBelow },
     ]"
-    :options="options"
-    :has-track="false"
-    :aria-label="ariaLabelSlider"
-    @splide:moved="onSliderMoved"
   >
-    <go-slider-track>
-      <go-slider-slide
-        v-for="(item, index) in properties.items"
-        :key="index"
-        class="clb-slider__item"
-      >
-        <slot name="slider-item-content" :item="item" :index="index">
-          <img
-            class="clb-slider__item__image w-100"
-            :src="item.image.src"
-            :alt="item.image.alt"
-          />
-        </slot>
-      </go-slider-slide>
-    </go-slider-track>
-
-    <div
-      v-if="showSplideArrows"
-      class="splide__arrows clb-slider__controls"
+    <Splide
+      ref="splide"
+      class="go-slider__splide"
+      :options="options"
+      :has-track="false"
+      :aria-label="ariaLabelSlider"
+      @splide:moved="onSliderMoved"
     >
-      <go-slider-control
-        type="prev"
-        :disabled="!rewind && activeSlideIndex === 0"
-        :variant="controlsTheme"
-        @click="onClickControlPrevious"
-      />
+      <go-slider-track>
+        <go-slider-slide
+          v-for="(item, index) in properties.items"
+          :key="index"
+          class="go-slider__item"
+        >
+          <slot name="slider-item-content" :item="item" :index="index">
+            <img
+              class="go-slider__item__image w-100"
+              :src="item.image.src"
+              :alt="item.image.alt"
+            />
+          </slot>
+        </go-slider-slide>
+      </go-slider-track>
 
-      <go-slider-control
-        type="next"
-        :disabled="!rewind && activeSlideIndex === items.length - 1"
-        :variant="controlsTheme"
-        @click="onClickControlNext"
-      />
-    </div>
-  </Splide>
+      <div
+        v-if="showSplideArrows"
+        class="splide__arrows go-slider__controls"
+      >
+        <go-slider-control
+          type="prev"
+          :disabled="!rewind && activeSlideIndex === 0"
+          :variant="controlsTheme"
+          @click="onClickControlPrevious"
+        />
+
+        <go-slider-control
+          type="next"
+          :disabled="!rewind && activeSlideIndex === items.length - 1"
+          :variant="controlsTheme"
+          @click="onClickControlNext"
+        />
+      </div>
+    </Splide>
+  </div>
 </template>
 
 <script lang="ts" setup>
-import type { ClbSliderProperties } from '@/interfaces/components/slider.interfaces';
+import type { GoSliderProperties } from '@/interfaces/components/slider.interfaces';
 import type { Splide as SplideInstance, Options as SplideOptions } from '@splidejs/splide';
 import { Splide } from '@splidejs/vue-splide';
 import { breakpointsBootstrapV5 as breakpointValues, useResizeObserver } from '@vueuse/core';
 import deepmerge from 'deepmerge';
 
-const properties = withDefaults(defineProps<ClbSliderProperties>(), {
+const properties = withDefaults(defineProps<GoSliderProperties>(), {
   items: undefined,
   ariaLabelSlider: undefined,
   perPage: 4,
@@ -210,12 +214,20 @@ function onClickControlNext() {
 <style lang="scss">
 @import '@splidejs/vue-splide/css';
 
-.clb-slider {
-  &.clb-slider--arrows-always-visible,
+.go-slider {
+  margin-left: -55px;
+  margin-right: -55px;
+
+  &.go-slider--arrows-always-visible,
   &:hover {
-    .clb-slider__controls {
+    .go-slider__controls {
       display: block;
     }
+  }
+
+  &__splide {
+    margin-left: 55px;
+    margin-right: 55px;
   }
 
   &__controls {
@@ -260,7 +272,7 @@ function onClickControlNext() {
     padding-bottom: spacing(8);
 
     .splide__pagination {
-      bottom: spacing(2);
+      bottom: -#{spacing(6)};
     }
   }
 }

@@ -1,8 +1,8 @@
 <template>
   <go-button
     :class="[
-      'clb-slider__control',
-      `clb-slider__control--${type}`,
+      'go-slider__control',
+      `go-slider__control--${type}`,
       { 'disabled': disabled }
     ]"
     :variant="variant"
@@ -18,9 +18,9 @@
 </template>
 
 <script lang="ts" setup>
-import type { ClbSliderControlProperties } from '@/interfaces/components/slider.interfaces';
+import type { GoSliderControlProperties } from '@/interfaces/components/slider.interfaces';
 
-const properties = withDefaults(defineProps<ClbSliderControlProperties>(), {
+const properties = withDefaults(defineProps<GoSliderControlProperties>(), {
   type: undefined,
   disabled: false,
   variant: 'primary',

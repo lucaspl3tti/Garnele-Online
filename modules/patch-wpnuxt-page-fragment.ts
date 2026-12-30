@@ -19,15 +19,24 @@ export default defineNuxtModule({
     // Patch @wpnuxt/core runtime queries: remove asPreview argument from PageById/PostById.
     // nuxt-graphql-client scans the @wpnuxt/core layer srcDir directly, so the merged
     // .queries/ overrides alone are not sufficient — the node_modules source must be patched.
-    const wpnuxtQueriesDir = join(nuxt.options.rootDir, 'node_modules/@wpnuxt/core/dist/runtime/queries');
+    const wpnuxtQueriesDir = join(
+      nuxt.options.rootDir,
+      'node_modules/@wpnuxt/core/dist/runtime/queries',
+    );
 
     const pagesGqlPath = join(wpnuxtQueriesDir, 'Pages.gql');
     if (existsSync(pagesGqlPath)) {
       let content = readFileSync(pagesGqlPath, 'utf-8');
       if (content.includes('asPreview')) {
         content = content
-          .replace('query PageById($id: ID!, $asPreview: Boolean = false) {', 'query PageById($id: ID!) {')
-          .replace('  page(id: $id, idType: DATABASE_ID, asPreview: $asPreview) {', '  page(id: $id, idType: DATABASE_ID) {');
+          .replace(
+            'query PageById($id: ID!, $asPreview: Boolean = false) {',
+            'query PageById($id: ID!) {',
+          )
+          .replace(
+            '  page(id: $id, idType: DATABASE_ID, asPreview: $asPreview) {',
+            '  page(id: $id, idType: DATABASE_ID) {',
+          );
         writeFileSync(pagesGqlPath, content, 'utf-8');
       }
     }
@@ -37,8 +46,14 @@ export default defineNuxtModule({
       let content = readFileSync(postsGqlPath, 'utf-8');
       if (content.includes('asPreview')) {
         content = content
-          .replace('query PostById($id: ID!, $asPreview: Boolean = false) {', 'query PostById($id: ID!) {')
-          .replace('  post(id: $id, idType: DATABASE_ID, asPreview: $asPreview) {', '  post(id: $id, idType: DATABASE_ID) {');
+          .replace(
+            'query PostById($id: ID!, $asPreview: Boolean = false) {',
+            'query PostById($id: ID!) {',
+          )
+          .replace(
+            '  post(id: $id, idType: DATABASE_ID, asPreview: $asPreview) {',
+            '  post(id: $id, idType: DATABASE_ID) {',
+          );
         writeFileSync(postsGqlPath, content, 'utf-8');
       }
     }

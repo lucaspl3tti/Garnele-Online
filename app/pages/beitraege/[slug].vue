@@ -260,7 +260,7 @@ excerpt.value = isServerFetch
 author.value = (post as any).author?.node?.name ?? '';
 featuredImage.value = post.featuredImage?.node?.sourceUrl ?? '';
 html.value = post.content ?? '';
-publishedDate.value = formatDate(post.publishedDate ?? '');
+publishedDate.value = post.publishedDate ? formatDate(post.publishedDate) : '';
 lastModified.value = post.modified ?? '';
 
 categories.value = ((post as any).categories?.nodes ?? []) as GraphQLCategory[];

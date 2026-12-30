@@ -67,7 +67,8 @@ function onChangeTheme(currentTheme: ColorMode): void {
 
   &__toggle-indicator{
     position: absolute;
-    @include flex($justify: center, $align: center); // stylelint-disable-line at-rule-empty-line-before
+    // stylelint-disable-next-line at-rule-empty-line-before
+    @include flex($justify: center, $align: center);
     @include size(22px);
     box-shadow: 0 8px 20px rgba($color: $color-black, $alpha: 20%);
     border-radius: 50%;

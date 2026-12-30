@@ -1,5 +1,5 @@
 <template>
-  <splide-slide class="clb-slider__item">
+  <splide-slide class="go-slider__item">
     <slot />
   </splide-slide>
 </template>
