@@ -5,17 +5,24 @@ on:
     branches:
     - main
 
+permissions:
+  contents: read
+
 jobs:
-  # Build job
+  # Lint job
   build:
     runs-on: ubuntu-latest
     steps:
+      # The private helpers submodule is not needed for linting
+      - name: Checkout
+        uses: actions/checkout@v4
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "18.17.1"
-          cache: ${{ steps.detect-package-manager.outputs.manager }}
+          node-version: "22"
+          cache: npm
+      # postinstall already runs patch-package and nuxt prepare
       - name: Install dependencies
-        run: npm i
+        run: npm ci
       - name: Test all changes
-        run: npm run prepare && npm run lint
+        run: npm run lint
