@@ -1,6 +1,7 @@
 <template>
   <span
     class="go-icon-wrapper"
+    aria-hidden="true"
     :style="`width: ${size}px; height: ${size}px;`"
   >
     <nuxt-icon

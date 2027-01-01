@@ -24,7 +24,12 @@
                 <span class="go-search__label">Suche im Magazin</span>
                 <h2 class="go-search__heading">Finde Beiträge und Themen</h2>
               </div>
-              <button class="go-search__close" type="button" @click="closeSearch">
+              <button
+                class="go-search__close"
+                type="button"
+                aria-label="Suche schließen"
+                @click="closeSearch"
+              >
                 <go-icon name="x-lg" pack="bi" size="18" has-no-margin />
               </button>
             </div>
@@ -43,6 +48,9 @@
                   class="go-search__input-icon"
                   has-no-margin
                 />
+                <label for="search-input" class="visually-hidden">
+                  Suchbegriff eingeben
+                </label>
                 <go-form-input
                   id="search-input"
                   ref="searchInput"

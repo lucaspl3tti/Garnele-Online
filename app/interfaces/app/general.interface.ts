@@ -79,6 +79,10 @@ export interface MegaMenuLink {
   title: string
 }
 
+export interface MegaMenuToggleProperties {
+  isOpen: boolean
+}
+
 export interface MegaMenuPanelProperties {
   items: MegaMenuNavItem[]
   level: number

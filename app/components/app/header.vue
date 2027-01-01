@@ -50,7 +50,7 @@
           </div>
 
           <div class="header-main__toggle">
-            <app-mega-menu-toggle @toggled="onToggledMenu" />
+            <app-mega-menu-toggle :is-open="toggled" @toggled="onToggledMenu" />
           </div>
         </div>
       </go-container>
@@ -69,6 +69,7 @@
         'mega-menu',
         toggled ? 'toggled' : 'hidden',
       ]"
+      :inert="!toggled || undefined"
       :style="!isMounted ? { display: 'none' } : undefined"
     >
       <app-mega-menu @menu-item-clicked="onMenuItemClicked" />
@@ -77,7 +78,6 @@
 </template>
 
 <script setup lang="ts">
-import { Dom } from '@/helpers/helper/dom.helper';
 import { NativeEventEmitter } from '@/helpers/helper/event-emitter.helper';
 
 const route = useRoute();
@@ -134,19 +134,6 @@ function closeMenu(): void {
   if (emitter) {
     emitter.publish('close-all-menu-item-childs');
   }
-
-  if (!headerMain.value) {
-    return;
-  }
-
-  const toggleElement = Dom.get(headerMain.value, '.mega-menu-toggle');
-
-  if (!toggleElement) {
-    return;
-  }
-
-  Dom.removeClass(toggleElement, 'toggled');
-  toggleElement.removeAttribute('aria-expanded');
 }
 
 function handleClickOutside(): void {

@@ -1,9 +1,11 @@
 <template>
   <div class="go-page-wrapper">
+    <a href="#main-content" class="skip-link">Zum Inhalt springen</a>
+
     <div>
       <app-header />
 
-      <go-container class="main-container">
+      <go-container id="main-content" class="main-container">
         <slot />
       </go-container>
 

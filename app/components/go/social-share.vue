@@ -83,25 +83,24 @@
     </go-dropdown>
 
     <div v-else class="go-social-share__list social-share-list">
-      <div
+      <button
         :class="[
           'social-share-list__item',
-          `social-share-list__item--copy-link`,
+          'social-share-list__item--copy-link',
         ]"
+        type="button"
+        aria-label="Link kopieren"
         @click="onCopyLinkClick"
       >
-        <div
-          v-b-tooltip.hover.top="'Link kopieren'"
-          class="social-share-list__item-inner"
-        >
+        <span v-b-tooltip.hover.top="'Link kopieren'">
           <go-icon
             name="link"
             pack="bi"
             size="28"
             has-no-margin
           />
-        </div>
-      </div>
+        </span>
+      </button>
 
       <nuxt-social-share
         v-for="(network) in networks"
@@ -252,6 +251,9 @@ function useNativeShare() {
     &__item {
       display: block;
       height: 28px;
+      border: none;
+      background: none;
+      padding: 0;
       color: $color-black;
 
       &:hover {

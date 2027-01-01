@@ -24,7 +24,7 @@
             Magazin
           </p>
 
-          <nav>
+          <nav aria-label="Magazin-Navigation">
             <ul class="footer-main__nav-list">
               <li
                 v-for="item in magazinNavItems"
@@ -58,7 +58,7 @@
           © Garnele-Online.de 2006 - {{ currentYear }}
         </span>
 
-        <nav class="footer-main__legal">
+        <nav class="footer-main__legal" aria-label="Rechtliche Informationen">
           <go-link theme="light" to="/impressum" title="Impressum">
             Impressum
           </go-link>

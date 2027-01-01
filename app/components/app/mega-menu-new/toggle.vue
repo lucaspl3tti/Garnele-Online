@@ -1,12 +1,18 @@
 <template>
   <button
     id="megaMenuToggle"
-    ref="toggleButton"
-    class="mega-menu-toggle"
-    aria-label="Mega Menu Toggle"
+    :class="['mega-menu-toggle', { toggled: properties.isOpen }]"
+    :aria-label="properties.isOpen ? 'Navigation schließen' : 'Navigation öffnen'"
+    :aria-expanded="properties.isOpen"
     @click="onClickToggle"
   >
-    <svg width="40" height="40" viewBox="0 0 100 100">
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      width="40"
+      height="40"
+      viewBox="0 0 100 100"
+    >
       <!-- eslint-disable -->
       <path
         class="mega-menu-toggle__line mega-menu-toggle__line--line1"
@@ -26,19 +32,12 @@
 </template>
 
 <script setup lang="ts">
-import { Dom } from '@/helpers/helper/dom.helper';
+import type { MegaMenuToggleProperties } from '@/interfaces/app/general.interface';
 
-const toggleButton = ref();
-
+const properties = defineProps<MegaMenuToggleProperties>();
 const emit = defineEmits(['toggled']);
 
 function onClickToggle(): void {
-  Dom.toggleClass(toggleButton.value, 'toggled');
-  toggleButton.value.setAttribute(
-    'aria-expanded',
-    toggleButton.value.classList.contains('toggled'),
-  );
-
   emit('toggled');
 }
 </script>
@@ -62,8 +61,9 @@ function onClickToggle(): void {
   }
 
   &:focus-visible {
-    box-shadow: 0 0 10px 2px rgba($color-white, 0.1);
-    outline: 0;
+    box-shadow: none;
+    outline: 2px solid $color-secondary;
+    outline-offset: 2px;
   }
 
   &__line {

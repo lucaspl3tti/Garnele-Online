@@ -6,6 +6,8 @@
       `go-loader-dots--${size}`,
       `dots-${variant}`,
     ]"
+    role="status"
+    aria-label="Inhalte werden geladen..."
   >
     <div v-if="variant === 'growing'" class="go-loader-dots__wrapper">
       <div

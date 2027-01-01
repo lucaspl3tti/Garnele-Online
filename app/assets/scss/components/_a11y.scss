@@ -1,0 +1,14 @@
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  z-index: 999;
+  background: $color-primary;
+  padding: spacing(3) spacing(5);
+  color: $color-white;
+  text-decoration: none;
+
+  &:focus {
+    top: spacing(4);
+    left: spacing(4);
+  }
+}
