@@ -1,6 +1,7 @@
 <template>
   <span
     class="go-icon-wrapper"
+    aria-hidden="true"
     :style="`width: ${size}px; height: ${size}px;`"
   >
     <nuxt-icon
@@ -69,7 +70,7 @@ const iconClasses = computed(() => {
 
 <style lang="scss">
 .go-icon-wrapper {
-  display: inline-block;
+  display: inline-flex;
 }
 
 svg.nuxt-icon {
@@ -87,7 +88,7 @@ svg.nuxt-icon {
 }
 
 span.nuxt-icon {
-  display: inline-block;
+  display: inline-flex;
 
   .iconify {
     display: inherit !important;

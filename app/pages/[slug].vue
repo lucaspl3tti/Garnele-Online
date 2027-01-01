@@ -1,11 +1,19 @@
 <template>
-  <main ref="mainElement" class="garnele-online garnele-online--page">
+  <main
+    ref="mainElement"
+    class="garnele-online garnele-online--page"
+    :class="[
+      'go-page',
+      `go-page--${type}`,
+      'is-wp-page',
+    ]"
+  >
     <go-breadcrumb :items="breadcrumbItems" />
 
     <div v-show="!isLoading && !error" class="page-content">
       <h1>{{ title }}</h1>
 
-      <div v-html="html" />
+      <w-p-content v-if="wpPageData" :node="wpPageData" />
     </div>
 
     <div v-show="!isLoading && error" class="error">
@@ -19,10 +27,12 @@
 </template>
 
 <script setup lang="ts">
-import type { GetWpPageQuery, GetWpPostQuery } from '#gql';
+import type { WithImagePath } from '#wpnuxt';
+import type { PageFragment } from '#build/graphql-operations';
 import type { BreadcrumbItem } from '@/interfaces/components/misc.interface';
 import type { Meta } from '@unhead/vue';
 
+const router = useRouter();
 const route = useRoute();
 const { slug } = route.params as { slug: string };
 const mainElement = ref();
@@ -31,7 +41,6 @@ const excerpt = ref('');
 const type = ref('');
 const html = ref('');
 const lastModified = ref('');
-const isPage = ref(true);
 
 const breadcrumbItems: Ref<BreadcrumbItem[]> = ref([]);
 const error = ref(false);
@@ -45,21 +54,28 @@ if (slug === 'legal' || slug === 'privacy') {
 }
 
 const isServerFetch = !import.meta.client;
-let fetchData: GetWpPageQuery|GetWpPostQuery = null;
+let fetchData;
 
-fetchData = await GqlGetWpPage({ slug: slug });
+const { data: wpPageData } = await usePageByUri({ uri: slug });
 
-if (!fetchData || !fetchData.pageBy) {
-  fetchData = await GqlGetWpPost({ slug: slug });
-  isPage.value = false;
+if (!wpPageData.value) {
+  const { data: wpPostData } = await usePostByUri({ uri: slug });
+
+  if (wpPostData.value) {
+    router.push({ path: `/beitraege/${slug}` });
+  }
+} else {
+  fetchData = wpPageData.value;
 }
 
-if (!fetchData || (isPage.value && !fetchData.pageBy) || (!isPage.value && !fetchData.post)) {
+if (!fetchData) {
   throw createError({ status: 404, statusText: 'Page or Article not Found' });
 }
 
-const siteMeta: Meta[] = await getSeoData(fetchData);
-await handleResponseData(fetchData);
+handleResponseData(fetchData);
+
+const siteMeta: Meta[] = getSeoData(fetchData);
+handleResponseData(fetchData);
 
 breadcrumbItems.value = [
   { id: 'home', text: 'Garnele-Online.de', href: '/' },
@@ -67,15 +83,11 @@ breadcrumbItems.value = [
 ];
 
 onMounted(async () => {
-  // replace button elements and style links correctly
-  replaceWpBtns(mainElement.value);
-  addLinkStyling(mainElement.value, isLegalPage.value);
-
   emit('page-loaded');
 });
 
 definePageMeta({
-  middleware: ['legal-pages-client'],
+  middleware: ['blocked-slugs', 'legal-pages-client'],
 });
 
 useHead({
@@ -83,9 +95,7 @@ useHead({
   meta: [...siteMeta],
 });
 
-function getSeoData(response: GetWpPageQuery): Meta[] {
-  const data = isPage.value ? response.pageBy : response.post;
-
+function getSeoData(data: WithImagePath<PageFragment> | undefined): Meta[] {
   if (!data) {
     error.value = true;
     return [];
@@ -120,15 +130,10 @@ function getSeoData(response: GetWpPageQuery): Meta[] {
   ];
 }
 
-function handleResponseData(response: GetWpPageQuery) {
-  const data = isPage.value ? response.pageBy : response.post;
-
+function handleResponseData(data: WithImagePath<PageFragment> | undefined) {
   if (!data) {
-    error.value = true;
     return;
   }
-
-  error.value = false;
 
   if (data.title) {
     title.value = isServerFetch
@@ -148,10 +153,6 @@ function handleResponseData(response: GetWpPageQuery) {
 
   if (data.modified) {
     lastModified.value = data.modified;
-  }
-
-  if (data.contentTypeName) {
-    type.value = data.contentTypeName;
   }
 
   if (!isServerFetch) {

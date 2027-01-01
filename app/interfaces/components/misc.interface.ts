@@ -53,14 +53,19 @@ export interface ButtonProperties {
 
 // card component
 export interface CardProperties {
+  showFooterAlways?: boolean
   hideHeader?: boolean
   imgSrc?: string
   imgAlt?: string
+  link?: string
+  linkText?: string
+  isFullLink?: boolean
 }
 
 // container component
 export interface ContainerProperties {
   size?: Size
+  isFluid?: boolean
 }
 
 // dropdown component
@@ -77,6 +82,7 @@ export interface DropdownProperties {
   dropdownItems?: DropdownItem[]
   dropdownShowActiveItem?: boolean
   dropdownIconSize?: string|number
+  initialActiveIndex?: number
 }
 
 export interface DropdownItem {
@@ -89,6 +95,7 @@ export interface DropdownItem {
 export interface FilteringProperties {
   id: string
   filterOptions: DropdownItem[]
+  initialIndex?: number
 }
 
 // icon component
@@ -140,6 +147,8 @@ export interface PageContentOverviewProperties {
 export interface SocialShareProperties {
   networks: SharingSocialNetwork[]
   isNoDropdown?: boolean
+  title?: string
+  description?: string
 }
 
 // speech synthehis component
@@ -156,6 +165,7 @@ export interface TableOfContentsListProperties {
   headings: TableOfContentsHeading[]
   isSubheadingList?: boolean
   subitemParentIndex?: string|number
+  activeId?: string | null
 }
 
 export interface TableOfContentsHeading {
@@ -177,4 +187,9 @@ export interface ToastProperties {
   errorMessage?: string
   showErrorDevDetails?: boolean
   error?: string
+}
+
+// lightbox component
+export interface LightboxProperties {
+  image: { src: string; alt: string }
 }

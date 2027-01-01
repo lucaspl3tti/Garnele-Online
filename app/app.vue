@@ -18,6 +18,18 @@
   filter: blur(1rem);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active,
+  .page-leave-active {
+    transition: opacity 0.1s;
+  }
+
+  .page-enter-from,
+  .page-leave-to {
+    filter: none;
+  }
+}
+
 .v-enter-active,
 .v-leave-active {
   transition: opacity 0.5s ease;

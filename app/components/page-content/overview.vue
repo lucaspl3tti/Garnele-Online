@@ -6,10 +6,13 @@
       {{ subheading }}
     </h2>
 
+    <slot name="below-heading" />
+
     <div class="sort-articles">
       <go-news-filtering
         id="article-filter"
         :filter-options="filterOptions"
+        :initial-index="initialFilterIndex"
         @filter-change="onChangeFilter"
       />
     </div>
@@ -23,7 +26,7 @@
       :is-all-articles-page="isAllArticlesPage"
     />
 
-    <div v-if="hasNextPage" class="load-more-articles mt-5">
+    <div v-if="hasNextPage" class="load-more-articles d-flex justify-content-center mt-5">
       <div v-if="isLoadingMore && !isLoading" class="loading">
         <go-loader-dots variant="spinning" theme="dark" size="md" />
       </div>
@@ -34,7 +37,7 @@
         @click="onClickLoadMoreArticles"
       >
         Mehr Beiträge laden
-        <go-icon name="arrow-right" pack="bi" size="20" />
+        <go-icon name="chevron-down" pack="bi" size="20" />
       </go-button>
     </div>
 
@@ -65,11 +68,14 @@ import type {
   GetWpPostsByTagQuery,
 } from '#gql';
 import type {
+  GraphQLArticlesQueryFormatted,
+  PostOrderbyInput,
+} from '@/interfaces/api/graphql.interface';
+import type {
   DropdownItem,
   PageContentOverviewProperties,
 } from '@/interfaces/components/misc.interface';
 import type { FormattedArticle } from '@/interfaces/app/articles.interface';
-import type { GraphQLArticlesQueryFormatted } from '@/interfaces/api/graphql.interface';
 import type { ShallowRef } from 'vue';
 
 import { filterOptionsGeneral } from '@/consts/filter-options.consts';
@@ -89,6 +95,9 @@ const properties = withDefaults(defineProps<PageContentOverviewProperties>(), {
 
 checkComponentPropertyValidity(properties.heading, 'heading', 'page-content-overview', true);
 
+const route = useRoute();
+const router = useRouter();
+
 const isServerFetch = !import.meta.client;
 const isLoading = ref(true);
 const isLoadingMore = ref(false);
@@ -97,7 +106,18 @@ const loadMoreNotification = ref('');
 const error = ref(false);
 const newsArticles: ShallowRef<FormattedArticle[]> = shallowRef([]);
 const filterOptions: DropdownItem[] = filterOptionsGeneral;
-const activeFilter: Ref<DropdownItem|undefined> = ref(filterOptions[0]);
+
+const VALID_FILTER_KEYS = new Set(filterOptions.map(filterOption => filterOption.key));
+const initialSortKey = (
+  typeof route.query.sort === 'string' && VALID_FILTER_KEYS.has(route.query.sort)
+) ? route.query.sort : 'newest';
+const initialFilterIndex = filterOptions.findIndex(filterOption => {
+  return filterOption.key === initialSortKey;
+});
+
+const activeFilter: Ref<DropdownItem|undefined> = ref(
+  filterOptions[initialFilterIndex] ?? filterOptions[0],
+);
 const currentPage = ref(1);
 const maxArticles = ref(Number(properties.articlesPerRequest));
 const hasNextPage = ref(false);
@@ -109,18 +129,44 @@ onMounted(async () => {
   if (articlesData) {
     handleResponseData(articlesData);
 
-    if (activeFilter.value) {
+    if (activeFilter.value && !SERVER_SORTABLE_FILTERS.has(activeFilter.value.key)) {
       filterArticles(activeFilter.value);
     }
   }
 });
+
+const SERVER_SORTABLE_FILTERS = new Set(['newest', 'oldest', 'title-a2z', 'title-z2a']);
+
+function getOrderByForFilter(filterKey: string): PostOrderbyInput[] | undefined {
+  const map: Partial<Record<string, PostOrderbyInput[]>> = {
+    newest: [{ field: 'DATE', order: 'DESC' }],
+    oldest: [{ field: 'DATE', order: 'ASC' }],
+    'title-a2z': [{ field: 'TITLE', order: 'ASC' }],
+    'title-z2a': [{ field: 'TITLE', order: 'DESC' }],
+  };
+
+  return map[filterKey];
+}
 
 watch(() => activeFilter.value, async () => {
   if (!activeFilter.value) {
     return;
   }
 
-  filterArticles(activeFilter.value);
+  if (SERVER_SORTABLE_FILTERS.has(activeFilter.value.key)) {
+    isLoading.value = true;
+    hasNextPage.value = false;
+    newsArticles.value = [];
+    currentLastArticleId.value = null;
+    currentPage.value = 1;
+
+    const data = await getArticlesData();
+    if (data) {
+      handleResponseData(data);
+    }
+  } else {
+    filterArticles(activeFilter.value);
+  }
 });
 
 function handleResponseData(
@@ -174,6 +220,7 @@ function handleResponseData(
 
 function onChangeFilter(index: number): void {
   activeFilter.value = filterOptions[index];
+  router.replace({ query: { ...route.query, sort: filterOptions[index]?.key } });
 }
 
 function filterArticleByDate(sortType: string): void {
@@ -281,34 +328,41 @@ async function onClickLoadMoreArticles(): Promise<void> {
   if (articlesData) {
     handleResponseData(articlesData, true);
 
-    if (activeFilter.value) {
+    if (activeFilter.value && !SERVER_SORTABLE_FILTERS.has(activeFilter.value.key)) {
       filterArticles(activeFilter.value);
     }
   }
 
 }
 
-// eslint-disable-next-line max-len
-async function getArticlesData(setAfter: boolean = false): Promise<GetWpPostsByCategoryQuery|GetWpPostsByTagQuery|null> {
+async function getArticlesData(
+  setAfter: boolean = false,
+): Promise<GetWpPostsByCategoryQuery|GetWpPostsByTagQuery|null> {
   let articlesData: GetWpPostsByCategoryQuery|GetWpPostsByTagQuery|null = null;
+  const orderBy = activeFilter.value ? getOrderByForFilter(activeFilter.value.key) : undefined;
+  const after = setAfter && currentLastArticleId.value ? currentLastArticleId.value : undefined;
 
   if (properties.category) {
-    articlesData = await GqlGetWpPostsByCategory({
+    const vars = {
       categoryId: Number(properties.category),
       amount: Number(maxArticles.value),
-      after: setAfter && currentLastArticleId.value ? currentLastArticleId.value : undefined,
-    });
+      after,
+      orderBy,
+    };
+    articlesData = await GqlGetWpPostsByCategory(
+      vars as Parameters<typeof GqlGetWpPostsByCategory>[0],
+    );
   } else if (properties.tag) {
-    articlesData = await GqlGetWpPostsByTag({
+    const vars = {
       tagId: properties.tag.toString(),
       amount: Number(maxArticles.value),
-      after: setAfter && currentLastArticleId.value ? currentLastArticleId.value : undefined,
-    });
+      after,
+      orderBy,
+    };
+    articlesData = await GqlGetWpPostsByTag(vars as Parameters<typeof GqlGetWpPostsByTag>[0]);
   } else if (properties.isAllArticlesPage) {
-    articlesData = await GqlGetWpPosts({
-      amount: Number(maxArticles.value),
-      after: setAfter && currentLastArticleId.value ? currentLastArticleId.value : undefined,
-    });
+    const vars = { amount: Number(maxArticles.value), after, orderBy };
+    articlesData = await GqlGetWpPosts(vars as Parameters<typeof GqlGetWpPosts>[0]);
   }
 
   return articlesData;
@@ -322,7 +376,7 @@ async function getArticlesData(setAfter: boolean = false): Promise<GetWpPostsByC
 
 @include desktop-up {
   .sort-articles {
-    margin: 50px 0 30px;
+    margin: 20px 0 30px;
   }
 }
 </style>

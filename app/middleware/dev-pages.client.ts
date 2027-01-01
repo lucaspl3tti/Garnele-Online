@@ -1,8 +1,4 @@
 export default defineNuxtRouteMiddleware(() => {
-  if (!import.meta.client) {
-    return;
-  }
-
   const runtimeConfig = useRuntimeConfig();
 
   if (!runtimeConfig) {
@@ -13,8 +9,6 @@ export default defineNuxtRouteMiddleware(() => {
   const { isDev } = runtimeConfig.public;
 
   if (!isDev) {
-    console.error('This page is only available in development mode!');
-    abortNavigation();
-    return navigateTo('/');
+    throw createError({ status: 404 });
   }
 });

@@ -1,49 +1,135 @@
-// normal font: poppins
+// normal font: DMSans
 @font-face {
-  font-family: Manrope;
+  font-family: DMSans;
   font-weight: 400;
   font-display: swap;
-  src: url('~/assets/fonts/Manrope-Regular.ttf');
+  src: url('~/assets/fonts/DMSans-Regular.ttf');
 }
 
 @font-face {
-  font-family: Manrope;
+  font-family: DMSans;
   font-weight: 300;
   font-display: swap;
-  src: url('~/assets/fonts/Manrope-ExtraLight.ttf');
+  src: url('~/assets/fonts/DMSans-ExtraLight.ttf');
 }
 
 @font-face {
-  font-family: Manrope;
+  font-family: DMSans;
   font-weight: 300;
   font-display: swap;
-  src: url('~/assets/fonts/Manrope-Light.ttf');
+  src: url('~/assets/fonts/DMSans-Light.ttf');
 }
 
 @font-face {
-  font-family: Manrope;
+  font-family: DMSans;
   font-weight: 500;
   font-display: swap;
-  src: url('~/assets/fonts/Manrope-Medium.ttf');
+  src: url('~/assets/fonts/DMSans-Medium.ttf');
 }
 
 @font-face {
-  font-family: Manrope;
+  font-family: DMSans;
   font-weight: 600;
   font-display: swap;
-  src: url('~/assets/fonts/Manrope-SemiBold.ttf');
+  src: url('~/assets/fonts/DMSans-SemiBold.ttf');
 }
 
 @font-face {
-  font-family: Manrope;
+  font-family: DMSans;
   font-weight: 700;
   font-display: swap;
-  src: url('~/assets/fonts/Manrope-Bold.ttf');
+  src: url('~/assets/fonts/DMSans-Bold.ttf');
 }
 
 @font-face {
-  font-family: Manrope;
+  font-family: DMSans;
   font-weight: 800;
   font-display: swap;
-  src: url('~/assets/fonts/Manrope-ExtraBold.ttf');
+  src: url('~/assets/fonts/DMSans-ExtraBold.ttf');
+}
+
+// editorial font: Newsreader
+@font-face {
+  font-family: Newsreader;
+  font-weight: 400;
+  font-display: swap;
+  src: url('~/assets/fonts/Newsreader-Regular.ttf');
+}
+
+@font-face {
+  font-family: Newsreader;
+  font-weight: 300;
+  font-display: swap;
+  src: url('~/assets/fonts/Newsreader-ExtraLight.ttf');
+}
+
+@font-face {
+  font-family: Newsreader;
+  font-weight: 300;
+  font-display: swap;
+  src: url('~/assets/fonts/Newsreader-Light.ttf');
+}
+
+@font-face {
+  font-family: Newsreader;
+  font-weight: 500;
+  font-display: swap;
+  src: url('~/assets/fonts/Newsreader-Medium.ttf');
+}
+
+@font-face {
+  font-family: Newsreader;
+  font-weight: 600;
+  font-display: swap;
+  src: url('~/assets/fonts/Newsreader-SemiBold.ttf');
+}
+
+@font-face {
+  font-family: Newsreader;
+  font-weight: 700;
+  font-display: swap;
+  src: url('~/assets/fonts/Newsreader-Bold.ttf');
+}
+
+@font-face {
+  font-family: Newsreader;
+  font-weight: 800;
+  font-display: swap;
+  src: url('~/assets/fonts/Newsreader-ExtraBold.ttf');
+}
+
+// monospace font: FiraCode
+@font-face {
+  font-family: FiraCode;
+  font-weight: 400;
+  font-display: swap;
+  src: url('~/assets/fonts/FiraCode-Regular.ttf');
+}
+
+@font-face {
+  font-family: FiraCode;
+  font-weight: 300;
+  font-display: swap;
+  src: url('~/assets/fonts/FiraCode-Light.ttf');
+}
+
+@font-face {
+  font-family: FiraCode;
+  font-weight: 500;
+  font-display: swap;
+  src: url('~/assets/fonts/FiraCode-Medium.ttf');
+}
+
+@font-face {
+  font-family: FiraCode;
+  font-weight: 600;
+  font-display: swap;
+  src: url('~/assets/fonts/FiraCode-SemiBold.ttf');
+}
+
+@font-face {
+  font-family: FiraCode;
+  font-weight: 700;
+  font-display: swap;
+  src: url('~/assets/fonts/FiraCode-Bold.ttf');
 }

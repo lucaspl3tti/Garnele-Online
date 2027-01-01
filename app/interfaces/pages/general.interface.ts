@@ -8,6 +8,7 @@ export interface Category {
   link?: string
   name?: string
   slug?: string
+  featuredImage?: string
   meta?: WpCategory|GraphQLCategory
 }
 

@@ -55,7 +55,37 @@
   &.is-content-justification-space-between {
     justify-content: space-between;
   }
+}
 
+.is-layout-grid {
+  display: grid;
+  gap: spacing(6);
+
+  p {
+    margin-bottom: 0;
+  }
+
+  & > * {
+    margin: 0;
+  }
+
+  @for $index from 1 through 16 {
+    &.has-#{$index}-columns {
+      grid-template-columns: repeat($index, 1fr);
+
+      @include desktop-down {
+        @if $index > 2 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @include tablet-down {
+        @if $index > 1 {
+          grid-template-columns: 1fr;
+        }
+      }
+    }
+  }
 }
 
 .wp-block-columns {

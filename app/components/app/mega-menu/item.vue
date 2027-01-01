@@ -20,6 +20,7 @@
     <ul
       v-if="menuItem?.childs.length > 0"
       :class="['nav-menu__child-list', { hidden: !childListToggled }]"
+      :inert="!childListToggled"
     >
       <li
         :id="`menuChildItem-level-${level + 1}-${menuItem?.id}`"

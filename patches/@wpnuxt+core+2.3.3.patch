@@ -1,0 +1,26 @@
+diff --git a/node_modules/@wpnuxt/core/dist/runtime/queries/fragments/MediaItem.fragment.gql b/node_modules/@wpnuxt/core/dist/runtime/queries/fragments/MediaItem.fragment.gql
+index 5edc0d4..018b436 100644
+--- a/node_modules/@wpnuxt/core/dist/runtime/queries/fragments/MediaItem.fragment.gql
++++ b/node_modules/@wpnuxt/core/dist/runtime/queries/fragments/MediaItem.fragment.gql
+@@ -6,8 +6,6 @@ fragment MediaItem on MediaItem {
+   authorId
+   caption
+   # children
+-  commentCount
+-  commentStatus
+   # comments
+   # contentType
+   contentTypeName
+diff --git a/node_modules/@wpnuxt/core/dist/runtime/queries/fragments/Post.fragment.gql b/node_modules/@wpnuxt/core/dist/runtime/queries/fragments/Post.fragment.gql
+index 9bda571..2348d11 100644
+--- a/node_modules/@wpnuxt/core/dist/runtime/queries/fragments/Post.fragment.gql
++++ b/node_modules/@wpnuxt/core/dist/runtime/queries/fragments/Post.fragment.gql
+@@ -4,6 +4,8 @@ fragment Post on Post {
+   ...NodeWithFeaturedImage
+   ...NodeWithContentEditor
+   title
++  publishedDate
++  publishingDate
+   categories {
+     nodes {
+       id

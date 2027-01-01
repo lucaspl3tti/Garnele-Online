@@ -1,10 +1,14 @@
 <template>
   <client-only>
-    <div
+    <button
       :class="[
         'go-theme-switch',
         { 'go-theme-switch--switched': !isLightMode },
       ]"
+      type="button"
+      role="switch"
+      :aria-checked="String(!isLightMode)"
+      aria-label="Dark Mode umschalten"
       @click="onChangeTheme(isLightMode ? 'light' : 'dark')"
     >
       <div class="go-theme-switch__toggle">
@@ -17,7 +21,7 @@
           />
         </div>
       </div>
-    </div>
+    </button>
   </client-only>
 </template>
 
@@ -34,10 +38,6 @@ const switchIconColor = computed(() => {
     : 'var(--theme-switch-icon-color-dark)';
 });
 
-watch(() => isLightMode.value, () => {
-  return onChangeTheme((colorMode.preference as ColorMode));
-});
-
 function onChangeTheme(currentTheme: ColorMode): void {
   const newTheme = currentTheme === 'light' ? 'dark' : 'light';
   colorMode.preference = newTheme;
@@ -50,6 +50,11 @@ function onChangeTheme(currentTheme: ColorMode): void {
   --theme-switch-icon-color-light: #ffde59;
   --theme-switch-color-dark: #{$color-black};
   --theme-switch-icon-color-dark: #{$color-white};
+  display: inline-flex;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
 
   &__toggle {
     position: relative;
@@ -67,7 +72,8 @@ function onChangeTheme(currentTheme: ColorMode): void {
 
   &__toggle-indicator{
     position: absolute;
-    @include flex($justify: center, $align: center); // stylelint-disable-line at-rule-empty-line-before
+    // stylelint-disable-next-line at-rule-empty-line-before
+    @include flex($justify: center, $align: center);
     @include size(22px);
     box-shadow: 0 8px 20px rgba($color: $color-black, $alpha: 20%);
     border-radius: 50%;

@@ -5,7 +5,7 @@
     <div v-show="!isLoading && !error" class="page-content">
       <h1>{{ title }}</h1>
 
-      <div v-html="html" />
+      <WPContent v-if="wpPageData" :node="wpPageData" />
     </div>
 
     <div v-show="!isLoading && error" class="error">
@@ -20,23 +20,26 @@
 </template>
 
 <script setup lang="ts">
-import type { GetWpPageQuery } from '#gql';
+import type { WithImagePath } from '#wpnuxt';
+import type { PageFragment } from '#build/graphql-operations';
 import type { BreadcrumbItem } from '@/interfaces/components/misc.interface';
 
 const mainElement = ref();
 const title = ref('');
-const excerpt = ref('');
-const html = ref('');
-const lastModified = ref('');
 const error = ref(false);
 const isLoading = ref(true);
-const isLegalPage = ref(false);
 
 const emit = defineEmits(['page-loaded']);
 
-const isServerFetch = !import.meta.client;
-const fetchData = await GqlGetWpPage({ slug: 'privacy' });
-await handleResponseData(fetchData);
+const { data: wpPageData } = await usePageByUri({ uri: 'privacy' });
+
+if (!wpPageData.value) {
+  error.value = true;
+} else {
+  const page = wpPageData.value as WithImagePath<PageFragment>;
+  title.value = removeHtmlTags(page.title ?? '');
+  isLoading.value = false;
+}
 
 const breadcrumbItems: Ref<BreadcrumbItem[]> = ref([
   { id: 'home', text: 'Garnele-Online.de', href: '/' },
@@ -44,9 +47,6 @@ const breadcrumbItems: Ref<BreadcrumbItem[]> = ref([
 ]);
 
 onMounted(() => {
-  replaceWpBtns(mainElement.value);
-  addLinkStyling(mainElement.value, isLegalPage.value);
-
   emit('page-loaded');
 });
 
@@ -63,40 +63,4 @@ useHead({
     },
   ],
 });
-
-function handleResponseData(response: GetWpPageQuery) {
-  const data = response.pageBy;
-
-  if (!data) {
-    error.value = true;
-    return;
-  }
-
-  isLegalPage.value = true;
-  error.value = false;
-
-  if (data.title) {
-    title.value = isServerFetch
-      ? removeHtmlTags(data.title)
-      : decodeEntities(data.title);
-  }
-
-  if (data.excerpt) {
-    excerpt.value = isServerFetch
-      ? removeHtmlTags(data.excerpt)
-      : decodeEntities(data.excerpt);
-  }
-
-  if (data.content) {
-    html.value = data.content;
-  }
-
-  if (data.modified) {
-    lastModified.value = data.modified;
-  }
-
-  if (!isServerFetch) {
-    isLoading.value = false;
-  }
-}
 </script>

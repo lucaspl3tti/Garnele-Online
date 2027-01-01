@@ -29,6 +29,9 @@ const properties = withDefaults(defineProps<BreadcrumbProperties>(), {
   margin-bottom: spacing(8);
 
   &__item {
+    font-family: $font-code;
+    font-size: 16px;
+
     a {
       color: $color-secondary-700;
 

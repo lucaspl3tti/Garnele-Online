@@ -1,6 +1,13 @@
 # Retrieve all categories
-query GetWpCategories($exclude: [ID] = "22") {
-  categories(where: {exclude: $exclude}) {
+query GetWpCategories($amount: Int = 50, $exclude: [ID] = "22") {
+  categories(
+    where: {exclude: $exclude, parent: 0},
+    first: $amount
+  ) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
     nodes {
       ...categoryFields
     }
@@ -11,5 +18,21 @@ query GetWpCategories($exclude: [ID] = "22") {
 query GetWpCategory($id: ID!) {
   category(idType: DATABASE_ID, id: $id) {
     ...categoryFields
+    children {
+      nodes {
+        ...categoryFields
+      }
+    }
+  }
+}
+
+query GetWpCategoryBySlug($slug: ID!) {
+  category(idType: SLUG, id: $slug) {
+    ...categoryFields
+    children {
+      nodes {
+        ...categoryFields
+      }
+    }
   }
 }

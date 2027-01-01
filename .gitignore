@@ -25,3 +25,6 @@ serverMiddleware/nuxtRoutes.txt
 .env
 .env.*
 !.env.example
+
+# WPNuxt generated files
+.queries/

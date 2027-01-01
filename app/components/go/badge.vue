@@ -36,74 +36,77 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'badge', true, col
 
 <style lang="scss">
 @mixin badge-variant($bg-color, $text-color: null, $border-color: $bg-color) {
-  border-color: $bg-color;
-  background-color: $bg-color;
+  border-color: $border-color !important;
+  background-color: $bg-color !important;
 
   @if $text-color {
-    color: $text-color;
+    color: $text-color !important;
   }
 }
 
 .go-badge {
   border: 1px solid transparent;
   font-size: 14px;
-  font-weight: $font-weight-normal;
+  font-weight: $font-weight-medium;
   transition: color $animation-speed, background-color $animation-speed;
 
   &--primary {
     @include badge-variant(
-      $color-primary-700 !important,
-      $color-white !important,
+      rgba($color-primary-700, 0.15),
+      $color-primary-700,
+      rgba($color-primary-700, 0.25),
     );
   }
 
   &--secondary {
     @include badge-variant(
-      $color-secondary !important,
-      $color-white !important,
+      rgba($color-secondary, 0.15),
+      $color-secondary-700,
+      rgba($color-secondary, 0.25),
     );
   }
 
   &--success {
     @include badge-variant(
-      $color-success-dark !important,
-      $color-white !important,
+      $color-success-dark,
+      $color-white,
     );
   }
 
   &--danger {
     @include badge-variant(
-      $color-danger !important,
-      $color-white !important,
+      $color-danger,
+      $color-white,
     );
   }
 
   &--warning {
     @include badge-variant(
-      $color-warning !important,
-      $color-black !important,
+      $color-warning,
+      $color-black,
     );
   }
 
   &--info {
     @include badge-variant(
-      $color-info !important,
-      $color-black !important,
+      $color-info,
+      $color-black,
     );
   }
 
   &--light {
     @include badge-variant(
-      $color-white !important,
-      $color-black !important,
-      $color-black !important,
+      $color-background,
+      $color-black,
+      $color-gray-200,
     );
   }
 
   &--dark {
     @include badge-variant(
-      $color-black !important,
-      $color-white !important,
+      rgba($color-black, 0.2),
+      $color-black,
+      rgba($color-black, 0.2),
     );
   }
 
@@ -139,7 +142,7 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'badge', true, col
     &--primary {
       &:hover {
         @include badge-variant(
-          color.adjust($color-primary-700, $lightness: 10%) !important,
+          color.adjust($color-primary-700, $lightness: 10%),
         );
       }
     }
@@ -147,7 +150,9 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'badge', true, col
     &--secondary {
       &:hover {
         @include badge-variant(
-          color.adjust($color-secondary, $lightness: -10%) !important,
+          rgba($color-secondary, 0.25),
+          $color-secondary-700,
+          rgba($color-secondary, 0.35),
         );
       }
     }
@@ -155,7 +160,7 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'badge', true, col
     &--success {
       &:hover {
         @include badge-variant(
-          color.adjust($color-success-dark, $lightness: -10%) !important,
+          color.adjust($color-success-dark, $lightness: -10%),
         );
       }
     }
@@ -163,7 +168,7 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'badge', true, col
     &--danger {
       &:hover {
         @include badge-variant(
-          color.adjust($color-danger, $lightness: -10%) !important,
+          color.adjust($color-danger, $lightness: -10%),
         );
       }
     }
@@ -171,7 +176,7 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'badge', true, col
     &--warning {
       &:hover {
         @include badge-variant(
-          color.adjust($color-warning, $lightness: 10%) !important,
+          color.adjust($color-warning, $lightness: 10%),
         );
       }
     }
@@ -179,21 +184,21 @@ checkComponentPropertyValidity(properties.variant, 'variant', 'badge', true, col
     &--info {
       &:hover {
         @include badge-variant(
-          color.adjust($color-info, $lightness: 10%) !important,
+          color.adjust($color-info, $lightness: 10%),
         );
       }
     }
 
     &--light {
       &:hover {
-        background-color: $color-gray-300 !important;
+        background-color: $color-gray-300;
       }
     }
 
     &--dark {
       &:hover {
         @include badge-variant(
-          color.adjust($color-black, $lightness: 10%) !important,
+          color.adjust($color-black, $lightness: 10%),
         );
       }
     }

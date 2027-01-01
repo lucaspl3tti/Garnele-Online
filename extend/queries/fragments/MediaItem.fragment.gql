@@ -1,0 +1,53 @@
+fragment MediaItem on MediaItem {
+  altText
+  authorDatabaseId
+  authorId
+  caption
+  contentTypeName
+  databaseId
+  date
+  dateGmt
+  description
+  desiredSlug
+  enclosure
+  fileSize
+  guid
+  id
+  isContentNode
+  isPreview
+  isRestricted
+  isTermNode
+  link
+  mediaDetails {
+    file
+    filePath
+    height
+    width
+    sizes {
+      file
+      fileSize
+      height
+      mimeType
+      name
+      sourceUrl
+      width
+    }
+  }
+  mediaItemId
+  mediaItemUrl
+  mediaType
+  mimeType
+  modified
+  modifiedGmt
+  parentDatabaseId
+  parentId
+  previewRevisionDatabaseId
+  previewRevisionId
+  sizes
+  slug
+  sourceUrl
+  srcSet
+  status
+  title
+  uri
+}

@@ -34,9 +34,21 @@ watch(() => model.value, async () => {
 .go-toast {
   .toast-header {
     background-color: rgba($color-white, $alpha: 0.2);
+    color: $color-white;
+
+    .btn-close {
+      opacity: 0.7;
+      transition: opacity $animation-speed;
+      filter: invert(1);
+
+      &:hover {
+        opacity: 1;
+      }
+    }
   }
 
   .toast-body {
+    width: 100%;
     background-color: $color-white;
     color: $color-black;
   }

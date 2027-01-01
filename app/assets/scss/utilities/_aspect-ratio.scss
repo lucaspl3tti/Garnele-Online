@@ -1,0 +1,21 @@
+@each $name, $ratio in $aspect-ratios {
+  .aspect-ratio-#{$name} {
+    aspect-ratio: $ratio !important;
+  }
+}
+
+@each $bp, $value in $grid-breakpoints {
+  @each $name, $ratio in $aspect-ratios {
+    @if $value == 0 {
+      .aspect-ratio-#{$bp}-#{$name} {
+        aspect-ratio: $ratio !important;
+      }
+    } @else {
+      @media (min-width: $value) {
+        .aspect-ratio-#{$bp}-#{$name} {
+          aspect-ratio: $ratio !important;
+        }
+      }
+    }
+  }
+}

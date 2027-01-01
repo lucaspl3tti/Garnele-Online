@@ -1,6 +1,6 @@
 body {
   margin: 0;
-  background-color: $color-white;
+  background-color: $color-background;
   color: $color-black;
   font-family: $font-body;
   font-size: $font-size-normal-mobile;
@@ -90,6 +90,20 @@ img {
   justify-content: center;
 }
 
+.section-head {
+  margin-bottom: spacing(6);
+  padding-top: spacing(4);
+
+  &__title {
+    font-family: $font-editorial;
+
+    &__highlighted {
+      color: $color-secondary;
+      font-style: italic;
+    }
+  }
+}
+
 @include tablet-up {
   body {
     font-size: $font-size-normal;
@@ -112,6 +126,15 @@ img {
         transform-origin: bottom left;
       }
     }
+  }
+
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: spacing(6);
+    margin-bottom: spacing(9);
+    padding-top: spacing(6);
   }
 }
 

@@ -1,60 +1,63 @@
 <template>
   <article class="go-news-article">
     <go-card
+      :link="article.link"
+      link-text="Zum Beitrag"
       class="go-news-article__card"
       hide-header
-      :img-src="article.featuredImage"
-      :img-alt="article.title"
+      is-full-link
     >
+      <template #img>
+        <div class="go-card__image-wrapper">
+          <img
+            class="go-card__image"
+            :src="featuredThumbnail"
+            :alt="article.title"
+          />
+
+          <div class="go-news-article__badges">
+            <go-badge
+              v-if="isNewlyPublished"
+              class="go-news-article__new-badge"
+              variant="danger"
+              is-notification
+              text-indicator
+            >
+              Neu
+            </go-badge>
+
+            <go-badge
+              v-if="article.category"
+              class="go-news-article__category-badge"
+              variant="light"
+            >
+              {{ article.category }}
+            </go-badge>
+          </div>
+        </div>
+      </template>
+
       <go-card-title :tag="titleTag">
-        <go-link
-          :to="article.link"
-          class="go-news-article__link"
-          :title="article.title"
-          theme="dark"
-        >
-          {{ article.title }}
-        </go-link>
+        {{ article.title }}
       </go-card-title>
 
       <go-card-text tag="div">
+        <div class="article-excerpt" v-html="article.excerpt" />
+      </go-card-text>
+
+      <template #footer>
         <div class="go-news-article__info">
           <div class="read-time">
-            Lesezeit: {{ article.readTime }}min
+            <go-icon name="clock" pack="bi" size="14" />
+            {{ article.readTime }} MIN LESEZEIT
           </div>
 
           <div class="create-date">
             {{ article.postedOn }}
           </div>
         </div>
-
-        <div class="article-meta">
-          <div class="article-excerpt" v-html="article.excerpt" />
-        </div>
-      </go-card-text>
-
-      <template #footer>
-        <go-button :to="article.link" variant="secondary" block>
-          Zum Artikel
-          <go-icon name="arrow-right" pack="bi" size="24" />
-        </go-button>
       </template>
     </go-card>
-
-    <go-badge
-      v-if="isNewlyPublished"
-      :class="[
-        'position-absolute',
-        'top-0',
-        'start-100',
-        'translate-middle',
-      ]"
-      variant="danger"
-      is-notification
-      text-indicator
-    >
-      Neu
-    </go-badge>
   </article>
 </template>
 
@@ -74,6 +77,21 @@ checkComponentPropertyValidity(
 );
 
 const isNewlyPublished = ref(false);
+const featuredThumbnail = computed(() => {
+  if (properties.article.featuredImageSizes) {
+    let thumbnail = properties.article.featuredImageSizes.find(
+      (size) => size.name === 'medium_large',
+    )?.sourceUrl;
+
+    if (!thumbnail) {
+      thumbnail = '/garnele-online-banner.webp';
+    }
+
+    return thumbnail;
+  }
+
+  return properties.article.featuredImage;
+});
 
 checkIfArticleIsNew();
 
@@ -94,90 +112,50 @@ function checkIfArticleIsNew() {
 
 <style lang="scss">
 .go-news-article {
-  position: relative;
   height: 100%;
+
+  &__badges {
+    position: absolute;
+    top: spacing(3);
+    left: spacing(3);
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: spacing(1);
+  }
+
+  &__category-badge,
+  &__new-badge {
+    font-family: $font-code;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
 
   &__info {
     display: flex;
+    align-items: center;
     justify-content: space-between;
+    margin-bottom: spacing(3);
+    padding-top: spacing(2);
+    color: $color-gray-700;
+    font-family: $font-code;
     font-size: $font-size-smaller-mobile;
-  }
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 
-  .go-card {
-    height: 100%;
-    box-shadow: 0 0 6px 0 rgba($color: $color-black, $alpha: 20%);
-    border: 0 solid $color-gray-400;
-    border-radius: 0;
-    background-color: $color-white;
-
-    .b-img {
-      border-radius: 0;
-      aspect-ratio: 16/9;
-      object-fit: cover;
-    }
-
-    .card-title {
-      .news-article__link {
-        color: $color-black;
-
-        &:hover,
-        &:focus,
-        &:active {
-          color: $color-black;
-        }
-      }
-    }
-
-    .card-body {
+    .read-time {
       display: flex;
-      flex-flow: column;
+      align-items: center;
+      gap: spacing(1.5);
     }
-
-    .card-text {
-      margin: 0 0 spacing(3);
-    }
-
-    .card-footer {
-      border: 0;
-      border-radius: 0;
-      background-color: $color-white;
-      padding: spacing(2) spacing(4) spacing(4);
-    }
-  }
-
-  .article-excerpt p {
-    margin: 0;
   }
 
   .article-keywords {
     display: flex;
     flex-flow: row wrap;
     gap: spacing(2);
-  }
-
-  .article-excerpt,
-  .article-keywords {
     padding: spacing(3) 0 0;
-  }
-
-  .btn {
-    margin-top: auto;
-  }
-}
-
-@include tablet-up {
-  .go-news-article {
-    &__info {
-      font-size: $font-size-smaller;
-    }
-  }
-}
-
-@include desktop-up {
-  .go-news-article {
-    &__info {
-      font-size: $font-size-small;
-    }
   }
 }
 </style>

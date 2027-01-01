@@ -1,7 +1,14 @@
 # Retrieve posts of specified amount
-query GetWpPosts($amount: Int = 50, $after: String = null) {
+query GetWpPosts(
+  $amount: Int = 50,
+  $after: String = null,
+  $orderBy: [PostObjectsConnectionOrderbyInput] = [{field: DATE, order: DESC}]
+) {
   posts(
-    where: {categoryNotIn: "22"},
+    where: {
+      categoryNotIn: "22",
+      orderby: $orderBy
+    },
     first: $amount,
     after: $after
   ) {
@@ -19,12 +26,14 @@ query GetWpPosts($amount: Int = 50, $after: String = null) {
 query GetWpPostsByCategory(
   $categoryId: Int!,
   $amount: Int = 50,
-  $after: String = null
+  $after: String = null,
+  $orderBy: [PostObjectsConnectionOrderbyInput] = [{field: DATE, order: DESC}]
 ) {
   posts(
     where: {
       categoryId: $categoryId,
       categoryNotIn: "22",
+      orderby: $orderBy
     },
     first: $amount,
     after: $after
@@ -43,12 +52,14 @@ query GetWpPostsByCategory(
 query GetWpPostsByTag(
   $tagId: String!,
   $amount: Int = 50,
-  $after: String = null
+  $after: String = null,
+  $orderBy: [PostObjectsConnectionOrderbyInput] = [{field: DATE, order: DESC}]
 ) {
   posts(
     where: {
       tagId: $tagId,
       categoryNotIn: "22",
+      orderby: $orderBy
     },
     first: $amount,
     after: $after
@@ -69,6 +80,7 @@ query SearchWpPosts($searchValue: String!, $amount: Int = 100) {
     where: {
       search: $searchValue,
       categoryNotIn: "22",
+      orderby: { field: DATE, order: DESC },
     },
     first: $amount
   ) {

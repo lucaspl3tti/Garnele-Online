@@ -1,0 +1,32 @@
+query Posts($limit: Int = 10, $order: OrderEnum = DESC, $orderField: PostObjectsConnectionOrderbyEnum = DATE) {
+  posts(first: $limit, where: { orderby: { field: $orderField, order: $order } }) {
+    nodes {
+      ...Post
+    }
+  }
+}
+query PostByUri($uri: ID!) {
+  post(id: $uri, idType: URI) {
+    ...Post
+  }
+}
+query PostById($id: ID!) {
+  post(id: $id, idType: DATABASE_ID) {
+    ...Post
+  }
+}
+
+query PostsByCategoryName($categoryName: String!, $limit: Int = 10, $order: OrderEnum = DESC, $orderField: PostObjectsConnectionOrderbyEnum = DATE) {
+  posts(first: $limit, where: {categoryName: $categoryName, orderby: { field: $orderField, order: $order }}) {
+    nodes {
+      ...Post
+    }
+  }
+}
+query PostsByCategoryId($categoryId: Int!, $limit: Int = 10, $order: OrderEnum = DESC, $orderField: PostObjectsConnectionOrderbyEnum = DATE) {
+  posts(first: $limit, where: {categoryId: $categoryId, orderby: { field: $orderField, order: $order }}) {
+    nodes {
+      ...Post
+    }
+  }
+}

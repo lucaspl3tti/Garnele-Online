@@ -1,0 +1,13 @@
+diff --git a/node_modules/@wpnuxt/blocks/dist/runtime/queries/fragments/Post.fragment.gql b/node_modules/@wpnuxt/blocks/dist/runtime/queries/fragments/Post.fragment.gql
+index f3839ea..522b3d1 100644
+--- a/node_modules/@wpnuxt/blocks/dist/runtime/queries/fragments/Post.fragment.gql
++++ b/node_modules/@wpnuxt/blocks/dist/runtime/queries/fragments/Post.fragment.gql
+@@ -11,6 +11,8 @@ fragment Post on Post {
+   ...NodeWithContentEditor
+   ...NodeWithEditorBlocks
+   title
++  publishedDate
++  publishingDate
+   categories {
+     nodes {
+       id
